@@ -1,0 +1,12 @@
+# Dev previews — kept on disk for design review, never published.
+preview-*.png
+
+# Never commit secrets. Anything here is public by definition on Pages.
+.env
+.env.*
+*.key
+*.pem
+
+__pycache__/
+*.pyc
+.DS_Store
