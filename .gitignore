@@ -10,3 +10,7 @@ preview-*.png
 __pycache__/
 *.pyc
 .DS_Store
+
+# Data-pass work products: draft extractions and the raw page cache. The cache holds
+# third-party page HTML, which must not be redistributed.
+tools/drafts/
