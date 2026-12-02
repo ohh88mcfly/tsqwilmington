@@ -209,16 +209,22 @@ body.mapview #mapwrap{display:block; flex:1; min-height:0; position:relative; z-
        box-shadow:0 -1px 0 var(--line), 0 -18px 48px rgba(20,20,24,.18)}
 .sheet.on{transform:translateY(0)}
 @media (min-width:640px){ .sheet{max-width:640px; margin:0 auto} }
-.grip{flex:none; width:100%; height:26px; display:flex; align-items:center; justify-content:center}
-.grip i{display:block; width:34px; height:4px; border-radius:2px; background:var(--line)}
-.sheettop{flex:none; display:flex; align-items:flex-start; gap:12px; padding:0 20px 4px}
-.sheettop h2{margin:0; font-size:24px; font-weight:600; letter-spacing:-.02em; line-height:1.15}
-.sheettop .sub{margin:5px 0 0; font-size:14px; color:var(--ink-2)}
-.close{flex:none; width:32px; height:32px; border-radius:8px; background:var(--line-2);
-       color:var(--ink-2); display:flex; align-items:center; justify-content:center;
+/* The sheet header is a navy banner: white on --brand is 11.65:1, where the old
+   grey-on-white name and close were hard to read on a phone. The grip is the top
+   of the same band, so it carries the sheet's corner radius. */
+.grip{flex:none; width:100%; height:26px; display:flex; align-items:center; justify-content:center;
+      background:var(--brand); border-radius:16px 16px 0 0}
+.grip i{display:block; width:34px; height:4px; border-radius:2px; background:rgba(255,255,255,.45)}
+.sheettop{flex:none; display:flex; align-items:flex-start; gap:12px; padding:0 20px 15px;
+          background:var(--brand)}
+.sheettop h2{margin:0; font-size:24px; font-weight:600; letter-spacing:-.02em; line-height:1.15;
+             color:#fff}
+.sheettop .sub{margin:5px 0 0; font-size:14px; color:rgba(255,255,255,.75)}
+.close{flex:none; width:36px; height:36px; border-radius:9px; background:rgba(255,255,255,.18);
+       color:#fff; display:flex; align-items:center; justify-content:center;
        transition:background .15s, color .15s}
-.close svg{width:15px; height:15px}
-.close:hover{background:var(--line); color:var(--ink)}
+.close svg{width:16px; height:16px}
+.close:hover{background:rgba(255,255,255,.3); color:#fff}
 .sheetbody{overflow:auto; padding:14px 20px calc(26px + env(safe-area-inset-bottom));
            -webkit-overflow-scrolling:touch}
 /* Venue photo header. Optional per venue: with a photo it is a 16:9 banner,
