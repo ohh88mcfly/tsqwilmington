@@ -11,6 +11,9 @@ __pycache__/
 *.pyc
 .DS_Store
 
+# Output of tools/draft-from-sites.py — a review artifact, not site data.
+draft-*.json
+
 # Data-pass work products: draft extractions and the raw page cache. The cache holds
 # third-party page HTML, which must not be redistributed.
 tools/drafts/
