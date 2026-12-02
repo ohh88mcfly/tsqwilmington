@@ -1,0 +1,53 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+# This runs BEFORE/alongside the Pages deploy and never blocks it — a red X here is
+# a signal, not a wall. Pages publishes on push regardless.
+#
+# Budgets come from the numbers this site actually measures, so CI only fires on a
+# regression rather than on noise:
+#   list / events  100 / 100 / 100 / 100
+#   map             84-87 / 100 / 96 / 100
+# Accessibility, best-practices and SEO are deterministic and asserted tightly.
+# PERFORMANCE IS NOT: the map view's LCP is a third-party Esri tile, and its score
+# has been observed anywhere from 77 to 87 depending on tile latency. So the perf
+# floor is deliberately loose (0.70) — it catches a real regression, not a slow
+# afternoon at Esri. Tightening it per-URL needs assertMatrix, which I could not
+# verify locally, so it is not used here.
+jobs:
+  lighthouse:
+    name: Lighthouse budgets
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run Lighthouse CI
+        uses: treosh/lighthouse-ci-action@v12
+        with:
+          configPath: ./lighthouserc.json
+          uploadArtifacts: true
+          temporaryPublicStorage: true
+
+  links:
+    name: Broken links
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check links
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: >-
+            --no-progress
+            --accept 200,206,429
+            --max-retries 2
+            --timeout 20
+            --exclude-path node_modules
+            --exclude-path tools/drafts
+            --exclude localhost
+            --exclude '^mailto:'
+            './**/*.md' './**/*.html'
+          fail: true
