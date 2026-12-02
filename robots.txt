@@ -1,0 +1,18 @@
+# tsqwilmington.com — Trolley Square, Wilmington DE
+# A neighbourhood guide. The pages are meant to be found.
+
+User-agent: *
+Allow: /
+
+# The raw data file is a machine-readable bulk copy. It exists so the app can
+# load it, not so it can be harvested wholesale.
+#
+# To be plain about what this is: a DECLARATION OF INTENT, not a control. Anyone
+# who ignores robots.txt still gets the file — GitHub Pages is static hosting and
+# has no way to enforce anything. It is here so that a scraper cannot later claim
+# it was never told, and so the polite crawlers that do honour it stay off the
+# bulk copy while still indexing the pages.
+Disallow: /venues.json
+
+# Build-time tooling, not part of the site.
+Disallow: /tools/
