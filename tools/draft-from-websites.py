@@ -52,7 +52,7 @@ OUTDIR = HERE / "drafts"
 
 # A real contact address so a webmaster can reach you. CHANGE THIS to a mailbox that
 # actually exists before running against the open web.
-CONTACT = "corrections@tsqwilmington.com"
+CONTACT = "contact@tsqwilmington.com"
 UA = (f"TSQWilmingtonDataPass/1.0 (+https://tsqwilmington.com; "
       f"data correction contact: {CONTACT})")
 
