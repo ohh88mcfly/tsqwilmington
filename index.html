@@ -6,7 +6,8 @@
 <meta name="description" content="What's open right now in Trolley Square, Wilmington, Delaware — browse restaurants, bars and cafés on a list or a map, with hours, price band and what to order." />
 <meta name="theme-color" content="#FBFBFA" />
 <title>TSQ - Eat &amp; Drink</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%232A5480'/%3E%3Cstop offset='1' stop-color='%2316304A'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='url(%23g)'/%3E%3Crect x='2.7' y='2.7' width='26.6' height='26.6' rx='4.8' fill='none' stroke='%23fff' stroke-opacity='.88' stroke-width='1.2'/%3E%3Ctext x='16' y='19.6' font-family='Helvetica,Arial,sans-serif' font-size='9.4' font-weight='700' fill='%23fff' text-anchor='middle' letter-spacing='-0.4'%3ETSQ%3C/text%3E%3C/svg%3E" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%232A5480'/%3E%3Cstop offset='1' stop-color='%2316304A'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='7.5' fill='url(%23g)'/%3E%3Crect x='2.3' y='2.3' width='27.4' height='27.4' rx='4.2' fill='none' stroke='%23fff' stroke-opacity='.9' stroke-width='1.1'/%3E%3Ctext x='16' y='20.4' font-family='Helvetica,Arial,sans-serif' font-size='11.6' font-weight='700' fill='%23fff' text-anchor='middle' letter-spacing='-0.6'%3ETSQ%3C/text%3E%3C/svg%3E" />
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%231B3A5B'/%3E%3Crect x='3.4' y='3.4' width='25.2' height='25.2' rx='4' fill='none' stroke='%23fff' stroke-opacity='.9' stroke-width='1.1'/%3E%3Ctext x='16' y='20.2' font-family='Helvetica,Arial,sans-serif' font-size='11.4' font-weight='700' fill='%23fff' text-anchor='middle' letter-spacing='-0.6'%3ETSQ%3C/text%3E%3C/svg%3E" />
 <link rel="preconnect" href="https://server.arcgisonline.com" crossorigin>
 <link rel="preload" href="vendor/fonts/instrumentsans-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="vendor/fonts/fonts.css">
@@ -157,7 +158,9 @@ a{color:var(--brand); text-underline-offset:3px; text-decoration-thickness:1px}
 .empty button{display:inline-flex; align-items:center; min-height:44px; padding:0 16px;
               border-radius:var(--r); background:var(--brand); color:#fff; font-weight:550; font-size:14.5px}
 
-.foot{padding:24px 18px calc(32px + env(safe-area-inset-bottom)); border-top:1px solid var(--line);
+.foot{max-width:640px; margin:0 auto;   /* the footer sits outside .wrap, so on
+       desktop it was flush-left while the content was centred. Match the column. */
+      padding:24px 18px calc(32px + env(safe-area-inset-bottom)); border-top:1px solid var(--line);
       font-size:12.5px; line-height:1.65; color:var(--ink-2)}
 .foot a{color:var(--ink-2)}
 
@@ -284,6 +287,9 @@ a.rate:hover{text-decoration:underline; text-underline-offset:3px}
 .act a.tap{background:#B45309; color:#fff}   /* amber: 5.02:1 vs the sheet, and for white text */
 .act a.tap .emj{font-size:16px; line-height:1}
 .act a svg{width:15px; height:15px; flex:none}
+.promo{margin:0 0 10px; font-size:13px; color:var(--ink-2)}
+.foot .promo a{color:var(--brand); font-weight:550; text-underline-offset:2px}
+.foot .meta p, .foot .meta{margin:0}
 .report{margin:16px 0 0; font-size:13.5px}
 .report a{color:var(--ink-2); text-underline-offset:2px}
 .minimap{height:180px; border-radius:var(--r); overflow:hidden; border:1px solid var(--line);
@@ -344,11 +350,12 @@ a.rate:hover{text-decoration:underline; text-underline-offset:3px}
     <button class="fitbtn" id="fitbtn" type="button" hidden><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 6V2h4M14 6V2h-4M2 10v4h4M14 10v4h-4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>Everything</button>
   </div>
 
-  <p class="foot" id="foot" hidden>
-    <a id="footMail" href="#">Contact Us</a><br>
+  <div class="foot" id="foot" hidden>
+    <p class="promo">Save money when dining in Trolley! <a href="https://www.instagram.com/trolleysquarecommunity/" target="_blank" rel="noreferrer">Click here to join the TSQ Community</a>.</p>
+    <p class="meta"><a id="footMail" href="#">Contact Us</a><br>
     Place data &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">OpenStreetMap</a>
-    contributors (ODbL).
-  </p>
+    contributors (ODbL).</p>
+  </div>
 </div>
 
 <div class="scrim" id="scrim"></div>
@@ -405,7 +412,7 @@ const mailto = (subject, body) => 'mailto:' + CONTACT_EMAIL +
 
 // Zoom opens one step below the basemap's ceiling (World_Street_Map serves to z19),
 // so the square is legible on arrival without a zoom-in to be useful.
-const MAP_HOME = [39.75725, -75.56179], MAP_HOME_ZOOM = 18;
+const MAP_HOME = [39.75725, -75.56179], MAP_HOME_ZOOM = 17;
 // The map auto-fits whenever the shown set changes, which would immediately throw
 // away the default view. This lets the FIRST paint keep it, while later filter
 // changes still fit as before.
