@@ -168,6 +168,10 @@ a{color:var(--brand); text-underline-offset:3px; text-decoration-thickness:1px}
 
 /* Quiet by design: it sits in the footer with the other asides rather than as a
    floating install nudge, and stays hidden until the platform can act on it. */
+/* Footer links were passing WCAG target-size on spacing alone (a 15px-tall link with
+   room around it). Adding the install row removed that room, so give the links a real
+   24px+ tap area instead of relying on their neighbours. */
+#foot a, .install button{display:inline-block; min-height:24px; padding:5px 0; box-sizing:border-box}
 .install{display:flex; align-items:center; gap:7px;
          color:var(--ink-2); font-size:13.5px; margin:0 0 12px}
 .install[hidden]{display:none}
