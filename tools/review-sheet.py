@@ -2,23 +2,23 @@
 """
 Build the review workbook for Stephy to work through by hand.
 
-Two sheets, because there are two separate decisions:
-  Candidates    - places inside his drawn outline that the guide does not have
-  Current       - the 32 venues already in venues.json, against his outline
+Food and drink only. Two sheets:
+  Candidates - places inside the drawn outline, from Foursquare AND Overture, that the
+               guide does not have. Both sources are permissive (Apache 2.0 and CDLA
+               Permissive 2.0), so this is storable data.
+  Current    - the 32 venues already in venues.json, against his outline.
 
-Decisions are dropdowns, blank is the default, and nothing is applied anywhere. The
-point of this file is to capture his judgement, not to guess at it.
+Decisions are dropdowns, blank is the default and means undecided, and nothing here is
+applied to the site. The point of the file is to capture his judgement, not guess at it.
 
-The 84 food-shaped candidates are ALL listed - including the ones that are obviously
-not venues (a supplement store, an event). Dropping them automatically would be me
-making a judgement call on his behalf, and the flag column already says which they
-are. His time is worth more than my filter's precision.
+The two sources are merged on name overlap, keeping whichever has the fuller record and
+recording which it came from - the same place often appears in both under slightly
+different names.
 """
 
-import json, pathlib, re
+import json, math, pathlib, re
 from openpyxl import Workbook
 from openpyxl.styles import Alignment, Font, PatternFill
-from openpyxl.utils import get_column_letter
 from openpyxl.worksheet.datavalidation import DataValidation
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -26,12 +26,24 @@ OUT = ROOT / "tsq-review.xlsx"
 
 AREA = json.loads((ROOT / "tools/target-area.json").read_text())
 FSQ = json.loads((ROOT / "tools/fsq-area.json").read_text())
+OV = json.loads((ROOT / "tools/overture-area.json").read_text())
 VENUES = json.loads((ROOT / "venues.json").read_text())
 
 HEAD = Font(bold=True, color="FFFFFF")
 HEADFILL = PatternFill("solid", fgColor="1B3A5B")
 NOTE = Font(italic=True, color="585862")
 WRAP = Alignment(vertical="top", wrap_text=True)
+CLOSEDFILL = PatternFill("solid", fgColor="F3D9D9")
+
+# A place to eat or drink. Deliberately narrow: the earlier version of this file used a
+# loose regex and pulled in a supplement store and a St Patrick's Day event, which cost
+# Stephy review time. Food retail is in (wine shops, markets) because a wine bar and a
+# wine shop are the same errand.
+FOOD = re.compile(
+    r"restaurant|^bar$|cafe|coffee|pizza|brewery|brewpub|^pub$|food|diner|bakery|taco|"
+    r"sandwich|deli|ice_cream|juice|smoothie|bistro|grill|steak|seafood|dessert|tea|wine|"
+    r"beer|tavern|kitchen|eatery|brunch|breakfast|donut|bagel|casual_eatery",
+    re.I)
 
 
 def in_poly(lat, lon, poly):
@@ -44,96 +56,104 @@ def in_poly(lat, lon, poly):
     return hit
 
 
+def norm(s):
+    s = (s or "").lower()
+    s = re.sub(r"\b(the|a|an|and|&|of|at|on|inc|llc|restaurant|bar|grill|cafe|kitchen)\b", " ", s)
+    return re.sub(r"[^a-z0-9]+", " ", s).strip()
+
+
+def same(a, b):
+    na, nb = norm(a), norm(b)
+    if not na or not nb:
+        return False
+    if na == nb:
+        return True
+    ta, tb = set(na.split()), set(nb.split())
+    return len(ta & tb) / len(ta | tb) >= 0.5
+
+
 def miles(a, b, c, d):
-    import math
     return math.hypot((a - c) * 69.0, (b - d) * 69.0 * math.cos(math.radians(a)))
 
 
-# Foursquare's own top-level bucket. Anything outside it is not a place to eat or
-# drink, whatever else it sells.
-def is_dining(cats):
-    txt = " | ".join(cats) if isinstance(cats, list) else str(cats or "")
-    return "Dining and Drinking" in txt
+# ---------------------------------------------------------------- collect
+recs = []
 
+# Foursquare: its own Dining and Drinking bucket only, so the classification is theirs.
+for u in FSQ.get("unmatched_inside", []):
+    cats = u.get("categories") or []
+    if "Dining and Drinking" not in " ".join(cats):
+        continue
+    name = re.sub(r"\s+", " ", (u.get("fsq") or "").strip())
+    if not name:
+        continue
+    recs.append({"name": name, "cat": "; ".join(cats), "m": u.get("m"),
+                 "phone": u.get("tel") or "", "web": u.get("website") or "",
+                 "src": ["Foursquare"], "open": "unknown"})
 
-def clean_name(n):
-    return re.sub(r"\s+", " ", (n or "").strip())
+# Overture: inside the polygon, food shaped. operating_status is the reason to keep it.
+for r in OV.get("places", []):
+    if not FOOD.search(r.get("basic") or ""):
+        continue
+    name = re.sub(r"\s+", " ", (r.get("name") or "").strip())
+    if not name:
+        continue
+    status = {"open": "open", "permanently_closed": "CLOSED"}.get(r.get("status"), "unknown")
+    lat, lon = float(r["lat"]), float(r["lon"])
+    nearest = min((miles(lat, lon, v["lat"], v["lon"]) for v in VENUES), default=0)
+    hit = next((c for c in recs if same(c["name"], name)), None)
+    if hit:
+        hit["src"].append("Overture")
+        if status != "unknown":
+            hit["open"] = status
+        if not hit["phone"]:
+            hit["phone"] = r.get("phone") or ""
+        if not hit["web"]:
+            hit["web"] = r.get("website") or ""
+    else:
+        recs.append({"name": name, "cat": r.get("basic") or "", "m": round(nearest * 1609.34),
+                     "phone": r.get("phone") or "", "web": r.get("website") or "",
+                     "src": ["Overture"], "open": status})
 
+# drop anything already on the guide under a near enough name
+recs = [c for c in recs if not any(same(c["name"], v["name"]) for v in VENUES)]
+recs.sort(key=lambda c: (c["open"] == "CLOSED", c["m"] if c["m"] is not None else 9999))
 
+# ---------------------------------------------------------------- workbook
 wb = Workbook()
-
-# ---------------------------------------------------------------- Candidates
 ws = wb.active
 ws.title = "Candidates"
 cols = ["Decision", "Name", "Category", "Dist (m)", "Phone", "Website",
-        "Looks like a venue?", "Note"]
+        "Source", "Open?", "Note"]
 ws.append(cols)
 for c in range(1, len(cols) + 1):
     cell = ws.cell(row=1, column=c)
     cell.font = HEAD; cell.fill = HEADFILL
-
-cands = []
-for u in FSQ.get("unmatched_inside", []):
-    name = clean_name(u.get("fsq"))
-    if not name:
-        name = "(no name in FSQ)"
-    cats = u.get("categories") or []
-    dine = is_dining(cats)
-    # obvious noise: no dining bucket, or a name that is not a business name
-    junk = bool((not dine)
-                or (not re.search(r"[a-zA-Z]{3}", name))
-                or (not re.fullmatch(r".*[a-zA-Z].*", name)))
-    cands.append((junk, name, "; ".join(cats) if isinstance(cats, list) else str(cats or ""),
-                  u.get("m"), u.get("tel"), u.get("website")))
-
-# real dining first, then the flagged ones, each by distance
-cands.sort(key=lambda r: (r[0], r[3] if r[3] is not None else 9999))
-# Reviewable first: the ones Foursquare itself files under Dining and Drinking. The
-# rest go to their own sheet rather than being dropped - mostly they are a locksmith, a
-# bank and a salon, but "not a place to eat or drink" is a claim I should not bury.
-main = [c for c in cands if not c[0]]
-other = [c for c in cands if c[0]]
-for junk, name, cats, m, tel, web in main:
-    ws.append(["", name, cats, m, tel or "", web or "", "yes", ""])
+for c in recs:
+    ws.append(["", c["name"], c["cat"], c["m"], c["phone"], c["web"],
+               " + ".join(c["src"]), c["open"], ""])
 
 last = ws.max_row
 dv = DataValidation(type="list", formula1='"Add,Skip,Already have"', allow_blank=True)
 ws.add_data_validation(dv); dv.add(f"A2:A{last}")
 for r in range(2, last + 1):
-    for c in (2, 3, 7, 8):
-        ws.cell(row=r, column=c).alignment = WRAP
-for col, w in zip("ABCDEFGH", (13, 34, 52, 9, 17, 42, 16, 24)):
+    for col in (2, 3, 9):
+        ws.cell(row=r, column=col).alignment = WRAP
+    if ws.cell(row=r, column=8).value == "CLOSED":
+        for col in range(1, 10):
+            ws.cell(row=r, column=col).fill = CLOSEDFILL
+for col, w in zip("ABCDEFGHI", (13, 36, 46, 9, 17, 40, 20, 10, 22)):
     ws.column_dimensions[col].width = w
 ws.freeze_panes = "B2"
-ws.auto_filter.ref = f"A1:H{last}"
+ws.auto_filter.ref = f"A1:I{last}"
 ws.insert_rows(1)
-ws["A1"] = (f"{len(main)} places inside your outline that the guide does not have. "
-            f"Set Decision to Add / Skip / Already have. Blank means undecided. "
-            f"Another {len(other)} POIs that are not food or drink are on the next sheet.")
+n_closed = sum(1 for c in recs if c["open"] == "CLOSED")
+both = sum(1 for c in recs if len(c["src"]) > 1)
+ws["A1"] = (f"{len(recs)} places to eat or drink inside your outline that the guide does "
+            f"not have. {both} appear in both Foursquare and Overture. {n_closed} are "
+            f"flagged CLOSED and shaded - skip those. Decision: Add / Skip / Already have.")
 ws["A1"].font = NOTE
-ws.merge_cells(start_row=1, start_column=1, end_row=1, end_column=8)
-
-# ---------------------------------------------------------------- Other POIs
-ws_o = wb.create_sheet("Other POIs")
-colso = ["Decision", "Name", "Category", "Dist (m)", "Phone", "Website"]
-ws_o.append(colso)
-for c in range(1, len(colso) + 1):
-    cell = ws_o.cell(row=1, column=c)
-    cell.font = HEAD; cell.fill = HEADFILL
-for junk, name, cats, m, tel, web in other:
-    ws_o.append(["", name, cats, m, tel or "", web or ""])
-lasto = ws_o.max_row
-dvo = DataValidation(type="list", formula1='"Add,Skip"', allow_blank=True)
-ws_o.add_data_validation(dvo); dvo.add(f"A2:A{lasto}")
-for col, w in zip("ABCDEF", (13, 34, 52, 9, 17, 42)):
-    ws_o.column_dimensions[col].width = w
-ws_o.freeze_panes = "B2"
-ws_o.insert_rows(1)
-ws_o["A1"] = ("The rest of the POIs inside your outline - Foursquare does not file these "
-              "under Dining and Drinking. Listed so nothing is hidden, but you can ignore "
-              "this sheet unless you spot something that belongs in the guide.")
-ws_o["A1"].font = NOTE
-ws_o.merge_cells(start_row=1, start_column=1, end_row=1, end_column=6)
+ws.merge_cells(start_row=1, start_column=1, end_row=1, end_column=9)
 
 # ---------------------------------------------------------------- Current
 ws2 = wb.create_sheet("Current")
@@ -146,15 +166,13 @@ for c in range(1, len(cols2) + 1):
 
 sq = (39.7567, -75.5595)
 poly = AREA["polygon"]
-rows2 = []
-for v in VENUES:
-    ins = in_poly(v["lat"], v["lon"], poly)
-    rows2.append((0 if ins else 1, miles(sq[0], sq[1], v["lat"], v["lon"]),
-                  v["name"], v.get("type", ""), v.get("addr", ""), ins,
-                  v.get("phone", ""), v.get("website", "")))
+rows2 = [(0 if in_poly(v["lat"], v["lon"], poly) else 1,
+          miles(sq[0], sq[1], v["lat"], v["lon"]), v) for v in VENUES]
 rows2.sort(key=lambda r: (r[0], r[1]))
-for _, d, name, typ, addr, ins, tel, web in rows2:
-    ws2.append(["", name, typ, addr, round(d, 2), "yes" if ins else "no", tel, web, ""])
+for _, d, v in rows2:
+    ws2.append(["", v["name"], v.get("type", ""), v.get("addr", ""), round(d, 2),
+                "yes" if in_poly(v["lat"], v["lon"], poly) else "no",
+                v.get("phone", ""), v.get("website", ""), ""])
 
 last2 = ws2.max_row
 dv2 = DataValidation(type="list", formula1='"Keep,Drop"', allow_blank=True)
@@ -164,8 +182,8 @@ for col, w in zip("ABCDEFGHI", (13, 34, 13, 38, 22, 22, 17, 40, 22)):
 ws2.freeze_panes = "B2"
 ws2.auto_filter.ref = f"A1:I{last2}"
 ws2.insert_rows(1)
-ws2["A1"] = ("The 32 venues already on the guide. 20 of them are ~1 mile away in downtown "
-             "Wilmington, so they fall outside your outline. Set Decision to Keep or Drop.")
+ws2["A1"] = ("The 32 venues already on the guide. 20 are ~1 mile away in downtown Wilmington "
+             "and fall outside your outline. Decision: Keep or Drop.")
 ws2["A1"].font = NOTE
 ws2.merge_cells(start_row=1, start_column=1, end_row=1, end_column=9)
 
@@ -174,34 +192,31 @@ ws3 = wb.create_sheet("How to fill this in")
 for line in [
     ["How to fill in this workbook", ""],
     ["", ""],
-    ["Purpose", "Two decisions, nothing is applied automatically. When you're done, "
-                "hand it back and the answers become the guide's data."],
-    ["Candidates sheet", "Places inside the outline you drew, which the guide does not have. "
-                         "Sourced from Foursquare OS Places (Apache 2.0), so names and "
-                         "categories come from them, not from the venues."],
-    ["Current sheet", "The 32 venues already on the guide, with distance from the square."],
-    ["Decision columns", "Pick from the dropdown. Leave blank if you're unsure - blank "
-                         "means undecided, and undecided is never treated as no."],
-    ["'Looks like a venue?'", "check = probably not a place to eat or drink (it caught a "
-                              "supplement store and a St Patrick's Day event). Left in the "
-                              "list on purpose - your call, not my filter's."],
-    ["Dist (m)", "Distance to the nearest venue already on the guide, in metres. Small "
-                 "numbers mean it's on a street you already cover."],
-    ["Already have", "Use this where the place IS on the guide under a slightly different "
-                     "name - e.g. El Diablo Burritos vs El Diablo Burritos Trolley Square."],
-    ["Not verified", "Nothing here is confirmed open. Foursquare data can be stale, so "
-                     "closed places will be in the list."],
+    ["Purpose", "Decide what the guide should list. Nothing is applied automatically."],
+    ["Candidates", "Places to eat or drink inside the outline you drew, that the guide does "
+                   "not have. Food and drink only - this version drops the banks and salons."],
+    ["Current", "The 32 venues already on the guide, with distance from the square."],
+    ["Source", "Foursquare and/or Overture. Two independent datasets agreeing on a place is "
+               "a good sign it exists and is trading."],
+    ["Open?", "From Overture's operating_status: open, CLOSED (shaded), or unknown. Unknown "
+              "means Overture had nothing to say - not that it's shut."],
+    ["Decision", "Pick from the dropdown. Blank means undecided, and undecided is never "
+                 "read as no."],
+    ["Already have", "Use where the place IS on the guide under a different name - e.g. "
+                     "El Diablo Burritos vs El Diablo Burritos Trolley Square."],
+    ["Not verified", "Neither source confirms a place is trading. Check anything you plan "
+                     "to add."],
 ]:
     ws3.append(line)
-ws3.column_dimensions["A"].width = 24
-ws3.column_dimensions["B"].width = 88
+ws3.column_dimensions["A"].width = 22
+ws3.column_dimensions["B"].width = 90
 ws3["A1"].font = Font(bold=True, size=14)
 for r in range(3, ws3.max_row + 1):
     ws3.cell(row=r, column=1).font = Font(bold=True)
     ws3.cell(row=r, column=2).alignment = WRAP
 
 wb.save(OUT)
+n_out = sum(1 for r in rows2 if not in_poly(r[2]["lat"], r[2]["lon"], poly))
 print(f"wrote {OUT}")
-print(f"  Candidates: {len(main)} dining-shaped")
-print(f"  Other POIs: {len(other)} (not dining)")
-print(f"  Current:    {len(rows2)}   (outside outline: {sum(1 for r in rows2 if not r[5])})")
+print(f"  Candidates: {len(recs)}  (both sources: {both}, flagged CLOSED: {n_closed})")
+print(f"  Current:    {len(rows2)}  (outside outline: {n_out})")
