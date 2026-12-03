@@ -26,7 +26,8 @@ KNOWN = {
     "lat", "lon", "m", "price", "happyHour", "note", "band", "conf",
     "signature", "brunch", "tags", "osmEdited", "osmVersion", "source",
     "osmAgeDays", "osmStale", "status", "statusNote", "statusSource",
-    "instagram", "sample", "events", "rating",
+    "instagram", "sample", "events",
+    "patio", "reservations", "reservationUrl", "untappd",
 }
 # Trolley Square and 2 km around it. Catches a swapped or mistyped coordinate.
 LAT_RANGE = (39.70, 39.81)

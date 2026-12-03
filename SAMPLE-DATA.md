@@ -1,6 +1,6 @@
 # SAMPLE DATA — placeholders, not real
 
-The `happyHour`, `brunch`, `events`, `rating`, `instagram`, `untappd`, `patio` and
+The `happyHour`, `brunch`, `events`, `instagram`, `untappd`, `patio` and
 `reservations` fields are **sample values**, added only to show the look and feel of
 the UI. **None of it is researched or verified.**
 
@@ -9,9 +9,10 @@ the UI. **None of it is researched or verified.**
 - **`happyHour` / `brunch`** — plausible shapes, not real times. No public dataset
   carries them (not OpenStreetMap, not Google Places, not Yelp Fusion).
 - **`events`** — invented listings (trivia, karaoke, live music). Not real.
-- **`rating`** — invented scores (3.5–4.9) and review counts. Not real. `source`
-  is set to "Google" and `url` is a Google Maps *search* link built from the name
-  and address — it lands on the right establishment but is not a reviews page.
+- **`rating`** — **removed.** Invented scores were showing as if they were real, so
+  the field is gone from the data and the UI now links to Google instead: "View
+  ratings on Google", built from the name and address at render time (`gmapsUrl()`),
+  which is the same URL as the directions link. Nothing about ratings is stored.
 - **`untappd`** — an Untappd **search** URL built from the venue name, not the
   venue's own page. Untappd venue URLs need the real numeric id (`/v/<slug>/<id>`),
   which does not exist until the data pass.
@@ -39,7 +40,6 @@ Replace all of it in the data pass — see `../tsqwilmington/DESIGN-BRIEF.md`.
 | `happyHour` | 14 |
 | `brunch` | 16 |
 | `events` | 8 (12 listings) |
-| `rating` | 32 |
 | `instagram` | 32 |
 | `untappd` | 5 (bars) |
 | `patio` | 28 (4 unset = not recorded) |
@@ -52,7 +52,6 @@ Replace all of it in the data pass — see `../tsqwilmington/DESIGN-BRIEF.md`.
 "happyHour": { "days": ["mo","tu","we","th","fr"], "start": "16:00", "end": "18:00", "deal": "Half-price drafts" }
 "brunch":    { "days": ["sa","su"], "start": "10:00", "end": "14:00" }
 "events":    [ { "title": "Trivia night", "days": ["we"], "start": "19:00", "end": "21:00", "note": "Teams of up to six" } ]
-"rating":    { "score": 4.3, "count": 261, "source": "Google", "url": "https://…" }
 "instagram": "handle-or-url"
 "untappd":   "https://untappd.com/…"
 "patio":     "yes" | "sidewalk" | "no"
