@@ -1,6 +1,9 @@
 {
  "release": "2026-11-17",
  "fsq_rows_in_bbox": 5607,
+ "area": null,
+ "fsq_inside_polygon": 0,
+ "unmatched_inside": [],
  "venues_total": 32,
  "venues_matched": 23,
  "coverage": {

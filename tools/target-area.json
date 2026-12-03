@@ -1,0 +1,48 @@
+{
+ "area": "Trolley Square \u2014 outlined by Stephy",
+ "polygon": [
+  [
+   39.756712,
+   -75.559469
+  ],
+  [
+   39.760587,
+   -75.557882
+  ],
+  [
+   39.766432,
+   -75.563997
+  ],
+  [
+   39.75741,
+   -75.570853
+  ],
+  [
+   39.752466,
+   -75.561744
+  ]
+ ],
+ "bbox": {
+  "north": 39.766432,
+  "south": 39.752466,
+  "west": -75.570853,
+  "east": -75.557882
+ },
+ "approx_acres": 223.59,
+ "venues_inside": 12,
+ "venues_total": 32,
+ "inside_names": [
+  "Grotto Pizza",
+  "Boston Market",
+  "Dunkin' Donuts",
+  "Brew Ha ha",
+  "Gianni's Pizza",
+  "Kelly's Logan House",
+  "Crow Bar",
+  "The Post",
+  "El Diablo Burritos Trolley Square",
+  "Holden's Speakeasy",
+  "SouthEast Kitchen",
+  "Gallucio's"
+ ]
+}

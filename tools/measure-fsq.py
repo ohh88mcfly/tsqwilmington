@@ -42,10 +42,27 @@ def dist(a, b, c, d):
     return math.hypot((a - c) * 111320 * math.cos(math.radians(b)), (b - d) * 110540)
 
 
+def in_poly(lat, lon, poly):
+    """Ray casting. Used to drop places that fall in the outlined box but outside the
+    drawn shape, so the report matches what Stephy actually drew."""
+    if lat is None or lon is None:
+        return False
+    hit = False
+    for i in range(len(poly)):
+        y1, x1 = poly[i]; y2, x2 = poly[(i + 1) % len(poly)]
+        if (y1 > lat) != (y2 > lat):
+            if lon < x1 + (lat - y1) * (x2 - x1) / (y2 - y1):
+                hit = not hit
+    return hit
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--dt", default=None, help="release date, e.g. 2026-11-17")
     ap.add_argument("--out", default="tools/fsq-measure.json")
+    ap.add_argument("--area", default=None,
+                    help="JSON from the outline tool; clusters on its bbox and reports "
+                         "venues inside its polygon")
     args = ap.parse_args()
 
     tok = os.environ.get("HF_TOKEN")
@@ -59,9 +76,18 @@ def main():
     print(f"release: {dt}")
 
     venues = json.loads((ROOT / "venues.json").read_text())
-    # bbox from the venue data itself, with a small margin
-    lats = [v["lat"] for v in venues]; lons = [v["lon"] for v in venues]
-    s, n, w, e_ = min(lats) - .005, max(lats) + .005, min(lons) - .005, max(lons) + .005
+    # bbox from the venue data itself, with a small margin - unless an outlined area
+    # was given, in which case its own bbox is the query window.
+    poly = None
+    if args.area:
+        area = json.loads((ROOT / args.area).read_text())
+        poly = area["polygon"]
+        bb = area["bbox"]
+        s, n, w, e_ = bb["south"], bb["north"], bb["west"], bb["east"]
+        print(f"area: {area.get('area','(unnamed)')}  {len(poly)} corners")
+    else:
+        lats = [v["lat"] for v in venues]; lons = [v["lon"] for v in venues]
+        s, n, w, e_ = min(lats) - .005, max(lats) + .005, min(lons) - .005, max(lons) + .005
     print(f"bbox: {s:.4f},{w:.4f} .. {n:.4f},{e_:.4f}")
 
     files = [x["path"] for x in api(f"release/dt={dt}/places/parquet", tok) if x["path"].endswith(".parquet")]
@@ -101,11 +127,31 @@ TO '{SCRATCH}/fsq-box.ndjson' (FORMAT JSON);"""
         if d <= 250:
             matched.append((v, o, d))
 
+    # Places inside the drawn shape that did not match a known venue: the coverage
+    # gaps. Matching here is the same name+250m heuristic, so these are CANDIDATES to
+    # review by hand, not confirmed missing venues - a chain trading under a different
+    # FSQ name lands here too.
+    inside_rows = [f for f in rows if in_poly(f.get("latitude"), f.get("longitude"), poly)] if poly else []
+    matched_ids = {id(o) for _, o, _ in matched}
+    unmatched_inside = []
+    for f in inside_rows:
+        if id(f) in matched_ids:
+            continue
+        nearest = min((dist(v["lon"], v["lat"], f.get("longitude") or 0, f.get("latitude") or 0)
+                       for v in venues), default=0)
+        unmatched_inside.append({"fsq": f.get("name"), "categories": f.get("fsq_category_labels"),
+                                 "m": round(nearest), "tel": f.get("tel"), "website": f.get("website")})
+    unmatched_inside.sort(key=lambda r: r["m"])
+    if poly:
+        print(f"FSQ places inside the drawn shape: {len(inside_rows)}")
+        print(f"  of which unmatched to a known venue: {len(unmatched_inside)}")
+
     FIELDS = ["tel", "website", "email", "instagram", "facebook_id", "twitter",
               "fsq_category_labels", "date_closed", "address"]
     cover = {k: sum(1 for _, o, _ in matched if o.get(k)) for k in FIELDS}
     summary = {
-        "release": dt, "fsq_rows_in_bbox": len(rows),
+        "release": dt, "fsq_rows_in_bbox": len(rows), "area": args.area,
+        "fsq_inside_polygon": len(inside_rows), "unmatched_inside": unmatched_inside,
         "venues_total": len(venues), "venues_matched": len(matched),
         "coverage": cover,
         "coverage_pct": {k: round(100 * c / max(len(matched), 1)) for k, c in cover.items()},
@@ -122,10 +168,18 @@ TO '{SCRATCH}/fsq-box.ndjson' (FORMAT JSON);"""
     # A quarterly review only works if the run says what CHANGED. Keep one snapshot per
     # release so the next run diffs against it instead of re-reading 23 rows by eye.
     hist = ROOT / "tools/fsq-history"
+    # One snapshot per release AND per area. The area belongs in the filename: a run
+    # against a drawn outline queries a different bbox, so writing it to the same file
+    # makes the next diff compare two different places and report the difference as
+    # venues appearing or closing.
+    slug = ""
+    if args.area:
+        slug = "-" + re.sub(r"[^a-z0-9]+", "-", pathlib.Path(args.area).stem.lower()).strip("-")
     hist.mkdir(parents=True, exist_ok=True)
-    snap = hist / f"{dt}.json"
-    prev = sorted(hist.glob("*.json"))
-    prev = [f for f in prev if f.name != snap.name]
+    snap = hist / f"{dt}{slug}.json"
+    # Diff only against snapshots from the same area - comparing a drawn-outline run to
+    # a venues-bbox run reports the bbox change as venues lost.
+    prev = [f for f in sorted(hist.glob(f"????-??-??{slug}.json")) if f.name != snap.name]
     before = json.loads(prev[-1].read_text()) if prev else None
     if before:
         print(f"\n=== CHANGES since {before['release']} ===")

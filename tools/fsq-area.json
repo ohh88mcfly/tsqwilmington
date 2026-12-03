@@ -1,0 +1,5474 @@
+{
+ "release": "2026-11-17",
+ "fsq_rows_in_bbox": 897,
+ "area": "tools/target-area.json",
+ "fsq_inside_polygon": 600,
+ "unmatched_inside": [
+  {
+   "fsq": "1717",
+   "categories": null,
+   "m": 1,
+   "tel": null,
+   "website": null
+  },
+  {
+   "fsq": "5 Doors Down",
+   "categories": null,
+   "m": 2,
+   "tel": null,
+   "website": null
+  },
+  {
+   "fsq": "302 Lock Change",
+   "categories": [
+    "Business and Professional Services > Locksmith"
+   ],
+   "m": 3,
+   "tel": "(302) 466-5014",
+   "website": null
+  },
+  {
+   "fsq": "Scrumptious",
+   "categories": [
+    "Dining and Drinking > Dessert Shop > Frozen Yogurt Shop"
+   ],
+   "m": 3,
+   "tel": "(302) 482-1029",
+   "website": "http://www.gotscrumptious.com"
+  },
+  {
+   "fsq": "Polished Salon",
+   "categories": [
+    "Retail > Cosmetics Store"
+   ],
+   "m": 4,
+   "tel": "(302) 254-0922",
+   "website": "http://www.polishedsalon.com"
+  },
+  {
+   "fsq": "Dunkin'",
+   "categories": [
+    "Dining and Drinking > Donut Shop",
+    "Dining and Drinking > Cafe, Coffee, and Tea House > Coffee Shop"
+   ],
+   "m": 4,
+   "tel": "(302) 778-2168",
+   "website": "https://www.dunkindonuts.com"
+  },
+  {
+   "fsq": "Oldbanks Craft Bistro",
+   "categories": [
+    "Dining and Drinking > Restaurant"
+   ],
+   "m": 4,
+   "tel": "(302) 502-3800",
+   "website": null
+  },
+  {
+   "fsq": "Grain Craft Bar + Kitchen",
+   "categories": [
+    "Dining and Drinking > Restaurant",
+    "Dining and Drinking > Bar"
+   ],
+   "m": 4,
+   "tel": "(302) 647-7982",
+   "website": "https://meetatgrain.com/trolley-square"
+  },
+  {
+   "fsq": "Montesino",
+   "categories": [
+    "Retail > Packaging Supply Store"
+   ],
+   "m": 4,
+   "tel": "(302) 888-2355",
+   "website": "http://www.montesino.com"
+  },
+  {
+   "fsq": "Sandy Hollow Herb Co",
+   "categories": [
+    "Dining and Drinking > Restaurant"
+   ],
+   "m": 4,
+   "tel": "(302) 654-2911",
+   "website": null
+  },
+  {
+   "fsq": "No Words To Describe It",
+   "categories": [
+    "Community and Government > Housing Development"
+   ],
+   "m": 4,
+   "tel": null,
+   "website": null
+  },
+  {
+   "fsq": "Beneficial Bank",
+   "categories": null,
+   "m": 4,
+   "tel": null,
+   "website": "https://www.wsfsbank.com"
+  },
+  {
+   "fsq": "Young Professionals Happy Hour at Kelly's Logan House",
+   "categories": [
+    "Business and Professional Services > Event Space"
+   ],
+   "m": 4,
+   "tel": "(302) 655-6426",
+   "website": null
+  },
+  {
+   "fsq": "Locale BBQ Post",
+   "categories": [
+    "Dining and Drinking > Restaurant > BBQ Joint"
+   ],
+   "m": 5,
+   "tel": "(302) 510-4929",
+   "website": "http://www.localebbqpost.com"
+  },
+  {
+   "fsq": "Pure Yoga Pilates Studio",
+   "categories": [
+    "Sports and Recreation > Gym and Studio > Yoga Studio",
+    "Sports and Recreation > Gym and Studio > Pilates Studio"
+   ],
+   "m": 5,
+   "tel": "(302) 377-3690",
+   "website": "http://www.pureyogapilatesstudio.com"
+  },
+  {
+   "fsq": "Beneficial Bank",
+   "categories": null,
+   "m": 6,
+   "tel": null,
+   "website": "https://www.wsfsbank.com"
+  },
+  {
+   "fsq": "The Rockford Shops",
+   "categories": [
+    "Retail > Shopping Plaza"
+   ],
+   "m": 7,
+   "tel": "(302) 482-3668",
+   "website": null
+  },
+  {
+   "fsq": "Tracie's Shampoo",
+   "categories": [
+    "Business and Professional Services > Health and Beauty Service > Hair Salon"
+   ],
+   "m": 7,
+   "tel": "(302) 575-1800",
+   "website": "http://www.traciesshampoo.com"
+  },
+  {
+   "fsq": "Goobers Diner",
+   "categories": [
+    "Dining and Drinking > Restaurant > Diner",
+    "Arts and Entertainment > Museum"
+   ],
+   "m": 8,
+   "tel": "(302) 274-2692",
+   "website": "http://www.goobersdiner.com"
+  },
+  {
+   "fsq": "Gilpin Van Trump & Montgomery",
+   "categories": [
+    "Business and Professional Services > Financial Service > Loans Agency"
+   ],
+   "m": 8,
+   "tel": "(302) 656-5400",
+   "website": null
+  },
+  {
+   "fsq": "Agaru Tattoo & Body Piercing",
+   "categories": [
+    "Business and Professional Services > Health and Beauty Service > Tattoo Parlor"
+   ],
+   "m": 8,
+   "tel": "(302) 984-2844",
+   "website": "http://www.agarutattoos.com"
+  },
+  {
+   "fsq": "Verizon Wireless",
+   "categories": [
+    "Retail > Computers and Electronics Retail > Electronics Store"
+   ],
+   "m": 9,
+   "tel": "(302) 995-5401",
+   "website": "http://www.verizonwireless.com"
+  },
+  {
+   "fsq": "Videll's Day Spa",
+   "categories": [
+    "Business and Professional Services > Health and Beauty Service > Spa"
+   ],
+   "m": 9,
+   "tel": "(302) 656-1784",
+   "website": "http://www.videllsdayspa.com/default.asp"
+  },
+  {
+   "fsq": "Trolley Square Nutrition",
+   "categories": [
+    "Dining and Drinking > Snack Place"
+   ],
+   "m": 9,
+   "tel": "(302) 394-9405",
+   "website": null
+  },
+  {
+   "fsq": "Thomas A. Foley, Attorney At Law",
+   "categories": [
+    "Business and Professional Services > Legal Service > Law Office"
+   ],
+   "m": 10,
+   "tel": "(302) 658-3077",
+   "website": "https://www.tomfoleylaw.com"
+  },
+  {
+   "fsq": "Viride Botanicals",
+   "categories": [
+    "Retail"
+   ],
+   "m": 10,
+   "tel": "(302) 729-2289",
+   "website": null
+  },
+  {
+   "fsq": "Moore Bros",
+   "categories": null,
+   "m": 10,
+   "tel": null,
+   "website": null
+  },
+  {
+   "fsq": "New Moon Rugs",
+   "categories": [
+    "Business and Professional Services > Design Studio"
+   ],
+   "m": 10,
+   "tel": null,
+   "website": null
+  },
+  {
+   "fsq": "Kurtz J D Rug & Home",
+   "categories": [
+    "Business and Professional Services > Home Improvement Service > Carpet and Flooring Contractor"
+   ],
+   "m": 10,
+   "tel": "(302) 654-0442",
+   "website": "http://www.newmooncarpets.com"
+  },
+  {
+   "fsq": "New Moon Carpets",
+   "categories": [
+    "Business and Professional Services > Home Improvement Service > Carpet and Flooring Contractor",
+    "Business and Professional Services > Home Improvement Service > Professional Cleaning Service"
+   ],
+   "m": 10,
+   "tel": "(302) 654-0442",
+   "website": "http://newmoonrugs.com"
+  },
+  {
+   "fsq": "Christina's Roof Deck",
+   "categories": [
+    "Dining and Drinking > Bar"
+   ],
+   "m": 10,
+   "tel": null,
+   "website": null
+  },
+  {
+   "fsq": "Keep in Touch Systems",
+   "categories": [
+    "Business and Professional Services > Telecommunication Service"
+   ],
+   "m": 10,
+   "tel": "(510) 868-8088",
+   "website": "http://www.kit-systems.com"
+  },
+  {
+   "fsq": "Star Nail Salon",
+   "categories": [
+    "Business and Professional Services > Health and Beauty Service > Nail Salon"
+   ],
+   "m": 11,
+   "tel": "(302) 498-0702",
+   "website": "https://www.groupon.com/biz/wilmington-de/star-nail-salon"
+  },
+  {
+   "fsq": "Peruke",
+   "categories": [
+    "Business and Professional Services > Health and Beauty Service > Hair Salon"
+   ],
+   "m": 12,
+   "tel": "(302) 778-0377",
+   "website": null
+  },
+  {
+   "fsq": "Styled By Cuffie",
+   "categories": [
+    "Business and Professional Services > Health and Beauty Service"
+   ],
+   "m": 12,
+   "tel": null,
+   "website": null
+  },
+  {
+   "fsq": "Skratch Bar + Kitchen",
+   "categories": [
+    "Dining and Drinking > Restaurant > American Restaurant",
+    "Dining and Drinking > Bar > Pub"
+   ],
+   "m": 12,
+   "tel": "(302) 365-0709",
+   "website": null
+  },
+  {
+   "fsq": "Añejo Mexican Grill and Tequila Bar",
+   "categories": [
+    "Dining and Drinking > Restaurant > Mexican Restaurant"
+   ],
+   "m": 13,
+   "tel": "(302) 655-5080",
+   "website": "http://www.1717delave.com"
+  },
+  {
+   "fsq": "Supercuts",
+   "categories": [
+    "Business and Professional Services > Health and Beauty Service > Hair Salon"
+   ],
+   "m": 14,
+   "tel": "(302) 654-4477",
+   "website": "https://www.supercuts.com/locations/de/wilmington/rockford-shops-haircuts-90706.html"
+  },
+  {
+   "fsq": "Star Nails",
+   "categories": [
+    "Business and Professional Services > Health and Beauty Service > Nail Salon"
+   ],
+   "m": 14,
+   "tel": null,
+   "website": null
+  },
+  {
+   "fsq": "The Law Office of Shauna T. Hagan",
+   "categories": [
+    "Business and Professional Services > Legal Service > Law Office"
+   ],
+   "m": 15,
+   "tel": "(302) 321-6489",
+   "website": "https://www.haganfamilylaw.com"
+  },
+  {
+   "fsq": "Trolley Square Oyster House",
+   "categories": [
+    "Dining and Drinking > Restaurant > Seafood Restaurant"
+   ],
+   "m": 15,
+   "tel": "(302) 384-7310",
+   "website": "http://trolleysquareoysterhouse.com"
+  },
+  {
+   "fsq": "Shemp",
+   "categories": [
+    "Dining and Drinking > Restaurant"
+   ],
+   "m": 15,
+   "tel": "(302) 651-9751",
+   "website": null
+  },
+  {
+   "fsq": "Bar Roja",
+   "categories": [
+    "Dining and Drinking > Restaurant > Mexican Restaurant",
+    "Dining and Drinking > Restaurant > Mexican Restaurant > Tex-Mex Restaurant"
+   ],
+   "m": 15,
+   "tel": null,
+   "website": null
+  },
+  {
+   "fsq": "Backyard Surf Bar",
+   "categories": [
+    "Dining and Drinking > Bar > Cocktail Bar",
+    "Dining and Drinking > Restaurant"
+   ],
+   "m": 15,
+   "tel": "(302) 655-3689",
+   "website": null
+  },
+  {
+   "fsq": "Cafe Verdi",
+   "categories": [
+    "Dining and Drinking > Restaurant > Pizzeria"
+   ],
+   "m": 16,
+   "tel": "(302) 656-5411",
+   "website": "http://www.cafeverdidelaware.com"
+  },
+  {
+   "fsq": "Dr. Nieva Duque",
+   "categories": [
+    "Health and Medicine > Physician > Doctor's Office"
+   ],
+   "m": 16,
+   "tel": null,
+   "website": null
+  },
+  {
+   "fsq": "PetVetsOnline",
+   "categories": [
+    "Retail > Pet Supplies Store"
+   ],
+   "m": 16,
+   "tel": "(302) 966-9643",
+   "website": "https://petvetsonline.org"
+  },
+  {
+   "fsq": "Hayworth & Finch Café",
+   "categories": [
+    "Dining and Drinking > Restaurant"
+   ],
+   "m": 16,
+   "tel": "(302) 510-6194",
+   "website": "https://www.hayworthandfinch.com"
+  },
+  {
+   "fsq": "The Right Side Of The Track",
+   "categories": null,
+   "m": 16,
+   "tel": null,
+   "website": null
+  },
+  {
+   "fsq": "Brandywine Coffee Roasters",
+   "categories": [
+    "Business and Professional Services > Office > Corporate Coffee Shop"
+   ],
+   "m": 18,
+   "tel": "(302) 384-6336",
+   "website": "http://www.brandywinecoffeeroasters.com"
+  },
+  {
+   "fsq": "Sweet Charlie’s",
+   "categories": [
+    "Dining and Drinking > Dessert Shop > Ice Cream Parlor"
+   ],
+   "m": 18,
+   "tel": "(302) 482-3927",
+   "website": "https://sweetcharlies.com/locations/wilmingtonde/"
+  },
+  {
+   "fsq": "IRS Tax Attorney",
+   "categories": [
+    "Business and Professional Services > Legal Service > Law Office"
+   ],
+   "m": 18,
+   "tel": "(888) 577-9083",
+   "website": null
+  },
+  {
+   "fsq": "Gilpin Mortgage",
+   "categories": [
+    "Business and Professional Services > Financial Service > Loans Agency"
+   ],
+   "m": 18,
+   "tel": "(302) 656-5400",
+   "website": null
+  },
+  {
+   "fsq": "Delaware Local Food Exchange",
+   "categories": [
+    "Retail > Market",
+    "Retail > Food and Beverage Retail > Grocery Store > Organic Grocery"
+   ],
+   "m": 18,
+   "tel": "(302) 407-5579",
+   "website": "http://delocalfoodexchange.com"
+  },
+  {
+   "fsq": "Scratch Magoo's",
+   "categories": [
+    "Dining and Drinking > Restaurant > American Restaurant",
+    "Dining and Drinking > Bar"
+   ],
+   "m": 19,
+   "tel": "(302) 651-9188",
+   "website": "http://scratchmagoos.com"
+  },
+  {
+   "fsq": "Tom Foley's law office",
+   "categories": [
+    "Business and Professional Services > Legal Service > Law Office"
+   ],
+   "m": 20,
+   "tel": "(302) 658-3077",
+   "website": null
+  },
+  {
+   "fsq": "Del Rose Cafe",
+   "categories": [
+    "Dining and Drinking > Restaurant > Italian Restaurant",
+    "Dining and Drinking > Bar"
+   ],
+   "m": 20,
+   "tel": "(302) 656-3015",
+   "website": null
+  },
+  {
+   "fsq": "Satsuma",
+   "categories": [
+    "Dining and Drinking > Restaurant > Asian Restaurant"
+   ],
+   "m": 20,
+   "tel": "(302) 656-3015",
+   "website": "http://www.satsumakitchen.com"
+  },
+  {
+   "fsq": "El Diablo Burritos",
+   "categories": [
+    "Dining and Drinking > Restaurant > Mexican Restaurant > Burrito Restaurant"
+   ],
+   "m": 20,
+   "tel": "(302) 691-5532",
+   "website": "http://eldiabloburritos.com/"
+  },
+  {
+   "fsq": "Rockford Creamery",
+   "categories": [
+    "Dining and Drinking > Dessert Shop > Ice Cream Parlor"
+   ],
+   "m": 21,
+   "tel": null,
+   "website": null
+  },
+  {
+   "fsq": "Palazzo Garage Door LTD",
+   "categories": [
+    "Business and Professional Services > Home Improvement Service > Home Service"
+   ],
+   "m": 21,
+   "tel": "(302) 213-6464",
+   "website": null
+  },
+  {
+   "fsq": "The Bike Boutique",
+   "categories": [
+    "Retail > Sporting Goods Retail > Bicycle Store"
+   ],
+   "m": 21,
+   "tel": null,
+   "website": null
+  },
+  {
+   "fsq": "Poke Bowl",
+   "categories": [
+    "Dining and Drinking > Restaurant > Hawaiian Restaurant > Poke Restaurant"
+   ],
+   "m": 21,
+   "tel": "(302) 888-0888",
+   "website": null
+  },
+  {
+   "fsq": "TBB Cyclery",
+   "categories": [
+    "Retail > Sporting Goods Retail > Bicycle Store"
+   ],
+   "m": 21,
+   "tel": "(302) 543-4536",
+   "website": "http://www.tbbwilmington.com"
+  },
+  {
+   "fsq": "YBY Boxes USA",
+   "categories": [
+    "Retail > Print Store",
+    "Business and Professional Services > Business Service"
+   ],
+   "m": 21,
+   "tel": "(888) 800-8032",
+   "website": "http://www.ybyboxes.com"
+  },
+  {
+   "fsq": "Locksmith302 .",
+   "categories": [
+    "Business and Professional Services > Locksmith"
+   ],
+   "m": 21,
+   "tel": "(302) 364-5350",
+   "website": null
+  },
+  {
+   "fsq": "Dr. Peter Bandera's office",
+   "categories": [
+    "Health and Medicine > Physician > Doctor's Office"
+   ],
+   "m": 21,
+   "tel": "(302) 655-4200",
+   "website": null
+  },
+  {
+   "fsq": "Trolley Bikes",
+   "categories": [
+    "Retail > Sporting Goods Retail > Bicycle Store"
+   ],
+   "m": 21,
+   "tel": "(302) 543-4536",
+   "website": "http://www.tbbwilmington.com"
+  },
+  {
+   "fsq": "SUBWAY",
+   "categories": [
+    "Dining and Drinking > Restaurant > Sandwich Spot"
+   ],
+   "m": 21,
+   "tel": "(302) 482-3492",
+   "website": "http://subway.com"
+  },
+  {
+   "fsq": "2012 St. Patrick's Day Loop",
+   "categories": [
+    "Dining and Drinking > Bar"
+   ],
+   "m": 22,
+   "tel": null,
+   "website": null
+  },
+  {
+   "fsq": "Paul Pruitt Modern Photography",
+   "categories": [
+    "Business and Professional Services > Photography Service > Photography Lab"
+   ],
+   "m": 23,
+   "tel": "(302) 757-6821",
+   "website": "http://www.paulpruitt.com"
+  },
+  {
+   "fsq": "Jessica's apt",
+   "categories": null,
+   "m": 23,
+   "tel": null,
+   "website": null
+  },
+  {
+   "fsq": "Barbizon Chique Models & Talent",
+   "categories": [
+    "Business and Professional Services > Employment Agency"
+   ],
+   "m": 24,
+   "tel": "(302) 658-6666",
+   "website": "http://www.barbizonmodels.net"
+  },
+  {
+   "fsq": "Benjamin Moore",
+   "categories": [
+    "Business and Professional Services > Home Improvement Service > Painter"
+   ],
+   "m": 24,
+   "tel": "(302) 652-3521",
+   "website": "https://www.benjaminmoore.com"
+  },
+  {
+   "fsq": "B Frank Shinn Paint Co.",
+   "categories": [
+    "Business and Professional Services > Home Improvement Service > Doors and Windows Contractor",
+    "Business and Professional Services > Home Improvement Service > Painter",
+    "Business and Professional Services > Home Improvement Service > Professional Cleaning Service"
+   ],
+   "m": 24,
+   "tel": "(302) 652-3521",
+   "website": "http://www.shinnpaint.com"
+  },
+  {
+   "fsq": "SmartStyle",
+   "categories": [
+    "Business and Professional Services > Health and Beauty Service > Hair Salon"
+   ],
+   "m": 26,
+   "tel": "(302) 654-4477",
+   "website": "http://www.smartstyle.com"
+  },
+  {
+   "fsq": "Nail Design",
+   "categories": [
+    "Business and Professional Services > Health and Beauty Service > Nail Salon"
+   ],
+   "m": 26,
+   "tel": "(302) 622-8899",
+   "website": "https://takelessons.com/wilmington/nail-design-lessons"
+  },
+  {
+   "fsq": "Moore Brothers Wine & Spirits",
+   "categories": [
+    "Retail > Food and Beverage Retail > Wine Store"
+   ],
+   "m": 26,
+   "tel": "(302) 498-0360",
+   "website": "http://www.moorebrothers.com/"
+  },
+  {
+   "fsq": "Aztec Commercial Printing",
+   "categories": [
+    "Retail > Print Store"
+   ],
+   "m": 26,
+   "tel": "(302) 575-1993",
+   "website": "http://www.aztecde.com/"
+  },
+  {
+   "fsq": "Murphy Garage Door LLC",
+   "categories": [
+    "Business and Professional Services > Home Improvement Service > Home Service"
+   ],
+   "m": 26,
+   "tel": "(302) 492-2047",
+   "website": null
+  },
+  {
+   "fsq": "Bohemy Salon Co.",
+   "categories": [
+    "Business and Professional Services > Health and Beauty Service"
+   ],
+   "m": 27,
+   "tel": null,
+   "website": null
+  },
+  {
+   "fsq": "Delaware Chiropractic",
+   "categories": [
+    "Health and Medicine > Chiropractor"
+   ],
+   "m": 27,
+   "tel": "(302) 777-3431",
+   "website": null
+  },
+  {
+   "fsq": "Honeybee Kitchen",
+   "categories": [
+    "Retail > Food and Beverage Retail"
+   ],
+   "m": 27,
+   "tel": "(302) 407-5579",
+   "website": "http://honeybeekitchenandmarket.com"
+  },
+  {
+   "fsq": "Trolley Web",
+   "categories": [
+    "Business and Professional Services > Technology Business > Website Designer"
+   ],
+   "m": 27,
+   "tel": "(302) 468-7247",
+   "website": "http://trolleyweb.com"
+  },
+  {
+   "fsq": "McClafferty Printing",
+   "categories": [
+    "Business and Professional Services > Office"
+   ],
+   "m": 27,
+   "tel": null,
+   "website": null
+  },
+  {
+   "fsq": "Shinn's Paint",
+   "categories": [
+    "Retail > Hardware Store"
+   ],
+   "m": 27,
+   "tel": null,
+   "website": null
+  },
+  {
+   "fsq": "Abbey Wood Works",
+   "categories": [
+    "Retail > Construction Supplies Store"
+   ],
+   "m": 28,
+   "tel": "(302) 622-3948",
+   "website": null
+  },
+  {
+   "fsq": "The Castro Firm, Inc.",
+   "categories": [
+    "Business and Professional Services > Legal Service > Law Office"
+   ],
+   "m": 28,
+   "tel": "(302) 225-5700",
+   "website": "http://www.thecastrofirm.com"
+  },
+  {
+   "fsq": "Community 5k for Wilmington Police Officer Justin Wilkers",
+   "categories": [
+    "Sports and Recreation > Running and Track > Track",
+    "Business and Professional Services > Event Space"
+   ],
+   "m": 28,
+   "tel": null,
+   "website": null
+  },
+  {
+   "fsq": "Ratchet Infotech",
+   "categories": [
+    "Business and Professional Services > Computer Repair Service"
+   ],
+   "m": 30,
+   "tel": "(877) 514-6954",
+   "website": "http://www.ratchetinfotech.us"
+  },
+  {
+   "fsq": "GNC",
+   "categories": [
+    "Retail > Supplement Store",
+    "Retail > Food and Beverage Retail > Health Food Store"
+   ],
+   "m": 30,
+   "tel": "(302) 656-8999",
+   "website": "http://stores.gnc.com/wilmington-de-8233"
+  },
+  {
+   "fsq": "Dr. James Bonner Office",
+   "categories": [
+    "Health and Medicine > Physician > Doctor's Office"
+   ],
+   "m": 30,
+   "tel": null,
+   "website": null
+  },
+  {
+   "fsq": "Connie Barba Insurance Agency Inc - State Farm",
+   "categories": [
+    "Business and Professional Services > Financial Service",
+    "Business and Professional Services > Legal Service"
+   ],
+   "m": 30,
+   "tel": "(302) 429-0300",
+   "website": "https://www.conniebarba.com"
+  },
+  {
+   "fsq": "State Farm Insurance",
+   "categories": [
+    "Business and Professional Services > Insurance Agency"
+   ],
+   "m": 30,
+   "tel": "(302) 429-0300",
+   "website": "http://www.statefarm.com"
+  },
+  {
+   "fsq": "Wilmington Police & Fire FCU",
+   "categories": [
+    "Business and Professional Services > Financial Service > Banking and Finance > Credit Union"
+   ],
+   "m": 31,
+   "tel": null,
+   "website": null
+  },
+  {
+   "fsq": "Light Up The Queen Fdn",
+   "categories": null,
+   "m": 32,
+   "tel": "(302) 225-3000",
+   "website": "http://www.lightupthequeen.org"
+  },
+  {
+   "fsq": "Shofor, Inc.",
+   "categories": [
+    "Business and Professional Services > Office"
+   ],
+   "m": 32,
+   "tel": null,
+   "website": "https://shofor.net"
+  },
+  {
+   "fsq": "Kentmere Veterinary",
+   "categories": [
+    "Health and Medicine > Veterinarian"
+   ],
+   "m": 32,
+   "tel": "(302) 655-6610",
+   "website": "http://www.kentmerevethospital.com"
+  },
+  {
+   "fsq": "Sunoco",
+   "categories": [
+    "Travel and Transportation > Fuel Station"
+   ],
+   "m": 32,
+   "tel": null,
+   "website": "https://www.sunoco.com/locations/store/1712-lovering-ave-wilmington-de-8002528701"
+  },
+  {
+   "fsq": "Williams Humphreys & Company",
+   "categories": [
+    "Business and Professional Services > Office > Corporate Amenity"
+   ],
+   "m": 33,
+   "tel": "(302) 225-3000",
+   "website": "http://www.whcompany.com"
+  },
+  {
+   "fsq": "Monster Tree Service",
+   "categories": [
+    "Landmarks and Outdoors > Tree"
+   ],
+   "m": 33,
+   "tel": "(610) 444-8540",
+   "website": "http://www.monstertree85408082-435920-sml-1.hibustudio.com"
+  },
+  {
+   "fsq": "Versalign",
+   "categories": [
+    "Community and Government > Education > Computer Training School"
+   ],
+   "m": 33,
+   "tel": "(302) 225-7800",
+   "website": "http://versalign.com"
+  },
+  {
+   "fsq": "Brew HaHa",
+   "categories": [
+    "Dining and Drinking > Cafe, Coffee, and Tea House > Coffee Shop"
+   ],
+   "m": 33,
+   "tel": "(302) 478-7227",
+   "website": "http://www.brew-haha.com/"
+  },
+  {
+   "fsq": "Piccolina Toscana",
+   "categories": [
+    "Dining and Drinking > Restaurant > Italian Restaurant",
+    "Dining and Drinking > Bar > Lounge"
+   ],
+   "m": 33,
+   "tel": "(302) 654-8001",
+   "website": "https://www.piccolinatoscana.com"
+  },
+  {
+   "fsq": "Explore Solution",
+   "categories": [
+    "Business and Professional Services > Technology Business > IT Service"
+   ],
+   "m": 33,
+   "tel": "(760) 201-0111",
+   "website": null
+  },
+  {
+   "fsq": "LyteGuards IV Wellness",
+   "categories": [
+    "Business and Professional Services > Health and Beauty Service"
+   ],
+   "m": 33,
+   "tel": null,
+   "website": null
+  },
+  {
+   "fsq": "Carspecken Scott Gallery & Custom Framing",
+   "categories": [
+    "Retail > Framing Store"
+   ],
+   "m": 34,
+   "tel": "(302) 655-7173",
+   "website": "http://www.carspeckenscott.com"
+  },
+  {
+   "fsq": "Rossi Cosmetics",
+   "categories": [
+    "Business and Professional Services > Health and Beauty Service"
+   ],
+   "m": 34,
+   "tel": "(302) 703-3222",
+   "website": null
+  },
+  {
+   "fsq": "Blue Streak",
+   "categories": [
+    "Arts and Entertainment > Art Gallery"
+   ],
+   "m": 35,
+   "tel": "(302) 429-0506",
+   "website": null
+  },
+  {
+   "fsq": "Bloom",
+   "categories": [
+    "Retail > Boutique"
+   ],
+   "m": 35,
+   "tel": "(302) 510-4990",
+   "website": "http://www.bloomfolly.com"
+  },
+  {
+   "fsq": "Gorelick Appraisals",
+   "categories": [
+    "Business and Professional Services > Real Estate Service > Real Estate Appraiser"
+   ],
+   "m": 35,
+   "tel": "(302) 429-0576",
+   "website": "http://www.gorelickappraisals.com"
+  },
+  {
+   "fsq": "Cherub Salon",
+   "categories": [
+    "Business and Professional Services > Health and Beauty Service > Hair Salon"
+   ],
+   "m": 35,
+   "tel": null,
+   "website": null
+  },
+  {
+   "fsq": "Especial Day",
+   "categories": null,
+   "m": 36,
+   "tel": null,
+   "website": null
+  },
+  {
+   "fsq": "Simply Hair",
+   "categories": [
+    "Business and Professional Services > Health and Beauty Service"
+   ],
+   "m": 36,
+   "tel": null,
+   "website": null
+  },
+  {
+   "fsq": "Instant Tech Support",
+   "categories": [
+    "Business and Professional Services > Office > Tech Startup"
+   ],
+   "m": 37,
+   "tel": "(877) 514-6954",
+   "website": "http://www.ratchetinfotech.us"
+  },
+  {
+   "fsq": "Business Builders For",
+   "categories": [
+    "Business and Professional Services > Financial Service > Accounting and Bookkeeping Service"
+   ],
+   "m": 37,
+   "tel": "(302) 225-8800",
+   "website": "http://www.helpformybusinesstoday.com"
+  },
+  {
+   "fsq": "Cali's Collections",
+   "categories": [
+    "Retail > Boutique"
+   ],
+   "m": 37,
+   "tel": null,
+   "website": "http://caliscollections.com"
+  },
+  {
+   "fsq": "Opa! Opa",
+   "categories": [
+    "Dining and Drinking > Restaurant > Greek Restaurant"
+   ],
+   "m": 37,
+   "tel": "(302) 654-4500",
+   "website": "https://opaopagyros.com"
+  },
+  {
+   "fsq": "Cantina di Napoli",
+   "categories": [
+    "Dining and Drinking > Restaurant > Italian Restaurant"
+   ],
+   "m": 37,
+   "tel": "(302) 777-3300",
+   "website": "http://cantinadinapoli.com"
+  },
+  {
+   "fsq": "Fabrizio Salon & Spa",
+   "categories": [
+    "Business and Professional Services > Health and Beauty Service > Hair Salon",
+    "Business and Professional Services > Health and Beauty Service > Spa",
+    "Business and Professional Services > Health and Beauty Service > Nail Salon"
+   ],
+   "m": 37,
+   "tel": "(302) 656-8660",
+   "website": "http://www.fabriziosalonspa.com"
+  },
+  {
+   "fsq": "Flirt Boutique",
+   "categories": [
+    "Retail > Boutique"
+   ],
+   "m": 37,
+   "tel": "(302) 656-7467",
+   "website": "http://www.flirtboutique.com"
+  },
+  {
+   "fsq": "The Right Side of the Tracks",
+   "categories": null,
+   "m": 37,
+   "tel": null,
+   "website": null
+  },
+  {
+   "fsq": "The Travel Company",
+   "categories": [
+    "Travel and Transportation"
+   ],
+   "m": 37,
+   "tel": "(302) 652-6263",
+   "website": "http://www.travelcompany.ws"
+  },
+  {
+   "fsq": "Delaware Eye Associates",
+   "categories": [
+    "Health and Medicine > Optometrist"
+   ],
+   "m": 37,
+   "tel": "(302) 777-4794",
+   "website": "http://www.delawarevision.com"
+  },
+  {
+   "fsq": "WebHostFace",
+   "categories": [
+    "Business and Professional Services > Technology Business > IT Service"
+   ],
+   "m": 37,
+   "tel": "(866) 389-6676",
+   "website": "https://www.webhostface.com"
+  },
+  {
+   "fsq": "Sunrise Pc Support",
+   "categories": [
+    "Business and Professional Services"
+   ],
+   "m": 37,
+   "tel": "(888) 703-9488",
+   "website": "http://www.sunrisepcsupport.com"
+  },
+  {
+   "fsq": "AudioBuy LLC",
+   "categories": [
+    "Retail > Music Store"
+   ],
+   "m": 37,
+   "tel": "(888) 582-5147",
+   "website": null
+  },
+  {
+   "fsq": "The Makeup Studio",
+   "categories": [
+    "Retail > Cosmetics Store"
+   ],
+   "m": 38,
+   "tel": "(302) 622-9425",
+   "website": null
+  },
+  {
+   "fsq": "Avenue Cuts",
+   "categories": [
+    "Business and Professional Services > Health and Beauty Service > Hair Salon"
+   ],
+   "m": 38,
+   "tel": "(302) 655-1718",
+   "website": null
+  },
+  {
+   "fsq": "Ugly's Bed & Breakfast",
+   "categories": [
+    "Dining and Drinking > Bar > Speakeasy"
+   ],
+   "m": 38,
+   "tel": null,
+   "website": null
+  },
+  {
+   "fsq": "Decoro Consulting",
+   "categories": [
+    "Business and Professional Services > Office > Business and Strategy Consulting Office"
+   ],
+   "m": 38,
+   "tel": "(443) 214-9099",
+   "website": "https://www.decoroconsulting.com"
+  },
+  {
+   "fsq": "Dr. Sean B. Maas (Spinal Pain & Injury Specialists of DE)",
+   "categories": [
+    "Health and Medicine > Physician > Doctor's Office"
+   ],
+   "m": 38,
+   "tel": null,
+   "website": null
+  },
+  {
+   "fsq": "Quest Diagnostics",
+   "categories": [
+    "Health and Medicine > Medical Lab"
+   ],
+   "m": 38,
+   "tel": "(302) 575-1119",
+   "website": "http://www.questdiagnostics.com/home.html"
+  },
+  {
+   "fsq": "Redbox",
+   "categories": [
+    "Retail > Video Store"
+   ],
+   "m": 38,
+   "tel": "(866) 733-2693",
+   "website": "http://www.redbox.com/locations/delaware/wilmington/19806/23959"
+  },
+  {
+   "fsq": "Quest",
+   "categories": [
+    "Health and Medicine > Medical Lab"
+   ],
+   "m": 38,
+   "tel": null,
+   "website": null
+  },
+  {
+   "fsq": "Dr Brian Mowll",
+   "categories": [
+    "Health and Medicine > Nutritionist"
+   ],
+   "m": 38,
+   "tel": "(302) 743-2328",
+   "website": "https://www.drmowll.com"
+  },
+  {
+   "fsq": "Teased Styling Studio",
+   "categories": [
+    "Business and Professional Services > Health and Beauty Service"
+   ],
+   "m": 38,
+   "tel": null,
+   "website": null
+  },
+  {
+   "fsq": "Ober R Kline Picture Framing",
+   "categories": [
+    "Retail > Framing Store"
+   ],
+   "m": 39,
+   "tel": "(302) 658-8222",
+   "website": null
+  },
+  {
+   "fsq": "Cherub Salon and Day Spa",
+   "categories": [
+    "Business and Professional Services > Health and Beauty Service > Hair Salon"
+   ],
+   "m": 39,
+   "tel": "(302) 777-7717",
+   "website": "http://westongroupinc.com"
+  },
+  {
+   "fsq": "Delaware Avenue Farmers Market",
+   "categories": [
+    "Retail > Market"
+   ],
+   "m": 39,
+   "tel": "(302) 562-5132",
+   "website": null
+  },
+  {
+   "fsq": "Island Fin Poke",
+   "categories": [
+    "Dining and Drinking > Restaurant > Hawaiian Restaurant"
+   ],
+   "m": 39,
+   "tel": "(302) 654-8793",
+   "website": "http://www.islandfinpoke.com"
+  },
+  {
+   "fsq": "Curves Weight Loss Center",
+   "categories": [
+    "Sports and Recreation > Gym and Studio > Gym"
+   ],
+   "m": 39,
+   "tel": "(302) 425-5665",
+   "website": "http://curves.com"
+  },
+  {
+   "fsq": "Ooh La La the Makeup Studio",
+   "categories": [
+    "Retail > Cosmetics Store"
+   ],
+   "m": 40,
+   "tel": "(302) 622-9425",
+   "website": null
+  },
+  {
+   "fsq": "Trolley Tap House",
+   "categories": [
+    "Dining and Drinking > Bar > Pub"
+   ],
+   "m": 40,
+   "tel": "(302) 652-2255",
+   "website": "http://www.trolleytaphouse.com"
+  },
+  {
+   "fsq": "Rockford Map Gallery",
+   "categories": [
+    "Retail > Gift Store",
+    "Retail > Bookstore",
+    "Retail > Print Store"
+   ],
+   "m": 40,
+   "tel": "(302) 998-6009",
+   "website": "http://rockfordpublishing.com"
+  },
+  {
+   "fsq": "Sunoco",
+   "categories": [
+    "Travel and Transportation > Fuel Station"
+   ],
+   "m": 41,
+   "tel": "(302) 656-9096",
+   "website": "https://www.sunoco.com/locations/store/1701-pennsylvania-ave-wilmington-de-0520206402"
+  },
+  {
+   "fsq": "C.R. Hooligan's",
+   "categories": [
+    "Dining and Drinking > Bar > Sports Bar",
+    "Dining and Drinking > Restaurant > American Restaurant"
+   ],
+   "m": 41,
+   "tel": "(302) 652-2255",
+   "website": "http://www.catherinerooneys.com/hooligans/"
+  },
+  {
+   "fsq": "Little Nest",
+   "categories": [
+    "Business and Professional Services > Photography Service"
+   ],
+   "m": 43,
+   "tel": "(302) 384-6355",
+   "website": "http://www.littlenestphoto.com"
+  },
+  {
+   "fsq": "Morgan's of DE",
+   "categories": [
+    "Retail > Boutique"
+   ],
+   "m": 43,
+   "tel": "(302) 658-0968",
+   "website": null
+  },
+  {
+   "fsq": "7 Eleven",
+   "categories": [
+    "Dining and Drinking > Snack Place"
+   ],
+   "m": 43,
+   "tel": null,
+   "website": null
+  },
+  {
+   "fsq": "Sunna Juice Bar and Cafe",
+   "categories": [
+    "Dining and Drinking > Juice Bar"
+   ],
+   "m": 43,
+   "tel": null,
+   "website": null
+  },
+  {
+   "fsq": "Toscana Catering",
+   "categories": [
+    "Business and Professional Services > Food and Beverage Service"
+   ],
+   "m": 43,
+   "tel": "(302) 654-8001",
+   "website": "http://piccolinatoscana.com"
+  },
+  {
+   "fsq": "WSFS Bank",
+   "categories": [
+    "Business and Professional Services > Financial Service > Banking and Finance > Bank"
+   ],
+   "m": 43,
+   "tel": "(302) 571-6516",
+   "website": "https://locations.wsfsbank.com/wsfs-bank-0f773df33c35"
+  },
+  {
+   "fsq": "Ye Us",
+   "categories": null,
+   "m": 43,
+   "tel": "(302) 327-8216",
+   "website": "http://itsw.at"
+  },
+  {
+   "fsq": "Gemini Hair Designs",
+   "categories": [
+    "Business and Professional Services > Health and Beauty Service > Hair Salon"
+   ],
+   "m": 43,
+   "tel": "(302) 654-9371",
+   "website": "http://www.geminihairdesign.com"
+  },
+  {
+   "fsq": "Nutriform",
+   "categories": [
+    "Retail > Food and Beverage Retail > Grocery Store > Organic Grocery",
+    "Retail > Food and Beverage Retail > Health Food Store"
+   ],
+   "m": 43,
+   "tel": "(302) 668-1353",
+   "website": null
+  },
+  {
+   "fsq": "LeadsRain",
+   "categories": [
+    "Business and Professional Services > Office > Tech Startup"
+   ],
+   "m": 43,
+   "tel": "(302) 397-0096",
+   "website": "http://www.leadsrain.com"
+  },
+  {
+   "fsq": "Feast Card",
+   "categories": [
+    "Dining and Drinking > Restaurant > American Restaurant"
+   ],
+   "m": 43,
+   "tel": "(407) 208-2086",
+   "website": "https://feastcard.com"
+  },
+  {
+   "fsq": "The PNC Financial Services Group",
+   "categories": [
+    "Business and Professional Services > Financial Service > Banking and Finance > Bank"
+   ],
+   "m": 44,
+   "tel": null,
+   "website": null
+  },
+  {
+   "fsq": "The IRA Guys",
+   "categories": [
+    "Business and Professional Services > Business Service"
+   ],
+   "m": 44,
+   "tel": "(302) 472-4897",
+   "website": "http://www.theiraguys.com"
+  },
+  {
+   "fsq": "FedEx",
+   "categories": [
+    "Business and Professional Services > Shipping, Freight, and Material Transportation Service",
+    "Retail > Print Store"
+   ],
+   "m": 44,
+   "tel": "(800) 463-3339",
+   "website": "http://www.fedex.com/us/office"
+  },
+  {
+   "fsq": "LibertyX Bitcoin ATM",
+   "categories": null,
+   "m": 44,
+   "tel": "(800) 511-8940",
+   "website": "https://libertyx.com/a/buy-bitcoin/locations/l0qd1054afgn"
+  },
+  {
+   "fsq": "VoIP Consulting Group, LLC",
+   "categories": [
+    "Business and Professional Services > Technology Business > IT Service"
+   ],
+   "m": 44,
+   "tel": "(844) 332-5185",
+   "website": "http://www.voipcg.com"
+  },
+  {
+   "fsq": "Dino's Steaks",
+   "categories": [
+    "Dining and Drinking > Restaurant > American Restaurant"
+   ],
+   "m": 44,
+   "tel": "(302) 543-7678",
+   "website": null
+  },
+  {
+   "fsq": "Silly dogs Grooming Services",
+   "categories": [
+    "Business and Professional Services > Pet Service > Pet Grooming Service"
+   ],
+   "m": 44,
+   "tel": "(302) 339-9606",
+   "website": "http://sillydogsgroomingservices.com"
+  },
+  {
+   "fsq": "Walgreens",
+   "categories": [
+    "Retail > Pharmacy"
+   ],
+   "m": 44,
+   "tel": "(302) 655-6397",
+   "website": "https://www.walgreens.com/locator/walgreens-1a+trolley+sq-wilmington-de-19806/id=11014"
+  },
+  {
+   "fsq": "Temptations New York Deli",
+   "categories": [
+    "Dining and Drinking > Restaurant > Deli"
+   ],
+   "m": 44,
+   "tel": "(302) 429-9162",
+   "website": null
+  },
+  {
+   "fsq": "Concord Chiropractic",
+   "categories": [
+    "Health and Medicine > Chiropractor"
+   ],
+   "m": 44,
+   "tel": null,
+   "website": null
+  },
+  {
+   "fsq": "Oriental Massage",
+   "categories": [
+    "Business and Professional Services > Health and Beauty Service > Massage Clinic",
+    "Business and Professional Services > Health and Beauty Service > Spa"
+   ],
+   "m": 44,
+   "tel": "(302) 428-8866",
+   "website": "http://www.orientalmassagede.com"
+  },
+  {
+   "fsq": "Gaudiello's Italian Hoagies",
+   "categories": [
+    "Dining and Drinking > Restaurant > Sandwich Spot"
+   ],
+   "m": 44,
+   "tel": "(302) 428-1060",
+   "website": "http://sandwichmob.com"
+  },
+  {
+   "fsq": "The Mac Shop",
+   "categories": [
+    "Retail > Computers and Electronics Retail > Electronics Store"
+   ],
+   "m": 44,
+   "tel": "(888) 947-6227",
+   "website": "http://www.demacshop.com"
+  },
+  {
+   "fsq": "Wireclass",
+   "categories": [
+    "Business and Professional Services > Employment Agency"
+   ],
+   "m": 44,
+   "tel": "(302) 261-9173",
+   "website": null
+  },
+  {
+   "fsq": "First Regional Benefits",
+   "categories": [
+    "Health and Medicine > Medical Center"
+   ],
+   "m": 44,
+   "tel": "(800) 239-5410",
+   "website": "http://www.frbclub.com"
+  },
+  {
+   "fsq": "PureLocal Business Directory",
+   "categories": [
+    "Business and Professional Services > Business Center"
+   ],
+   "m": 44,
+   "tel": "(302) 319-4527",
+   "website": null
+  },
+  {
+   "fsq": "Adoptions From The Heart - Wilmington, DE",
+   "categories": [
+    "Business and Professional Services > Child Care Service"
+   ],
+   "m": 44,
+   "tel": "(302) 658-8883",
+   "website": "https://afth.org/office-locations/delaware-child-adoption-agency/"
+  },
+  {
+   "fsq": "In2PcFix LLC",
+   "categories": [
+    "Business and Professional Services > Technology Business > IT Service"
+   ],
+   "m": 44,
+   "tel": "(888) 489-3095",
+   "website": "http://www.in2pcfix.com"
+  },
+  {
+   "fsq": "Global Accountancy Institute, Inc.",
+   "categories": null,
+   "m": 44,
+   "tel": "(302) 261-3676",
+   "website": "https://www.globalaccountancycollege.com"
+  },
+  {
+   "fsq": "Gaming International",
+   "categories": [
+    "Retail > Computers and Electronics Retail > Video Games Store"
+   ],
+   "m": 44,
+   "tel": "(302) 966-9372",
+   "website": null
+  },
+  {
+   "fsq": "Rumspringaaaaaaaa",
+   "categories": [
+    "Community and Government > Residential Building > Apartment or Condo"
+   ],
+   "m": 44,
+   "tel": null,
+   "website": null
+  },
+  {
+   "fsq": "New Home Cleaning and Organizing",
+   "categories": [
+    "Business and Professional Services > Business Service"
+   ],
+   "m": 45,
+   "tel": "(856) 357-5731",
+   "website": "https://www.nhcofreshstart.com"
+  },
+  {
+   "fsq": "Trolley Square area",
+   "categories": [
+    "Landmarks and Outdoors > States and Municipalities > Neighborhood"
+   ],
+   "m": 45,
+   "tel": null,
+   "website": null
+  },
+  {
+   "fsq": "Ward's Fine Wine and Liquors",
+   "categories": [
+    "Retail > Food and Beverage Retail > Liquor Store",
+    "Dining and Drinking > Winery"
+   ],
+   "m": 46,
+   "tel": "(302) 656-8448",
+   "website": "http://wardsfinewines.com"
+  },
+  {
+   "fsq": "Sky Smokeshop",
+   "categories": [
+    "Retail > Tobacco Store"
+   ],
+   "m": 46,
+   "tel": "(302) 842-2936",
+   "website": null
+  },
+  {
+   "fsq": "La Belle Artistry",
+   "categories": [
+    "Business and Professional Services > Health and Beauty Service"
+   ],
+   "m": 46,
+   "tel": "(302) 656-0555",
+   "website": "http://www.labelle-artistry.com"
+  },
+  {
+   "fsq": "A Minor Tune Up",
+   "categories": [
+    "Retail > Music Store"
+   ],
+   "m": 47,
+   "tel": "(302) 658-1587",
+   "website": "http://www.aminortuneup.com"
+  },
+  {
+   "fsq": "Dark Hearts Society Meeting",
+   "categories": [
+    "Arts and Entertainment"
+   ],
+   "m": 47,
+   "tel": null,
+   "website": null
+  },
+  {
+   "fsq": "Navy Federal Credit Union",
+   "categories": [
+    "Business and Professional Services > Financial Service > Banking and Finance > Credit Union"
+   ],
+   "m": 47,
+   "tel": null,
+   "website": "https://www.navyfederal.org"
+  },
+  {
+   "fsq": "7-Eleven",
+   "categories": [
+    "Retail > Convenience Store"
+   ],
+   "m": 47,
+   "tel": "(302) 655-4864",
+   "website": "https://www.7-eleven.com/locations/de/wilmington/1801-pennsylvania-ave-20027"
+  },
+  {
+   "fsq": "Urologic Associates Of DE",
+   "categories": [
+    "Health and Medicine > Physician > Doctor's Office"
+   ],
+   "m": 47,
+   "tel": null,
+   "website": null
+  },
+  {
+   "fsq": "Toscana To Go",
+   "categories": [
+    "Dining and Drinking > Restaurant > Italian Restaurant"
+   ],
+   "m": 47,
+   "tel": "(302) 655-8600",
+   "website": "https://www.piccolinatoscana.com"
+  },
+  {
+   "fsq": "One-On-One Fitness",
+   "categories": [
+    "Sports and Recreation > Gym and Studio"
+   ],
+   "m": 48,
+   "tel": "(302) 655-2985",
+   "website": null
+  },
+  {
+   "fsq": "Liberty Gas",
+   "categories": [
+    "Travel and Transportation > Fuel Station"
+   ],
+   "m": 48,
+   "tel": "(302) 658-2246",
+   "website": null
+  },
+  {
+   "fsq": "The Velvet Onyx",
+   "categories": null,
+   "m": 49,
+   "tel": null,
+   "website": null
+  },
+  {
+   "fsq": "Citibank",
+   "categories": null,
+   "m": 49,
+   "tel": null,
+   "website": "https://www.citi.com"
+  },
+  {
+   "fsq": "petal pushers",
+   "categories": [
+    "Retail > Flower Store"
+   ],
+   "m": 49,
+   "tel": "(302) 654-4236",
+   "website": "http://www.petalpushersdel.com"
+  },
+  {
+   "fsq": "Emapta",
+   "categories": [
+    "Business and Professional Services > Employment Agency"
+   ],
+   "m": 49,
+   "tel": "(888) 723-5470",
+   "website": "https://emapta.com"
+  },
+  {
+   "fsq": "Global Essentials INC",
+   "categories": [
+    "Business and Professional Services > Technology Business > IT Service",
+    "Business and Professional Services > Repair Service"
+   ],
+   "m": 49,
+   "tel": "(888) 305-5333",
+   "website": "https://www.globalessentialsitsupport.com"
+  },
+  {
+   "fsq": "Curves",
+   "categories": [
+    "Sports and Recreation > Gym and Studio"
+   ],
+   "m": 49,
+   "tel": "(302) 425-5665",
+   "website": "http://www.curves.com"
+  },
+  {
+   "fsq": "Hair Technics Limited",
+   "categories": [
+    "Business and Professional Services > Health and Beauty Service"
+   ],
+   "m": 49,
+   "tel": "(302) 652-7451",
+   "website": "http://hairtechnicsinternational.com"
+  },
+  {
+   "fsq": "IncPlan(USA)",
+   "categories": null,
+   "m": 49,
+   "tel": null,
+   "website": null
+  },
+  {
+   "fsq": "lovering studio",
+   "categories": [
+    "Sports and Recreation > Gym and Studio > Pilates Studio"
+   ],
+   "m": 49,
+   "tel": "(603) 438-5009",
+   "website": "http://www.loveringstudio.com"
+  },
+  {
+   "fsq": "By Her Hand Tattoos",
+   "categories": [
+    "Business and Professional Services > Health and Beauty Service > Tattoo Parlor"
+   ],
+   "m": 49,
+   "tel": null,
+   "website": null
+  },
+  {
+   "fsq": "Trustco Bank",
+   "categories": null,
+   "m": 50,
+   "tel": null,
+   "website": "https://www.trustcobank.com"
+  },
+  {
+   "fsq": "Blue Rhino",
+   "categories": [
+    "Business and Professional Services > Chemicals and Gasses Manufacturer"
+   ],
+   "m": 50,
+   "tel": "(302) 656-9096",
+   "website": "https://bluerhino.com"
+  },
+  {
+   "fsq": "Infinite Zen",
+   "categories": [
+    "Business and Professional Services > Office"
+   ],
+   "m": 50,
+   "tel": null,
+   "website": null
+  },
+  {
+   "fsq": "Oxxy Nutry",
+   "categories": [
+    "Retail > Sporting Goods Retail"
+   ],
+   "m": 50,
+   "tel": null,
+   "website": null
+  },
+  {
+   "fsq": "Alcoholics Anonymous",
+   "categories": [
+    "Community and Government > Addiction Treatment Center"
+   ],
+   "m": 50,
+   "tel": "(302) 655-5113",
+   "website": "http://www.ndiaa.org"
+  },
+  {
+   "fsq": "John Barber Law Office",
+   "categories": [
+    "Business and Professional Services > Legal Service > Law Office"
+   ],
+   "m": 50,
+   "tel": "(302) 652-1000",
+   "website": "https://www.johnbarberlaw.com"
+  },
+  {
+   "fsq": "Arjula Technologies",
+   "categories": [
+    "Business and Professional Services"
+   ],
+   "m": 50,
+   "tel": "(302) 319-9909",
+   "website": "http://arjulasystems.com"
+  },
+  {
+   "fsq": "Blake & Vaughan Engineering",
+   "categories": [
+    "Business and Professional Services > Office"
+   ],
+   "m": 50,
+   "tel": "(302) 888-1780",
+   "website": "http://blakevaughan.com"
+  },
+  {
+   "fsq": "WeMakeLeads",
+   "categories": [
+    "Business and Professional Services > Advertising Agency"
+   ],
+   "m": 50,
+   "tel": "(302) 918-5563",
+   "website": "https://www.wemakeleads.net"
+  },
+  {
+   "fsq": "Northern DE Intergroup of AA",
+   "categories": [
+    "Business and Professional Services > Business Center"
+   ],
+   "m": 50,
+   "tel": "(302) 655-5113",
+   "website": "http://ndiaa.org"
+  },
+  {
+   "fsq": "Tainted Flesh Body Art",
+   "categories": [
+    "Business and Professional Services > Health and Beauty Service > Tattoo Parlor"
+   ],
+   "m": 50,
+   "tel": null,
+   "website": null
+  },
+  {
+   "fsq": "Toscana Renovation Coupon",
+   "categories": null,
+   "m": 51,
+   "tel": "(302) 654-8001",
+   "website": null
+  },
+  {
+   "fsq": "Trolley Grooming Lounge",
+   "categories": [
+    "Business and Professional Services > Health and Beauty Service"
+   ],
+   "m": 51,
+   "tel": "(302) 407-6227",
+   "website": "http://trolleygroominglounge.com"
+  },
+  {
+   "fsq": "Shift-A Hair Salon",
+   "categories": [
+    "Business and Professional Services > Health and Beauty Service > Hair Salon"
+   ],
+   "m": 51,
+   "tel": "(302) 543-7622",
+   "website": "http://www.shiftahairsalon.com"
+  },
+  {
+   "fsq": "Karen Optical",
+   "categories": [
+    "Retail > Eyecare Store"
+   ],
+   "m": 52,
+   "tel": "(302) 428-9900",
+   "website": "http://www.karenoptical.com"
+  },
+  {
+   "fsq": "Doherty Funeral Home",
+   "categories": [
+    "Business and Professional Services > Funeral Home"
+   ],
+   "m": 53,
+   "tel": "(302) 652-6811",
+   "website": "http://www.dohertyfh.com"
+  },
+  {
+   "fsq": "Ball So Hard University",
+   "categories": [
+    "Community and Government > Education > College and University > College Technology Building",
+    "Community and Government > Education > Primary and Secondary School > High School"
+   ],
+   "m": 53,
+   "tel": null,
+   "website": null
+  },
+  {
+   "fsq": "Runys",
+   "categories": null,
+   "m": 53,
+   "tel": null,
+   "website": null
+  },
+  {
+   "fsq": "Psy-C.O.R.E. Animal Mutations Division :: Level 6",
+   "categories": [
+    "Community and Government > Government Building"
+   ],
+   "m": 54,
+   "tel": null,
+   "website": null
+  },
+  {
+   "fsq": "Redbox",
+   "categories": [
+    "Retail > Video Store"
+   ],
+   "m": 54,
+   "tel": "(866) 733-2693",
+   "website": "http://www.redbox.com/locations/delaware/wilmington/19806/30746"
+  },
+  {
+   "fsq": "HotBox by Wiz Khalifa",
+   "categories": null,
+   "m": 54,
+   "tel": "(877) 485-8339",
+   "website": "https://hotboxbywizkhalifa.com"
+  },
+  {
+   "fsq": "Wild Wild Wings",
+   "categories": null,
+   "m": 54,
+   "tel": "(888) 666-1179",
+   "website": "https://wildwildwings.com"
+  },
+  {
+   "fsq": "The Wing Dynasty",
+   "categories": null,
+   "m": 54,
+   "tel": "(888) 666-3087",
+   "website": "https://eatthewingdynasty.com"
+  },
+  {
+   "fsq": "Firebelly Wings",
+   "categories": null,
+   "m": 54,
+   "tel": "(888) 663-3735",
+   "website": "https://firebellywings.com"
+  },
+  {
+   "fsq": "Empanadas United - Lovering",
+   "categories": null,
+   "m": 54,
+   "tel": "(302) 729-0205",
+   "website": "https://www.order.store/store/empanadas-united/AVgdRmmUVfqdtZIr2QNxQw"
+  },
+  {
+   "fsq": "Union Park BMW",
+   "categories": [
+    "Retail > Automotive Retail > Car Dealership",
+    "Business and Professional Services > Automotive Service > Automotive Repair Shop"
+   ],
+   "m": 55,
+   "tel": "(302) 778-9917",
+   "website": "https://www.unionparkbmw.com"
+  },
+  {
+   "fsq": "Dr D",
+   "categories": [
+    "Health and Medicine > Physician > Doctor's Office"
+   ],
+   "m": 55,
+   "tel": null,
+   "website": null
+  },
+  {
+   "fsq": "ECF Automation",
+   "categories": [
+    "Retail > Construction Supplies Store",
+    "Retail > Computers and Electronics Retail > Electronics Store"
+   ],
+   "m": 55,
+   "tel": "(800) 229-8119",
+   "website": "https://ecfauto.com"
+  },
+  {
+   "fsq": "Trolley Square Market",
+   "categories": [
+    "Retail > Furniture and Home Store"
+   ],
+   "m": 55,
+   "tel": null,
+   "website": null
+  },
+  {
+   "fsq": "Good Vibes Nutrition - Wilmington Delaware",
+   "categories": [
+    "Health and Medicine"
+   ],
+   "m": 55,
+   "tel": "(302) 888-4511",
+   "website": "https://lindawalto.goherbalife.com/Catalog/Home/Index/en-US"
+  },
+  {
+   "fsq": "Balance Personal Training Center",
+   "categories": [
+    "Sports and Recreation > Gym and Studio"
+   ],
+   "m": 55,
+   "tel": "(302) 658-5077",
+   "website": "http://www.balancefitnesstraining.com"
+  },
+  {
+   "fsq": "Law Offices Of Dana L. Reynolds",
+   "categories": [
+    "Business and Professional Services > Legal Service > Law Office"
+   ],
+   "m": 55,
+   "tel": "(302) 428-8900",
+   "website": "https://www.danareynoldslaw.com"
+  },
+  {
+   "fsq": "Elite Tax Services",
+   "categories": [
+    "Business and Professional Services > Financial Service > Accounting and Bookkeeping Service"
+   ],
+   "m": 55,
+   "tel": "(302) 256-0401",
+   "website": "http://www.elitetaxde.com"
+  },
+  {
+   "fsq": "SaneAccounting",
+   "categories": [
+    "Business and Professional Services > Financial Service",
+    "Business and Professional Services > Legal Service",
+    "Business and Professional Services > Business Service"
+   ],
+   "m": 55,
+   "tel": "(866) 634-6212",
+   "website": "https://saneaccountant.com"
+  },
+  {
+   "fsq": "Oriental Healthy Massage",
+   "categories": [
+    "Business and Professional Services > Health and Beauty Service > Massage Clinic"
+   ],
+   "m": 55,
+   "tel": "(302) 428-8866",
+   "website": "http://www.orientalmassagede.com"
+  },
+  {
+   "fsq": "Hong Kong Chinese Food",
+   "categories": [
+    "Dining and Drinking > Restaurant > Asian Restaurant > Chinese Restaurant"
+   ],
+   "m": 55,
+   "tel": "(302) 656-1018",
+   "website": "http://441hongkong.com"
+  },
+  {
+   "fsq": "Hair by Jules",
+   "categories": [
+    "Business and Professional Services > Health and Beauty Service"
+   ],
+   "m": 55,
+   "tel": null,
+   "website": null
+  },
+  {
+   "fsq": "APlus at Sunoco",
+   "categories": [
+    "Dining and Drinking > Cafe, Coffee, and Tea House > Coffee Shop",
+    "Travel and Transportation > Fuel Station"
+   ],
+   "m": 56,
+   "tel": "(302) 656-9096",
+   "website": "http://www.gosunocoaplus.com"
+  },
+  {
+   "fsq": "Eye doctors office",
+   "categories": [
+    "Health and Medicine > Optometrist"
+   ],
+   "m": 56,
+   "tel": null,
+   "website": null
+  },
+  {
+   "fsq": "Eye Physicians and Surgeons",
+   "categories": [
+    "Health and Medicine > Optometrist"
+   ],
+   "m": 56,
+   "tel": "(302) 652-3353",
+   "website": "http://www.eyephysicians.com"
+  },
+  {
+   "fsq": "Css Staffing",
+   "categories": [
+    "Business and Professional Services > Employment Agency"
+   ],
+   "m": 56,
+   "tel": "(302) 655-5075",
+   "website": "http://www.cssstaffing.com"
+  },
+  {
+   "fsq": "Navigate Financial Aid",
+   "categories": [
+    "Business and Professional Services > Financial Service",
+    "Business and Professional Services > Legal Service"
+   ],
+   "m": 56,
+   "tel": "(302) 200-6321",
+   "website": "http://www.navigatefinancialaid.com"
+  },
+  {
+   "fsq": "Paolino Oral and Facial Surgery Center",
+   "categories": [
+    "Health and Medicine > Physician > Oral Surgeon"
+   ],
+   "m": 56,
+   "tel": "(302) 384-6369",
+   "website": "http://www.paolinooms.com"
+  },
+  {
+   "fsq": "Snip Hair",
+   "categories": [
+    "Business and Professional Services > Health and Beauty Service > Hair Salon"
+   ],
+   "m": 57,
+   "tel": "(302) 658-8000",
+   "website": null
+  },
+  {
+   "fsq": "Anthony R. Arcaro, Attorney at Law",
+   "categories": [
+    "Business and Professional Services > Legal Service > Law Office"
+   ],
+   "m": 57,
+   "tel": "(302) 426-9665",
+   "website": "http://arcarolegal.com"
+  },
+  {
+   "fsq": "Marble City Software",
+   "categories": [
+    "Business and Professional Services > Computer Repair Service"
+   ],
+   "m": 58,
+   "tel": "(302) 658-2583",
+   "website": null
+  },
+  {
+   "fsq": "Roots Salon by Misty",
+   "categories": [
+    "Business and Professional Services > Health and Beauty Service"
+   ],
+   "m": 58,
+   "tel": null,
+   "website": null
+  },
+  {
+   "fsq": "Envy Healthcare",
+   "categories": null,
+   "m": 58,
+   "tel": "(800) 765-3689",
+   "website": null
+  },
+  {
+   "fsq": "Mid Atlantic Brokers",
+   "categories": [
+    "Business and Professional Services > Real Estate Service > Real Estate Agency"
+   ],
+   "m": 58,
+   "tel": "(302) 472-4897",
+   "website": "http://sleepwellatnight.info"
+  },
+  {
+   "fsq": "Elevated Studios Martial Arts",
+   "categories": [
+    "Sports and Recreation > Martial Arts Dojo"
+   ],
+   "m": 58,
+   "tel": "(302) 407-3229",
+   "website": null
+  },
+  {
+   "fsq": "Guard Docs",
+   "categories": [
+    "Business and Professional Services > Business Service"
+   ],
+   "m": 58,
+   "tel": "(302) 803-6901",
+   "website": null
+  },
+  {
+   "fsq": "Mail Express",
+   "categories": [
+    "Business and Professional Services > Business Service"
+   ],
+   "m": 58,
+   "tel": "(302) 652-0808",
+   "website": "http://www.mailexpressandservices.com"
+  },
+  {
+   "fsq": "Union Park Honda Parts Dept",
+   "categories": [
+    "Business and Professional Services > Automotive Service > Automotive Repair Shop"
+   ],
+   "m": 59,
+   "tel": null,
+   "website": null
+  },
+  {
+   "fsq": "Salon 1708",
+   "categories": [
+    "Business and Professional Services > Health and Beauty Service > Hair Salon"
+   ],
+   "m": 60,
+   "tel": "(302) 575-9107",
+   "website": null
+  },
+  {
+   "fsq": "Trolley Laundry",
+   "categories": [
+    "Business and Professional Services > Laundry Service"
+   ],
+   "m": 60,
+   "tel": "(302) 654-3538",
+   "website": "http://www.trolleylaundry.com"
+  },
+  {
+   "fsq": "Brother-mobile",
+   "categories": [
+    "Event > Other Event"
+   ],
+   "m": 60,
+   "tel": null,
+   "website": null
+  },
+  {
+   "fsq": "Schwartz & Schwartz",
+   "categories": [
+    "Business and Professional Services > Legal Service > Law Office"
+   ],
+   "m": 60,
+   "tel": "(302) 281-0791",
+   "website": "https://schwartzandschwartz.com/#utm_source=directory-traffic"
+  },
+  {
+   "fsq": "John F. Yasik Funeral Services",
+   "categories": [
+    "Business and Professional Services > Funeral Home"
+   ],
+   "m": 61,
+   "tel": "(302) 428-9986",
+   "website": "http://www.yasikfuneralhome.com"
+  },
+  {
+   "fsq": "Elevated Studios",
+   "categories": [
+    "Sports and Recreation > Gym and Studio"
+   ],
+   "m": 61,
+   "tel": "(302) 407-3229",
+   "website": "http://www.elevatedstudiosmartialarts.com"
+  },
+  {
+   "fsq": "Kapow Truck",
+   "categories": [
+    "Dining and Drinking > Food Truck"
+   ],
+   "m": 61,
+   "tel": "(302) 521-4710",
+   "website": "http://www.kapowtruck.com"
+  },
+  {
+   "fsq": "Famous Drea's tavern",
+   "categories": [
+    "Dining and Drinking > Bar > Sports Bar"
+   ],
+   "m": 61,
+   "tel": null,
+   "website": null
+  },
+  {
+   "fsq": "Halligan's Bar",
+   "categories": [
+    "Dining and Drinking > Bar"
+   ],
+   "m": 61,
+   "tel": "(302) 668-1242",
+   "website": "http://www.halliganbar17.com"
+  },
+  {
+   "fsq": "Rockford Tavern",
+   "categories": [
+    "Dining and Drinking > Bar > Pub",
+    "Dining and Drinking > Bar > Sports Bar"
+   ],
+   "m": 61,
+   "tel": "(302) 668-1242",
+   "website": "http://famoustaverns.com"
+  },
+  {
+   "fsq": "Pro Rehab Chiropractic and Rehabilitation",
+   "categories": [
+    "Health and Medicine > Chiropractor",
+    "Business and Professional Services > Health and Beauty Service"
+   ],
+   "m": 61,
+   "tel": "(302) 257-6665",
+   "website": "https://www.prorehabchiro.com"
+  },
+  {
+   "fsq": "James Tobia - The Law Offices",
+   "categories": [
+    "Business and Professional Services > Legal Service > Law Office"
+   ],
+   "m": 61,
+   "tel": "(302) 655-5303",
+   "website": "https://www.tobialaw.com"
+  },
+  {
+   "fsq": "Silver Hand Productions",
+   "categories": [
+    "Business and Professional Services > Media Agency"
+   ],
+   "m": 62,
+   "tel": "(302) 427-2330",
+   "website": "http://www.silverhandproductions.com"
+  },
+  {
+   "fsq": "Rhian Ward-Moody Events",
+   "categories": [
+    "Business and Professional Services > Event Service"
+   ],
+   "m": 63,
+   "tel": "(214) 578-7900",
+   "website": null
+  },
+  {
+   "fsq": "De Ja Vu",
+   "categories": [
+    "Retail > Antique Store"
+   ],
+   "m": 63,
+   "tel": "(302) 778-5500",
+   "website": null
+  },
+  {
+   "fsq": "Jeffrey B Minkovitz",
+   "categories": [
+    "Health and Medicine > Physician > Ophthalmologist"
+   ],
+   "m": 63,
+   "tel": "(302) 652-3353",
+   "website": "http://www.eyephysicians.com"
+  },
+  {
+   "fsq": "Dr Paula Ko, MD",
+   "categories": [
+    "Health and Medicine > Physician > Ophthalmologist"
+   ],
+   "m": 63,
+   "tel": "(302) 652-3353",
+   "website": "http://www.eyephysicians.com"
+  },
+  {
+   "fsq": "CK Skin Spa",
+   "categories": [
+    "Health and Medicine"
+   ],
+   "m": 63,
+   "tel": "(302) 543-5505",
+   "website": "http://www.ckskinspa.com"
+  },
+  {
+   "fsq": "Trolley Square",
+   "categories": [
+    "Landmarks and Outdoors > Plaza",
+    "Landmarks and Outdoors > States and Municipalities > Neighborhood"
+   ],
+   "m": 63,
+   "tel": null,
+   "website": null
+  },
+  {
+   "fsq": "John B Fontana Jr DDS",
+   "categories": [
+    "Health and Medicine > Dentist"
+   ],
+   "m": 63,
+   "tel": "(302) 483-7127",
+   "website": "http://www.familydentistrywilmington.com"
+  },
+  {
+   "fsq": "Healthy Kneads",
+   "categories": [
+    "Business and Professional Services > Health and Beauty Service > Spa"
+   ],
+   "m": 63,
+   "tel": "(302) 290-2235",
+   "website": "http://www.healthykneadsde.com"
+  },
+  {
+   "fsq": "Sara Duncan Massage Therapist",
+   "categories": [
+    "Business and Professional Services > Health and Beauty Service > Massage Clinic"
+   ],
+   "m": 63,
+   "tel": "(302) 593-5191",
+   "website": null
+  },
+  {
+   "fsq": "Me'lange studio",
+   "categories": [
+    "Business and Professional Services > Health and Beauty Service > Hair Salon"
+   ],
+   "m": 64,
+   "tel": "(302) 575-9107",
+   "website": "http://www.melangestudio.net"
+  },
+  {
+   "fsq": "OTechSupport LLC",
+   "categories": [
+    "Business and Professional Services > Technology Business > IT Service"
+   ],
+   "m": 64,
+   "tel": "(800) 918-4383",
+   "website": "http://otechsupport.com"
+  },
+  {
+   "fsq": "Law Office of Marc J. Wienkowitz",
+   "categories": [
+    "Business and Professional Services > Legal Service > Law Office"
+   ],
+   "m": 64,
+   "tel": "(302) 656-7247",
+   "website": "http://www.wienkowitzlaw.com"
+  },
+  {
+   "fsq": "Ferrara Louis B Attorney",
+   "categories": [
+    "Business and Professional Services > Legal Service > Law Office"
+   ],
+   "m": 64,
+   "tel": "(302) 656-7247",
+   "website": null
+  },
+  {
+   "fsq": "Charles Wang",
+   "categories": [
+    "Health and Medicine > Physician > Ophthalmologist"
+   ],
+   "m": 64,
+   "tel": "(302) 655-1500",
+   "website": "http://charleswangmdpa.placeweb.site"
+  },
+  {
+   "fsq": "Eye Doctors",
+   "categories": [
+    "Health and Medicine > Optometrist"
+   ],
+   "m": 64,
+   "tel": null,
+   "website": null
+  },
+  {
+   "fsq": "Famous Tim's",
+   "categories": [
+    "Dining and Drinking > Bar"
+   ],
+   "m": 64,
+   "tel": null,
+   "website": "http://famoustaverns.com"
+  },
+  {
+   "fsq": "Union Park Honda Service",
+   "categories": [
+    "Business and Professional Services > Automotive Service > Automotive Repair Shop"
+   ],
+   "m": 65,
+   "tel": null,
+   "website": null
+  },
+  {
+   "fsq": "Catherine Rooney's",
+   "categories": [
+    "Dining and Drinking > Bar > Pub",
+    "Dining and Drinking > Restaurant > American Restaurant"
+   ],
+   "m": 65,
+   "tel": "(302) 654-9700",
+   "website": "http://www.catherinerooneys.com"
+  },
+  {
+   "fsq": "Trudy",
+   "categories": [
+    "Retail > Boutique"
+   ],
+   "m": 66,
+   "tel": "(302) 516-7406",
+   "website": null
+  },
+  {
+   "fsq": "Homefinders Real Estate Company, Inc.",
+   "categories": [
+    "Business and Professional Services > Real Estate Service > Real Estate Agency"
+   ],
+   "m": 66,
+   "tel": "(302) 543-2458",
+   "website": "http://www.exclusivebuyer.com"
+  },
+  {
+   "fsq": "Dr Douglas",
+   "categories": [
+    "Retail > Eyecare Store"
+   ],
+   "m": 66,
+   "tel": null,
+   "website": null
+  },
+  {
+   "fsq": "Apples to Apples!",
+   "categories": [
+    "Arts and Entertainment"
+   ],
+   "m": 66,
+   "tel": null,
+   "website": null
+  },
+  {
+   "fsq": "Inner Spirits",
+   "categories": [
+    "Retail > Food and Beverage Retail > Liquor Store"
+   ],
+   "m": 66,
+   "tel": "(302) 654-1670",
+   "website": null
+  },
+  {
+   "fsq": "Hooli-Roonies",
+   "categories": [
+    "Dining and Drinking > Bar > Cocktail Bar"
+   ],
+   "m": 66,
+   "tel": null,
+   "website": null
+  },
+  {
+   "fsq": "Law Office Of James Haley",
+   "categories": null,
+   "m": 66,
+   "tel": null,
+   "website": null
+  },
+  {
+   "fsq": "Imbue Studio",
+   "categories": [
+    "Business and Professional Services > Home Improvement Service > Interior Designer"
+   ],
+   "m": 67,
+   "tel": "(302) 575-9107",
+   "website": null
+  },
+  {
+   "fsq": "north scott street",
+   "categories": [
+    "Landmarks and Outdoors > Structure"
+   ],
+   "m": 67,
+   "tel": null,
+   "website": null
+  },
+  {
+   "fsq": "411 Online Listings",
+   "categories": [
+    "Landmarks and Outdoors > Structure"
+   ],
+   "m": 67,
+   "tel": "(800) 591-5695",
+   "website": "http://www.411onlinelistings.com"
+  },
+  {
+   "fsq": "Diamond Sport & Spine Clinic",
+   "categories": [
+    "Health and Medicine > Chiropractor"
+   ],
+   "m": 67,
+   "tel": "(302) 300-4242",
+   "website": "http://diamondspineclinic.com"
+  },
+  {
+   "fsq": "Pinji's Cafe - Smoothies & Sandwiches",
+   "categories": [
+    "Dining and Drinking > Restaurant > Sandwich Spot"
+   ],
+   "m": 67,
+   "tel": "(302) 655-4959",
+   "website": null
+  },
+  {
+   "fsq": "trolley investers",
+   "categories": [
+    "Community and Government > Residential Building > Apartment or Condo"
+   ],
+   "m": 67,
+   "tel": null,
+   "website": null
+  },
+  {
+   "fsq": "Dr. DeLeeuw",
+   "categories": [
+    "Health and Medicine > Physician > Doctor's Office"
+   ],
+   "m": 68,
+   "tel": null,
+   "website": null
+  },
+  {
+   "fsq": "Box Outlet",
+   "categories": [
+    "Business and Professional Services > Shipping, Freight, and Material Transportation Service"
+   ],
+   "m": 68,
+   "tel": null,
+   "website": null
+  },
+  {
+   "fsq": "1912 the basement Gym",
+   "categories": [
+    "Sports and Recreation > Gym and Studio > Gym"
+   ],
+   "m": 68,
+   "tel": null,
+   "website": null
+  },
+  {
+   "fsq": "Compstock",
+   "categories": [
+    "Business and Professional Services > Office > Coworking Space"
+   ],
+   "m": 69,
+   "tel": "(302) 468-6638",
+   "website": null
+  },
+  {
+   "fsq": "Sunshine Station Early Learning Center",
+   "categories": [
+    "Business and Professional Services > Child Care Service > Daycare",
+    "Community and Government > Education > Preschool"
+   ],
+   "m": 69,
+   "tel": "(302) 777-5007",
+   "website": null
+  },
+  {
+   "fsq": "Babes On The Square",
+   "categories": [
+    "Business and Professional Services > Child Care Service > Daycare"
+   ],
+   "m": 69,
+   "tel": "(302) 777-5007",
+   "website": "http://babesonthesquare.com"
+  },
+  {
+   "fsq": "Shirley's Little Friends",
+   "categories": [
+    "Business and Professional Services > Child Care Service"
+   ],
+   "m": 69,
+   "tel": "(302) 652-1393",
+   "website": "https://go.thryv.com/site/Shirleyslittlefriends"
+  },
+  {
+   "fsq": "PK & Associates Group",
+   "categories": [
+    "Business and Professional Services > Financial Service > Accounting and Bookkeeping Service"
+   ],
+   "m": 69,
+   "tel": null,
+   "website": null
+  },
+  {
+   "fsq": "School Emergency Guide",
+   "categories": [
+    "Retail > Miscellaneous Store",
+    "Landmarks and Outdoors > Structure"
+   ],
+   "m": 69,
+   "tel": "(800) 327-7992",
+   "website": "https://schoolemergencyguide.com"
+  },
+  {
+   "fsq": "Hummingbird to Mars",
+   "categories": [
+    "Dining and Drinking > Bar > Lounge",
+    "Dining and Drinking > Bar > Speakeasy"
+   ],
+   "m": 70,
+   "tel": "(302) 407-5971",
+   "website": "http://catherinerooneys.com/hummingbird/"
+  },
+  {
+   "fsq": "Delfe Apartments At Trolley Square",
+   "categories": [
+    "Community and Government > Residential Building > Apartment or Condo"
+   ],
+   "m": 70,
+   "tel": "(302) 658-1000",
+   "website": "https://www.rentdelfe.com"
+  },
+  {
+   "fsq": "Rdconnect Services",
+   "categories": null,
+   "m": 71,
+   "tel": "(234) 529-3688",
+   "website": null
+  },
+  {
+   "fsq": "California Sun",
+   "categories": [
+    "Business and Professional Services > Health and Beauty Service > Tanning Salon"
+   ],
+   "m": 71,
+   "tel": "(302) 778-2254",
+   "website": "http://californiasun.com"
+  },
+  {
+   "fsq": "SIKAR Lounge of Wilmington",
+   "categories": [
+    "Retail > Smoke Shop",
+    "Dining and Drinking > Bar > Lounge"
+   ],
+   "m": 71,
+   "tel": "(302) 468-6146",
+   "website": null
+  },
+  {
+   "fsq": "Keystone Finishing",
+   "categories": [
+    "Business and Professional Services > Plastics Supplier"
+   ],
+   "m": 71,
+   "tel": "(415) 981-7520",
+   "website": "http://keystonefinishing.com"
+  },
+  {
+   "fsq": "Rockford Publishing",
+   "categories": [
+    "Business and Professional Services > Publisher",
+    "Retail > Print Store"
+   ],
+   "m": 71,
+   "tel": "(302) 998-6009",
+   "website": "https://schoolemergencyguide.com/about.html"
+  },
+  {
+   "fsq": "Club Lavish",
+   "categories": [
+    "Arts and Entertainment > Night Club",
+    "Dining and Drinking > Bar"
+   ],
+   "m": 72,
+   "tel": "(302) 655-2000",
+   "website": "http://www.lavishde.com"
+  },
+  {
+   "fsq": "Trolley Square Investors, LLC",
+   "categories": [
+    "Business and Professional Services > Legal Service > Law Office"
+   ],
+   "m": 72,
+   "tel": "(302) 658-1000",
+   "website": "http://www.trolleysquareaptrentals.com"
+  },
+  {
+   "fsq": "The 1911",
+   "categories": [
+    "Dining and Drinking > Bar > Speakeasy"
+   ],
+   "m": 72,
+   "tel": null,
+   "website": null
+  },
+  {
+   "fsq": "Trolley Square Storage",
+   "categories": null,
+   "m": 72,
+   "tel": "(800) 327-7992",
+   "website": "http://keystonefinishing.com"
+  },
+  {
+   "fsq": "Pearson's Flags & Souvenirs",
+   "categories": [
+    "Retail > Miscellaneous Store"
+   ],
+   "m": 72,
+   "tel": "(302) 998-6009",
+   "website": "http://pearsonsflags.com"
+  },
+  {
+   "fsq": "Saab Service & Parts",
+   "categories": [
+    "Business and Professional Services > Automotive Service > Automotive Repair Shop",
+    "Retail > Automotive Retail > Car Dealership"
+   ],
+   "m": 73,
+   "tel": "(302) 225-5300",
+   "website": "http://www.autoteamdelaware.com"
+  },
+  {
+   "fsq": "Rockford Park Tennis Courts",
+   "categories": [
+    "Sports and Recreation > Racquet Sports > Tennis > Tennis Court"
+   ],
+   "m": 73,
+   "tel": null,
+   "website": null
+  },
+  {
+   "fsq": "Gregory M. Johnson Attorney at Law",
+   "categories": [
+    "Business and Professional Services > Legal Service > Law Office"
+   ],
+   "m": 74,
+   "tel": "(302) 777-3370",
+   "website": "http://johnsonfirm.net"
+  },
+  {
+   "fsq": "Via Medical Day Spa",
+   "categories": [
+    "Business and Professional Services > Health and Beauty Service > Spa",
+    "Health and Medicine > Medical Center"
+   ],
+   "m": 75,
+   "tel": "(302) 757-2830",
+   "website": "http://www.viamedicaldayspa.com"
+  },
+  {
+   "fsq": "The Station",
+   "categories": [
+    "Landmarks and Outdoors > Structure"
+   ],
+   "m": 75,
+   "tel": null,
+   "website": null
+  },
+  {
+   "fsq": "Running",
+   "categories": [
+    "Sports and Recreation"
+   ],
+   "m": 75,
+   "tel": null,
+   "website": null
+  },
+  {
+   "fsq": "Shiny Agency",
+   "categories": [
+    "Business and Professional Services > Advertising Agency"
+   ],
+   "m": 75,
+   "tel": "(302) 384-6494",
+   "website": "http://www.shiny.agency"
+  },
+  {
+   "fsq": "Homsey Architects",
+   "categories": [
+    "Business and Professional Services > Architecture Firm"
+   ],
+   "m": 75,
+   "tel": "(302) 656-4491",
+   "website": "http://www.homsey.com"
+  },
+  {
+   "fsq": "Tri-State Water Purification",
+   "categories": [
+    "Business and Professional Services > Home Improvement Service > Home Service"
+   ],
+   "m": 77,
+   "tel": "(610) 563-5491",
+   "website": "http://tristatewater.us"
+  },
+  {
+   "fsq": "Kia of Wilmington",
+   "categories": [
+    "Retail > Automotive Retail > Car Dealership",
+    "Business and Professional Services > Automotive Service > Automotive Repair Shop"
+   ],
+   "m": 78,
+   "tel": "(302) 656-3100",
+   "website": "http://www.kiaofwilmington.com"
+  },
+  {
+   "fsq": "Delaware Urologic Associates",
+   "categories": [
+    "Health and Medicine > Physician > Doctor's Office"
+   ],
+   "m": 78,
+   "tel": "(302) 571-8958",
+   "website": "http://www.usadelaware.com"
+  },
+  {
+   "fsq": "Mary's 40th Birthday",
+   "categories": [
+    "Arts and Entertainment"
+   ],
+   "m": 79,
+   "tel": null,
+   "website": null
+  },
+  {
+   "fsq": "Brandywine Medical Associates",
+   "categories": [
+    "Health and Medicine > Physician > Doctor's Office"
+   ],
+   "m": 79,
+   "tel": "(302) 652-4705",
+   "website": "http://www.brandywinemed.com"
+  },
+  {
+   "fsq": "Premier Ob/Gyn",
+   "categories": [
+    "Health and Medicine > Medical Center"
+   ],
+   "m": 79,
+   "tel": "(888) 245-0013",
+   "website": "http://www.premierobgyn.org/index.php"
+  },
+  {
+   "fsq": "First State Dental",
+   "categories": [
+    "Health and Medicine > Dentist"
+   ],
+   "m": 79,
+   "tel": "(302) 652-5312",
+   "website": "https://www.firststatedental.com"
+  },
+  {
+   "fsq": "Lincoln Towers",
+   "categories": [
+    "Community and Government > Residential Building > Apartment or Condo"
+   ],
+   "m": 80,
+   "tel": "(302) 691-5831",
+   "website": null
+  },
+  {
+   "fsq": "Kaufman Financial Services",
+   "categories": [
+    "Business and Professional Services > Insurance Agency"
+   ],
+   "m": 80,
+   "tel": "(302) 658-1111",
+   "website": "http://kaufmanfinsvcs.com"
+  },
+  {
+   "fsq": "AWM",
+   "categories": [
+    "Landmarks and Outdoors > Structure"
+   ],
+   "m": 80,
+   "tel": null,
+   "website": null
+  },
+  {
+   "fsq": "Dove Tail Cultural Resource",
+   "categories": [
+    "Business and Professional Services > Laboratory"
+   ],
+   "m": 81,
+   "tel": "(302) 691-3216",
+   "website": null
+  },
+  {
+   "fsq": "Essentia",
+   "categories": [
+    "Retail > Miscellaneous Store"
+   ],
+   "m": 81,
+   "tel": "(302) 384-6494",
+   "website": "https://shiny.agency"
+  },
+  {
+   "fsq": "Catholic Diocese of Wilmington",
+   "categories": [
+    "Community and Government > Spiritual Center > Church"
+   ],
+   "m": 82,
+   "tel": "(302) 573-3100",
+   "website": "http://www.cdow.org"
+  },
+  {
+   "fsq": "Kreshtool & Kim Endodontics",
+   "categories": [
+    "Health and Medicine > Dentist"
+   ],
+   "m": 82,
+   "tel": "(302) 652-3556",
+   "website": null
+  },
+  {
+   "fsq": "Citizens Bank",
+   "categories": [
+    "Business and Professional Services > Financial Service > Banking and Finance > Bank"
+   ],
+   "m": 82,
+   "tel": "(302) 421-2240",
+   "website": "https://locations.citizensbank.com/de/wilmington/1422-n-dupont-st.html"
+  },
+  {
+   "fsq": "Ierardi Vascular Clinic",
+   "categories": [
+    "Health and Medicine > Physician > Doctor's Office"
+   ],
+   "m": 83,
+   "tel": "(302) 655-8272",
+   "website": "http://www.ivcdelaware.com"
+  },
+  {
+   "fsq": "Your Dentistry Today: Matthias Michael D DMD",
+   "categories": null,
+   "m": 83,
+   "tel": "(302) 575-0100",
+   "website": "https://www.yourdentistrytoday.com"
+  },
+  {
+   "fsq": "Mystique Fashions",
+   "categories": [
+    "Retail > Boutique"
+   ],
+   "m": 83,
+   "tel": null,
+   "website": null
+  },
+  {
+   "fsq": "Crystal Sparks - Citizens, Home Mortgage",
+   "categories": [
+    "Business and Professional Services > Financial Service > Loans Agency"
+   ],
+   "m": 83,
+   "tel": "(302) 535-6039",
+   "website": "http://lo.citizensbank.com/csparks"
+  },
+  {
+   "fsq": "J & S General Contractors",
+   "categories": [
+    "Retail > Construction Supplies Store"
+   ],
+   "m": 84,
+   "tel": "(302) 658-4499",
+   "website": null
+  },
+  {
+   "fsq": "I-10 Toyota",
+   "categories": [
+    "Retail > Automotive Retail > Car Dealership"
+   ],
+   "m": 84,
+   "tel": "(760) 772-3300",
+   "website": "https://www.i-10toyota.com"
+  },
+  {
+   "fsq": "Union Park Volvo Cars",
+   "categories": [
+    "Retail > Automotive Retail > Car Dealership"
+   ],
+   "m": 84,
+   "tel": "(302) 658-7245",
+   "website": "https://www.unionparkvolvocars.com"
+  },
+  {
+   "fsq": "Angelo's Luncheonette",
+   "categories": [
+    "Dining and Drinking > Restaurant > American Restaurant",
+    "Dining and Drinking > Breakfast Spot"
+   ],
+   "m": 84,
+   "tel": "(302) 658-8625",
+   "website": null
+  },
+  {
+   "fsq": "Piazza Construction",
+   "categories": [
+    "Retail > Construction Supplies Store"
+   ],
+   "m": 85,
+   "tel": null,
+   "website": null
+  },
+  {
+   "fsq": "Auto Team Delaware",
+   "categories": [
+    "Retail > Automotive Retail > Car Dealership",
+    "Business and Professional Services > Automotive Service > Automotive Repair Shop"
+   ],
+   "m": 85,
+   "tel": "(302) 656-3100",
+   "website": "https://www.autoteamdelaware.com"
+  },
+  {
+   "fsq": "FranksWine",
+   "categories": [
+    "Retail > Food and Beverage Retail > Wine Store",
+    "Retail > Food and Beverage Retail > Liquor Store"
+   ],
+   "m": 85,
+   "tel": "(302) 429-1978",
+   "website": "http://www.frankswine.com/"
+  },
+  {
+   "fsq": "Redbox",
+   "categories": [
+    "Retail > Video Store"
+   ],
+   "m": 85,
+   "tel": "(866) 733-2693",
+   "website": "http://www.redbox.com/locations/delaware/wilmington/19806/53722"
+  },
+  {
+   "fsq": "Delaware Cadillac",
+   "categories": [
+    "Retail > Automotive Retail > Car Dealership"
+   ],
+   "m": 86,
+   "tel": "(302) 396-9399",
+   "website": "http://www.delawarecadillac.com"
+  },
+  {
+   "fsq": "N. Clayton St.",
+   "categories": [
+    "Travel and Transportation > Road"
+   ],
+   "m": 87,
+   "tel": null,
+   "website": null
+  },
+  {
+   "fsq": "The Lyons Law Firm",
+   "categories": [
+    "Business and Professional Services > Financial Service",
+    "Business and Professional Services > Legal Service"
+   ],
+   "m": 87,
+   "tel": "(302) 777-2080",
+   "website": "http://www.lyonslaw1.com"
+  },
+  {
+   "fsq": "Lyons David J Esq",
+   "categories": [
+    "Retail > Miscellaneous Store"
+   ],
+   "m": 87,
+   "tel": "(302) 777-5698",
+   "website": "http://lyonslaw.com"
+  },
+  {
+   "fsq": "Wawaset Street Park",
+   "categories": [
+    "Landmarks and Outdoors > Park"
+   ],
+   "m": 87,
+   "tel": null,
+   "website": null
+  },
+  {
+   "fsq": "Delaware Subaru",
+   "categories": [
+    "Retail > Automotive Retail > Car Dealership",
+    "Business and Professional Services > Automotive Service > Automotive Repair Shop"
+   ],
+   "m": 88,
+   "tel": "(302) 200-6459",
+   "website": "https://www.delawaresubaru.com"
+  },
+  {
+   "fsq": "Dr. Baker",
+   "categories": null,
+   "m": 88,
+   "tel": null,
+   "website": null
+  },
+  {
+   "fsq": "EDIS Company",
+   "categories": [
+    "Business and Professional Services > Home Improvement Service > General Contractor"
+   ],
+   "m": 88,
+   "tel": "(302) 654-8331",
+   "website": null
+  },
+  {
+   "fsq": "Information Technology",
+   "categories": null,
+   "m": 89,
+   "tel": "(302) 573-3122",
+   "website": "http://itiwnet.com"
+  },
+  {
+   "fsq": "Advertising Department",
+   "categories": [
+    "Business and Professional Services > Advertising Agency"
+   ],
+   "m": 89,
+   "tel": "(302) 573-3112",
+   "website": null
+  },
+  {
+   "fsq": "Family Life",
+   "categories": [
+    "Health and Medicine > Mental Health Service > Mental Health Clinic"
+   ],
+   "m": 89,
+   "tel": "(302) 295-0657",
+   "website": "https://www.cdow.org"
+  },
+  {
+   "fsq": "Tanev Tower",
+   "categories": null,
+   "m": 90,
+   "tel": null,
+   "website": null
+  },
+  {
+   "fsq": "Income Tax Help Attorneys",
+   "categories": [
+    "Business and Professional Services > Legal Service > Law Office"
+   ],
+   "m": 91,
+   "tel": "(888) 331-5642",
+   "website": null
+  },
+  {
+   "fsq": "BL Companies",
+   "categories": [
+    "Business and Professional Services > Office"
+   ],
+   "m": 91,
+   "tel": null,
+   "website": null
+  },
+  {
+   "fsq": "Doctors",
+   "categories": [
+    "Health and Medicine > Physician > Doctor's Office"
+   ],
+   "m": 91,
+   "tel": null,
+   "website": null
+  },
+  {
+   "fsq": "CSX-Historic B&O Line",
+   "categories": [
+    "Travel and Transportation > Train"
+   ],
+   "m": 91,
+   "tel": null,
+   "website": null
+  },
+  {
+   "fsq": "Subaru Service Center",
+   "categories": [
+    "Business and Professional Services > Automotive Service > Automotive Repair Shop",
+    "Retail > Automotive Retail > Car Dealership"
+   ],
+   "m": 93,
+   "tel": "(302) 502-2240",
+   "website": "http://www.delawaresubaru.com"
+  },
+  {
+   "fsq": "ACME Markets",
+   "categories": [
+    "Retail > Food and Beverage Retail > Supermarket",
+    "Retail > Food and Beverage Retail > Grocery Store"
+   ],
+   "m": 93,
+   "tel": "(302) 658-0575",
+   "website": "https://local.acmemarkets.com/de/wilmington/1401-n-dupont-st.html"
+  },
+  {
+   "fsq": "Trolley Square Storage - Unit 1708",
+   "categories": [
+    "Landmarks and Outdoors > Structure"
+   ],
+   "m": 94,
+   "tel": "(302) 658-0575",
+   "website": "http://www.trolleysquare.com"
+  },
+  {
+   "fsq": "Gamut Color",
+   "categories": [
+    "Business and Professional Services > Publisher",
+    "Retail > Print Store"
+   ],
+   "m": 94,
+   "tel": "(302) 652-7171",
+   "website": "http://www.mcclaffertyprinting.com"
+  },
+  {
+   "fsq": "Coinstar",
+   "categories": [
+    "Business and Professional Services > Financial Service > Banking and Finance > Bank"
+   ],
+   "m": 95,
+   "tel": "(800) 928-2274",
+   "website": "http://www.coinstar.com"
+  },
+  {
+   "fsq": "Shanley's Irish Imports",
+   "categories": [
+    "Retail > Fashion Retail > Fashion Accessories Store"
+   ],
+   "m": 97,
+   "tel": "(302) 656-0317",
+   "website": null
+  },
+  {
+   "fsq": "Aesthetic Plastic Surgery of Delaware",
+   "categories": [
+    "Health and Medicine > Physician > Doctor's Office"
+   ],
+   "m": 98,
+   "tel": "(302) 656-0214",
+   "website": null
+  },
+  {
+   "fsq": "Moro",
+   "categories": [
+    "Dining and Drinking > Restaurant > American Restaurant > New American Restaurant",
+    "Dining and Drinking > Restaurant > Italian Restaurant"
+   ],
+   "m": 98,
+   "tel": "(302) 777-1800",
+   "website": "http://mororestaurant.net"
+  },
+  {
+   "fsq": "Lonergan, Ian MD, FACS",
+   "categories": [
+    "Health and Medicine > Physician > Doctor's Office"
+   ],
+   "m": 98,
+   "tel": "(302) 656-0214",
+   "website": null
+  },
+  {
+   "fsq": "Coinme at Coinstar - Bitcoin Kiosk",
+   "categories": null,
+   "m": 98,
+   "tel": "(800) 928-2274",
+   "website": null
+  },
+  {
+   "fsq": "Shopmamie",
+   "categories": [
+    "Retail > Boutique"
+   ],
+   "m": 99,
+   "tel": "(302) 655-1686",
+   "website": "http://www.shopmamie.com"
+  },
+  {
+   "fsq": "Sows Ear Bar and Grill",
+   "categories": [
+    "Dining and Drinking > Restaurant"
+   ],
+   "m": 99,
+   "tel": "(302) 654-7666",
+   "website": null
+  },
+  {
+   "fsq": "A&A Alcohol Rehab & Drug Rehab Treatment Center And Helpline",
+   "categories": [
+    "Community and Government > Addiction Treatment Center"
+   ],
+   "m": 99,
+   "tel": "(302) 385-6860",
+   "website": null
+  },
+  {
+   "fsq": "Lewis H Pritzkur",
+   "categories": [
+    "Business and Professional Services > Legal Service > Law Office",
+    "Landmarks and Outdoors > Structure",
+    "Business and Professional Services > Real Estate Service > Real Estate Agency"
+   ],
+   "m": 99,
+   "tel": "(302) 562-4068",
+   "website": null
+  },
+  {
+   "fsq": "Ole Mexican Foods",
+   "categories": null,
+   "m": 101,
+   "tel": "(302) 658-0575",
+   "website": "https://www.olemex.com"
+  },
+  {
+   "fsq": "Western Union",
+   "categories": [
+    "Business and Professional Services > Financial Service"
+   ],
+   "m": 101,
+   "tel": "(302) 658-0575",
+   "website": "https://www.westernunion.com"
+  },
+  {
+   "fsq": "Voting at De Center For Horticulture",
+   "categories": [
+    "Community and Government > Polling Place"
+   ],
+   "m": 103,
+   "tel": null,
+   "website": null
+  },
+  {
+   "fsq": "Rheumatology Consultants",
+   "categories": [
+    "Health and Medicine > Physician > Doctor's Office"
+   ],
+   "m": 103,
+   "tel": "(302) 655-0121",
+   "website": "http://www.rheumatologyconsultants.org"
+  },
+  {
+   "fsq": "Lombardy Cemetery Co.",
+   "categories": [
+    "Community and Government > Cemetery"
+   ],
+   "m": 104,
+   "tel": "(302) 656-6824",
+   "website": "http://www.interment.net/data/us/de/newcastle/lombardy/lombardy.htm"
+  },
+  {
+   "fsq": "Winner Automotive Group",
+   "categories": [
+    "Business and Professional Services > Automotive Service > Automotive Repair Shop",
+    "Retail > Automotive Retail > Car Dealership > Used Car Dealership"
+   ],
+   "m": 104,
+   "tel": "(302) 661-2100",
+   "website": "http://winneraudi.com"
+  },
+  {
+   "fsq": "Electric Charging Station",
+   "categories": [
+    "Travel and Transportation > Electric Vehicle Charging Station"
+   ],
+   "m": 104,
+   "tel": "(888) 998-2546",
+   "website": "http://www.blinkcharging.com"
+  },
+  {
+   "fsq": "The Spine Group",
+   "categories": [
+    "Health and Medicine > Chiropractor",
+    "Business and Professional Services > Health and Beauty Service > Massage Clinic"
+   ],
+   "m": 104,
+   "tel": "(302) 595-3030",
+   "website": "http://www.thespinegroupdelaware.com"
+  },
+  {
+   "fsq": "Eeffoc's Cafe",
+   "categories": [
+    "Dining and Drinking > Cafe, Coffee, and Tea House > Coffee Shop",
+    "Dining and Drinking > Cafe, Coffee, and Tea House > Café"
+   ],
+   "m": 104,
+   "tel": "(302) 655-4959",
+   "website": "http://www.eeffoccafe.biz"
+  },
+  {
+   "fsq": "Glam & Wax Bar",
+   "categories": [
+    "Business and Professional Services > Health and Beauty Service"
+   ],
+   "m": 105,
+   "tel": null,
+   "website": null
+  },
+  {
+   "fsq": "Koenig Super Bowl Party Extravaganza",
+   "categories": [
+    "Dining and Drinking > Bar"
+   ],
+   "m": 105,
+   "tel": null,
+   "website": null
+  },
+  {
+   "fsq": "Wilmington Dog Surgery",
+   "categories": [
+    "Health and Medicine > Veterinarian"
+   ],
+   "m": 106,
+   "tel": "(610) 910-9107",
+   "website": null
+  },
+  {
+   "fsq": "Jablecki Cryb",
+   "categories": [
+    "Community and Government > Residential Building > Apartment or Condo"
+   ],
+   "m": 108,
+   "tel": null,
+   "website": null
+  },
+  {
+   "fsq": "Maciey Design Associates",
+   "categories": [
+    "Business and Professional Services > Home Improvement Service > Interior Designer"
+   ],
+   "m": 109,
+   "tel": "(302) 658-3962",
+   "website": "http://macieydesign.com"
+  },
+  {
+   "fsq": "Nate's Halloween bash!",
+   "categories": [
+    "Arts and Entertainment > Night Club"
+   ],
+   "m": 109,
+   "tel": null,
+   "website": null
+  },
+  {
+   "fsq": "Wilmington Jaycees",
+   "categories": [
+    "Community and Government > Community Center",
+    "Community and Government > Organization > Non-Profit Organization",
+    "Business and Professional Services > Business Service"
+   ],
+   "m": 109,
+   "tel": "(302) 655-5288",
+   "website": null
+  },
+  {
+   "fsq": "Loop Pedal",
+   "categories": null,
+   "m": 109,
+   "tel": null,
+   "website": null
+  },
+  {
+   "fsq": "Blink Charging Co",
+   "categories": [
+    "Retail"
+   ],
+   "m": 109,
+   "tel": null,
+   "website": "https://www.blinknetwork.com"
+  },
+  {
+   "fsq": "ABHA",
+   "categories": [
+    "Business and Professional Services > Office"
+   ],
+   "m": 110,
+   "tel": null,
+   "website": null
+  },
+  {
+   "fsq": "Disgruntled Scotsman",
+   "categories": [
+    "Community and Government > Residential Building > Apartment or Condo"
+   ],
+   "m": 110,
+   "tel": null,
+   "website": null
+  },
+  {
+   "fsq": "Ward's",
+   "categories": [
+    "Retail > Food and Beverage Retail > Liquor Store"
+   ],
+   "m": 110,
+   "tel": null,
+   "website": null
+  },
+  {
+   "fsq": "Salon Bartolo",
+   "categories": [
+    "Business and Professional Services > Health and Beauty Service > Hair Salon"
+   ],
+   "m": 111,
+   "tel": null,
+   "website": null
+  },
+  {
+   "fsq": "Wilmington Ballet Academy of the Dance",
+   "categories": [
+    "Arts and Entertainment > Performing Arts Venue > Theater"
+   ],
+   "m": 111,
+   "tel": "(302) 655-1004",
+   "website": "http://www.wilmingtonballet.org"
+  },
+  {
+   "fsq": "First Conversation",
+   "categories": [
+    "Landmarks and Outdoors > Stable"
+   ],
+   "m": 112,
+   "tel": null,
+   "website": null
+  },
+  {
+   "fsq": "Alexis Floral",
+   "categories": [
+    "Retail > Flower Store"
+   ],
+   "m": 114,
+   "tel": "(302) 654-4236",
+   "website": "http://www.alexisfloral.com"
+  },
+  {
+   "fsq": "Home Instead",
+   "categories": [
+    "Health and Medicine > Home Health Care Service"
+   ],
+   "m": 114,
+   "tel": "(302) 300-1156",
+   "website": "https://www.homeinstead.com/home-care/usa/de/wilmington/492"
+  },
+  {
+   "fsq": "Cetrulo & Morgan Group, LLC",
+   "categories": [
+    "Business and Professional Services > Office > Coworking Space"
+   ],
+   "m": 116,
+   "tel": "17777400",
+   "website": "http://www.cmcpagroup.com"
+  },
+  {
+   "fsq": "Birthright of Delaware",
+   "categories": [
+    "Health and Medicine > Physician > Doctor's Office",
+    "Community and Government > Housing Development"
+   ],
+   "m": 116,
+   "tel": "(302) 656-7080",
+   "website": "http://www.birthright.org/wilmington"
+  },
+  {
+   "fsq": "Audi Wilmington",
+   "categories": [
+    "Retail > Automotive Retail > Car Dealership",
+    "Business and Professional Services > Automotive Service > Automotive Repair Shop"
+   ],
+   "m": 116,
+   "tel": "(302) 661-2100",
+   "website": "https://www.audiwilmingtonde.com"
+  },
+  {
+   "fsq": "Stapler Athletic Association",
+   "categories": [
+    "Sports and Recreation"
+   ],
+   "m": 116,
+   "tel": "(302) 652-9769",
+   "website": null
+  },
+  {
+   "fsq": "Albero, Kupferman & Associates",
+   "categories": [
+    "Business and Professional Services > Financial Service > Accounting and Bookkeeping Service"
+   ],
+   "m": 116,
+   "tel": "(302) 230-7171",
+   "website": "https://www.aka-cpa.com"
+  },
+  {
+   "fsq": "Nichols Fine Jewelers",
+   "categories": [
+    "Retail > Fashion Retail > Jewelry Store"
+   ],
+   "m": 118,
+   "tel": "(302) 655-5659",
+   "website": "http://nicholsfinejewelers.com"
+  },
+  {
+   "fsq": "Catholic Youth Organization",
+   "categories": [
+    "Community and Government > Spiritual Center > Church"
+   ],
+   "m": 118,
+   "tel": "(302) 658-3800",
+   "website": "https://www.cymsignup.org/Login.cfm"
+  },
+  {
+   "fsq": "Attorney Service Center",
+   "categories": [
+    "Business and Professional Services > Financial Service",
+    "Business and Professional Services > Legal Service"
+   ],
+   "m": 118,
+   "tel": "(302) 429-0652",
+   "website": "http://theprocessservers.com"
+  },
+  {
+   "fsq": "Michael Christopher Salon",
+   "categories": [
+    "Business and Professional Services > Health and Beauty Service > Hair Salon"
+   ],
+   "m": 118,
+   "tel": "(302) 658-0842",
+   "website": "http://www.michaelchristopher.com"
+  },
+  {
+   "fsq": "Viamark Advertising",
+   "categories": [
+    "Business and Professional Services > Advertising Agency"
+   ],
+   "m": 118,
+   "tel": "(302) 660-2136",
+   "website": "https://www.viamark.com/connect/wilmington-de"
+  },
+  {
+   "fsq": "Conaty Park",
+   "categories": [
+    "Landmarks and Outdoors > Park > Playground"
+   ],
+   "m": 118,
+   "tel": null,
+   "website": null
+  },
+  {
+   "fsq": "Network Group",
+   "categories": [
+    "Landmarks and Outdoors > Structure"
+   ],
+   "m": 118,
+   "tel": "(302) 658-5555",
+   "website": null
+  },
+  {
+   "fsq": "Peak Development Consulting",
+   "categories": [
+    "Business and Professional Services > Office > Business and Strategy Consulting Office"
+   ],
+   "m": 118,
+   "tel": "(302) 654-2390",
+   "website": "http://www.peakdevelopment.com"
+  },
+  {
+   "fsq": "Wilmington Police & Fire Federal Credit Union",
+   "categories": [
+    "Business and Professional Services > Financial Service > Banking and Finance > Bank"
+   ],
+   "m": 118,
+   "tel": "(302) 654-0818",
+   "website": "http://www.wpffcu.org"
+  },
+  {
+   "fsq": "Fish Mobile",
+   "categories": [
+    "Travel and Transportation"
+   ],
+   "m": 120,
+   "tel": null,
+   "website": null
+  },
+  {
+   "fsq": "Ober Kline Frame Shop",
+   "categories": [
+    "Retail > Furniture and Home Store"
+   ],
+   "m": 121,
+   "tel": null,
+   "website": null
+  },
+  {
+   "fsq": "Gold IRA Buyers Guide",
+   "categories": [
+    "Retail > Fashion Retail > Jewelry Store"
+   ],
+   "m": 122,
+   "tel": "(855) 637-2821",
+   "website": null
+  },
+  {
+   "fsq": "Vogue Cleaners",
+   "categories": [
+    "Business and Professional Services > Laundry Service"
+   ],
+   "m": 123,
+   "tel": "(302) 652-7607",
+   "website": "http://www.voguecleaners.com"
+  },
+  {
+   "fsq": "The PNC Financial Services Group",
+   "categories": [
+    "Business and Professional Services > Financial Service > Banking and Finance > Bank"
+   ],
+   "m": 124,
+   "tel": null,
+   "website": null
+  },
+  {
+   "fsq": "Avenue Wines & Spirits",
+   "categories": [
+    "Retail > Food and Beverage Retail > Liquor Store",
+    "Retail > Food and Beverage Retail > Wine Store"
+   ],
+   "m": 124,
+   "tel": "(302) 652-5151",
+   "website": null
+  },
+  {
+   "fsq": "1703",
+   "categories": null,
+   "m": 124,
+   "tel": null,
+   "website": null
+  },
+  {
+   "fsq": "Catholic Youth and Young Adult Ministry",
+   "categories": [
+    "Community and Government > Spiritual Center > Church"
+   ],
+   "m": 125,
+   "tel": "(302) 658-3800",
+   "website": "https://www.cymsignup.org/Login.cfm"
+  },
+  {
+   "fsq": "Olga Ganoudis Designs",
+   "categories": [
+    "Retail > Fashion Retail > Jewelry Store"
+   ],
+   "m": 125,
+   "tel": null,
+   "website": null
+  },
+  {
+   "fsq": "CastleForSenate.com",
+   "categories": [
+    "Community and Government > Government Building"
+   ],
+   "m": 126,
+   "tel": null,
+   "website": null
+  },
+  {
+   "fsq": "Gallagher & Gallagher the Caterer's",
+   "categories": [
+    "Business and Professional Services > Event Service"
+   ],
+   "m": 127,
+   "tel": "(302) 658-8406",
+   "website": "http://www.gallaghercaterers.com"
+  },
+  {
+   "fsq": "Taste Catering Company",
+   "categories": [
+    "Business and Professional Services > Event Service"
+   ],
+   "m": 127,
+   "tel": "(302) 685-1860",
+   "website": "https://tastede.com"
+  },
+  {
+   "fsq": "Delaware Valley Ear, Nose, & Throat",
+   "categories": [
+    "Health and Medicine > Physician > Doctor's Office"
+   ],
+   "m": 129,
+   "tel": null,
+   "website": null
+  },
+  {
+   "fsq": "Dr Carl Turner",
+   "categories": [
+    "Health and Medicine > Physician > Doctor's Office"
+   ],
+   "m": 129,
+   "tel": "(302) 428-1458",
+   "website": "http://www.christianacare.org/bodymod.cfm?xyzpdqabc=0&id=169&action=detail"
+  },
+  {
+   "fsq": "ACG General Contracting",
+   "categories": [
+    "Business and Professional Services > Home Improvement Service > General Contractor"
+   ],
+   "m": 130,
+   "tel": "(302) 428-1667",
+   "website": null
+  },
+  {
+   "fsq": "Martin Jeffrey K Esquire",
+   "categories": [
+    "Business and Professional Services > Legal Service > Law Office"
+   ],
+   "m": 131,
+   "tel": "(302) 777-4681",
+   "website": "http://www.employeelawyerde.com"
+  },
+  {
+   "fsq": "Dr. Purcells Office",
+   "categories": [
+    "Health and Medicine > Physician > Doctor's Office"
+   ],
+   "m": 131,
+   "tel": null,
+   "website": null
+  },
+  {
+   "fsq": "1508 Building Condo Association",
+   "categories": [
+    "Business and Professional Services > Real Estate Service",
+    "Community and Government > Residential Building"
+   ],
+   "m": 131,
+   "tel": "(302) 658-5732",
+   "website": "http://drpurcell.com"
+  },
+  {
+   "fsq": "Patricia H Purcell",
+   "categories": [
+    "Health and Medicine > Physician > Pediatrician"
+   ],
+   "m": 131,
+   "tel": "(302) 428-1142",
+   "website": "http://drpurcell.com"
+  },
+  {
+   "fsq": "Christmas In Sept",
+   "categories": [
+    "Arts and Entertainment > Casino"
+   ],
+   "m": 131,
+   "tel": null,
+   "website": null
+  },
+  {
+   "fsq": "Sr Firefighter Ardythe Hope Mem Station - Wilmington Fire Department - Station 5",
+   "categories": [
+    "Community and Government > Government Building > Law Enforcement and Public Safety > Fire Station"
+   ],
+   "m": 131,
+   "tel": "(302) 571-4590",
+   "website": null
+  },
+  {
+   "fsq": "Dash In",
+   "categories": [
+    "Retail > Convenience Store",
+    "Travel and Transportation > Fuel Station"
+   ],
+   "m": 132,
+   "tel": "(302) 510-4237",
+   "website": "https://locations.dashin.com/l/de/2001-pennsylvania-avenue-19806/3153091"
+  },
+  {
+   "fsq": "Crystal Palace",
+   "categories": [
+    "Dining and Drinking > Bar > Speakeasy"
+   ],
+   "m": 134,
+   "tel": null,
+   "website": null
+  },
+  {
+   "fsq": "Manzaritavill Trolley Sq.",
+   "categories": [
+    "Dining and Drinking > Bar > Dive Bar"
+   ],
+   "m": 134,
+   "tel": null,
+   "website": null
+  },
+  {
+   "fsq": "Say Hello Global Inc.",
+   "categories": [
+    "Business and Professional Services > Office"
+   ],
+   "m": 136,
+   "tel": null,
+   "website": null
+  },
+  {
+   "fsq": "M&T Bank",
+   "categories": [
+    "Business and Professional Services > Financial Service > Banking and Finance > Bank"
+   ],
+   "m": 137,
+   "tel": "(302) 472-3113",
+   "website": "http://mandtbank.com"
+  },
+  {
+   "fsq": "Laurel At Block Party",
+   "categories": [
+    "Dining and Drinking > Bar > Beer Garden"
+   ],
+   "m": 138,
+   "tel": null,
+   "website": null
+  },
+  {
+   "fsq": "Citibank",
+   "categories": null,
+   "m": 140,
+   "tel": null,
+   "website": "https://www.citi.com"
+  },
+  {
+   "fsq": "The Wills Group",
+   "categories": [
+    "Business and Professional Services > Petroleum Supplier"
+   ],
+   "m": 140,
+   "tel": "(302) 510-4237",
+   "website": "https://www.willsgroup.com"
+  },
+  {
+   "fsq": "Harveys Supermarkets",
+   "categories": null,
+   "m": 140,
+   "tel": null,
+   "website": null
+  },
+  {
+   "fsq": "Shell",
+   "categories": [
+    "Travel and Transportation > Fuel Station",
+    "Retail > Convenience Store"
+   ],
+   "m": 140,
+   "tel": "(302) 510-4237",
+   "website": "https://locations.dashin.com/smo/de/shell-2001-pennsylvania-avenue-19806/3137434"
+  },
+  {
+   "fsq": "Bear Alignment Center",
+   "categories": [
+    "Health and Medicine > Chiropractor"
+   ],
+   "m": 140,
+   "tel": "(302) 655-9219",
+   "website": "https://www.bearalignmentde.com"
+  },
+  {
+   "fsq": "LibertyX Bitcoin ATM",
+   "categories": null,
+   "m": 141,
+   "tel": "(800) 511-8940",
+   "website": "https://libertyx.com/a/buy-bitcoin/locations/am5unetb37ay"
+  },
+  {
+   "fsq": "Barry's Events",
+   "categories": [
+    "Business and Professional Services > Event Space"
+   ],
+   "m": 141,
+   "tel": "(302) 690-5555",
+   "website": "http://www.barrysevents.com"
+  },
+  {
+   "fsq": "Healthy Smiles Of Delaware",
+   "categories": [
+    "Health and Medicine > Dentist"
+   ],
+   "m": 141,
+   "tel": "(302) 658-7200",
+   "website": "https://www.healthysmilesofdelaware.com"
+  },
+  {
+   "fsq": "Weymouth Architects & Planners",
+   "categories": [
+    "Business and Professional Services > Architecture Firm"
+   ],
+   "m": 142,
+   "tel": "(302) 658-8760",
+   "website": "http://www.weymoutharchitects.com"
+  },
+  {
+   "fsq": "Cat lady training center",
+   "categories": [
+    "Community and Government > Education > Trade School"
+   ],
+   "m": 146,
+   "tel": null,
+   "website": null
+  },
+  {
+   "fsq": "Kelleher & Laffey Family Law Attorneys",
+   "categories": [
+    "Business and Professional Services > Legal Service > Law Office"
+   ],
+   "m": 146,
+   "tel": "(302) 651-7999",
+   "website": "http://laffeylaw.com"
+  },
+  {
+   "fsq": "Passages North Clayton",
+   "categories": [
+    "Community and Government > Rehabilitation Center"
+   ],
+   "m": 146,
+   "tel": null,
+   "website": null
+  },
+  {
+   "fsq": "De La Coeur Café et Pâtisserie",
+   "categories": [
+    "Dining and Drinking > Cafe, Coffee, and Tea House > Café"
+   ],
+   "m": 146,
+   "tel": "(302) 660-7178",
+   "website": "http://delacoeurcafe.com"
+  },
+  {
+   "fsq": "Wilmington trust",
+   "categories": null,
+   "m": 147,
+   "tel": null,
+   "website": null
+  },
+  {
+   "fsq": "Patrick F Sweeney",
+   "categories": [
+    "Health and Medicine > Dentist"
+   ],
+   "m": 148,
+   "tel": "(302) 658-7200",
+   "website": "http://www.healthysmilesofdelaware.com"
+  },
+  {
+   "fsq": "Asthma & Allergy Care of Delaware, PA.",
+   "categories": [
+    "Health and Medicine > Physician > Doctor's Office"
+   ],
+   "m": 148,
+   "tel": "(302) 655-4471",
+   "website": "https://entad.org"
+  },
+  {
+   "fsq": "Grant Loan Services",
+   "categories": [
+    "Business and Professional Services > Financial Service",
+    "Business and Professional Services > Legal Service"
+   ],
+   "m": 149,
+   "tel": "(214) 997-3832",
+   "website": null
+  },
+  {
+   "fsq": "Ciro Forty Acres",
+   "categories": [
+    "Dining and Drinking > Cafe, Coffee, and Tea House > Café"
+   ],
+   "m": 152,
+   "tel": "(302) 543-8948",
+   "website": "http://www.cirofoodanddrink.com"
+  },
+  {
+   "fsq": "Fresh Thymes",
+   "categories": [
+    "Dining and Drinking > Cafe, Coffee, and Tea House > Café",
+    "Dining and Drinking > Breakfast Spot"
+   ],
+   "m": 152,
+   "tel": "(302) 656-2026",
+   "website": null
+  },
+  {
+   "fsq": "Hughes Design",
+   "categories": [
+    "Business and Professional Services > Technology Business"
+   ],
+   "m": 153,
+   "tel": "(302) 658-2244",
+   "website": "http://hughesdesigninc.com"
+  },
+  {
+   "fsq": "Jumps",
+   "categories": null,
+   "m": 154,
+   "tel": null,
+   "website": null
+  },
+  {
+   "fsq": "Trolley Apt2",
+   "categories": [
+    "Community and Government > Residential Building > Apartment or Condo"
+   ],
+   "m": 154,
+   "tel": null,
+   "website": null
+  },
+  {
+   "fsq": "DVHD Inc",
+   "categories": null,
+   "m": 155,
+   "tel": "(302) 584-3547",
+   "website": "http://dvhdinc.org"
+  },
+  {
+   "fsq": "Shallcross Station",
+   "categories": [
+    "Community and Government > Residential Building > Apartment or Condo"
+   ],
+   "m": 155,
+   "tel": null,
+   "website": null
+  },
+  {
+   "fsq": "Forty Acres",
+   "categories": [
+    "Landmarks and Outdoors > States and Municipalities > Neighborhood"
+   ],
+   "m": 156,
+   "tel": null,
+   "website": "http://www.neighborhoodlink.com/forty_acres"
+  },
+  {
+   "fsq": "RIP Whitney Houston",
+   "categories": [
+    "Arts and Entertainment > Performing Arts Venue > Concert Hall"
+   ],
+   "m": 158,
+   "tel": null,
+   "website": null
+  },
+  {
+   "fsq": "Paper Wood Paint",
+   "categories": [
+    "Arts and Entertainment > Art Gallery"
+   ],
+   "m": 161,
+   "tel": null,
+   "website": null
+  },
+  {
+   "fsq": "Project Space",
+   "categories": [
+    "Arts and Entertainment > Art Gallery"
+   ],
+   "m": 161,
+   "tel": "(302) 290-5620",
+   "website": null
+  },
+  {
+   "fsq": "Independent School Management",
+   "categories": [
+    "Business and Professional Services > Office"
+   ],
+   "m": 162,
+   "tel": "(302) 656-4944",
+   "website": "http://www.isminc.com"
+  },
+  {
+   "fsq": "Emek Hebrew Academy",
+   "categories": [
+    "Community and Government > Education > Primary and Secondary School"
+   ],
+   "m": 162,
+   "tel": "(818) 380-9950",
+   "website": "http://www.emek.org"
+  },
+  {
+   "fsq": "Francesca's Salon",
+   "categories": [
+    "Business and Professional Services > Health and Beauty Service > Hair Salon"
+   ],
+   "m": 163,
+   "tel": "(302) 379-5288",
+   "website": "http://www.cmpdesignssalon.com"
+  },
+  {
+   "fsq": "Endodonotics Associates, P.A",
+   "categories": [
+    "Health and Medicine > Dentist"
+   ],
+   "m": 164,
+   "tel": "(302) 658-7358",
+   "website": null
+  },
+  {
+   "fsq": "Porch Beers",
+   "categories": [
+    "Landmarks and Outdoors > Scenic Lookout"
+   ],
+   "m": 164,
+   "tel": null,
+   "website": null
+  },
+  {
+   "fsq": "Awkward",
+   "categories": [
+    "Community and Government > Education > College and University > Sorority House"
+   ],
+   "m": 164,
+   "tel": null,
+   "website": null
+  },
+  {
+   "fsq": "Patio Beers",
+   "categories": [
+    "Landmarks and Outdoors > Garden"
+   ],
+   "m": 164,
+   "tel": null,
+   "website": null
+  },
+  {
+   "fsq": "St. Ann Church",
+   "categories": [
+    "Community and Government > Spiritual Center > Church"
+   ],
+   "m": 165,
+   "tel": "(302) 654-5519",
+   "website": "http://www.churchofsaintann.org"
+  },
+  {
+   "fsq": "Regal Beagle",
+   "categories": [
+    "Dining and Drinking > Bar"
+   ],
+   "m": 165,
+   "tel": null,
+   "website": null
+  },
+  {
+   "fsq": "Highlands Art Garage",
+   "categories": [
+    "Arts and Entertainment > Art Gallery"
+   ],
+   "m": 166,
+   "tel": "(302) 319-4050",
+   "website": "http://highlandsartgarage.com"
+  },
+  {
+   "fsq": "1313 north lincoln street",
+   "categories": [
+    "Event > Entertainment Event > Music Festival"
+   ],
+   "m": 167,
+   "tel": null,
+   "website": null
+  },
+  {
+   "fsq": "Robino Creative Company",
+   "categories": [
+    "Business and Professional Services > Real Estate Service > Real Estate Agency",
+    "Business and Professional Services > Office"
+   ],
+   "m": 167,
+   "tel": "(302) 468-6823",
+   "website": "http://www.robino.com"
+  },
+  {
+   "fsq": "Delaware Center for Horticulture",
+   "categories": [
+    "Arts and Entertainment > Art Gallery",
+    "Landmarks and Outdoors > Other Great Outdoors"
+   ],
+   "m": 167,
+   "tel": "(302) 658-6262",
+   "website": "http://www.thedch.org"
+  },
+  {
+   "fsq": "The Brandywine Restaurant",
+   "categories": [
+    "Dining and Drinking > Restaurant > French Restaurant"
+   ],
+   "m": 168,
+   "tel": null,
+   "website": "https://thebrandywinebar.com"
+  },
+  {
+   "fsq": "The Marketing Group At ISM",
+   "categories": [
+    "Business and Professional Services > Office"
+   ],
+   "m": 168,
+   "tel": "(302) 656-4944",
+   "website": null
+  },
+  {
+   "fsq": "Cmp Designs Featuring Francesca",
+   "categories": [
+    "Retail > Fashion Retail > Clothing Store"
+   ],
+   "m": 168,
+   "tel": "(302) 888-2676",
+   "website": "http://www.cmpdesignssalon.com"
+  },
+  {
+   "fsq": "CMP Designs",
+   "categories": [
+    "Business and Professional Services > Health and Beauty Service > Hair Salon"
+   ],
+   "m": 168,
+   "tel": null,
+   "website": null
+  },
+  {
+   "fsq": "AA1 Life Insurance",
+   "categories": [
+    "Business and Professional Services > Insurance Agency"
+   ],
+   "m": 168,
+   "tel": "(302) 204-1102",
+   "website": null
+  },
+  {
+   "fsq": "Sexy Consulting",
+   "categories": [
+    "Business and Professional Services > Entertainment Service"
+   ],
+   "m": 172,
+   "tel": "(302) 765-8223",
+   "website": "https://www.sinfulmuse.com"
+  },
+  {
+   "fsq": "Pecos T. Olurin M.D., P.A",
+   "categories": [
+    "Retail > Eyecare Store"
+   ],
+   "m": 172,
+   "tel": "(302) 654-4800",
+   "website": "http://www.olurin.com"
+  },
+  {
+   "fsq": "Brandywine Pastoral Institute",
+   "categories": [
+    "Health and Medicine > Mental Health Service > Mental Health Clinic"
+   ],
+   "m": 173,
+   "tel": "(302) 651-0223",
+   "website": "http://www.brandywinepastoral.org"
+  },
+  {
+   "fsq": "Flow Jiu Jitsu",
+   "categories": [
+    "Sports and Recreation > Martial Arts Dojo"
+   ],
+   "m": 174,
+   "tel": null,
+   "website": null
+  },
+  {
+   "fsq": "Mc Neice Law Office",
+   "categories": [
+    "Business and Professional Services > Legal Service"
+   ],
+   "m": 175,
+   "tel": "(302) 571-9002",
+   "website": null
+  },
+  {
+   "fsq": "Delaware Homes",
+   "categories": [
+    "Business and Professional Services > Real Estate Service > Real Estate Agency"
+   ],
+   "m": 175,
+   "tel": "(302) 407-5036",
+   "website": "https://www.yourdehome.com/blog"
+  },
+  {
+   "fsq": "Scott St Snow Day",
+   "categories": [
+    "Community and Government > Education > College and University > College Quad"
+   ],
+   "m": 176,
+   "tel": null,
+   "website": null
+  },
+  {
+   "fsq": "Mary's Place",
+   "categories": [
+    "Dining and Drinking > Restaurant > Sandwich Spot"
+   ],
+   "m": 177,
+   "tel": "(302) 778-2310",
+   "website": null
+  },
+  {
+   "fsq": "Products Of Great Import",
+   "categories": [
+    "Business and Professional Services > Home Improvement Service > Carpet and Flooring Contractor",
+    "Business and Professional Services > Home Improvement Service > Professional Cleaning Service"
+   ],
+   "m": 178,
+   "tel": "(302) 654-5075",
+   "website": null
+  },
+  {
+   "fsq": "Delaware Homes Real Estate",
+   "categories": [
+    "Business and Professional Services > Real Estate Service > Real Estate Agency"
+   ],
+   "m": 178,
+   "tel": "(302) 378-9510",
+   "website": "http://www.yourdehome.com"
+  },
+  {
+   "fsq": "Krumm's Backyard",
+   "categories": [
+    "Landmarks and Outdoors > Campground"
+   ],
+   "m": 180,
+   "tel": null,
+   "website": null
+  },
+  {
+   "fsq": "St. Ann's Adoration Chapel",
+   "categories": [
+    "Community and Government > Spiritual Center > Prayer Room"
+   ],
+   "m": 182,
+   "tel": null,
+   "website": "https://www.adorationchapel.org/about.html"
+  },
+  {
+   "fsq": "Bancroft Construction",
+   "categories": [
+    "Business and Professional Services > Home Improvement Service > General Contractor"
+   ],
+   "m": 182,
+   "tel": "(302) 655-3434",
+   "website": "http://www.bancroftconstruction.com"
+  },
+  {
+   "fsq": "FedEx",
+   "categories": [
+    "Business and Professional Services > Shipping, Freight, and Material Transportation Service",
+    "Retail > Print Store"
+   ],
+   "m": 182,
+   "tel": "(800) 463-3339",
+   "website": "http://www.fedex.com/us/office"
+  },
+  {
+   "fsq": "Pratcher Krayer",
+   "categories": null,
+   "m": 182,
+   "tel": "(302) 566-1796",
+   "website": "https://www.pkinjury.com"
+  },
+  {
+   "fsq": "LibertyX Bitcoin ATM",
+   "categories": [
+    "Business and Professional Services > Health and Beauty Service > Hair Salon"
+   ],
+   "m": 182,
+   "tel": "(800) 511-8940",
+   "website": "https://libertyx.com/a/buy-bitcoin/locations/48z3jrioxj1z"
+  },
+  {
+   "fsq": "Diver & Associates",
+   "categories": [
+    "Business and Professional Services > Office > Business and Strategy Consulting Office"
+   ],
+   "m": 182,
+   "tel": "(302) 575-0853",
+   "website": "http://www.diverandassociates.com"
+  },
+  {
+   "fsq": "Western Union",
+   "categories": [
+    "Business and Professional Services > Financial Service"
+   ],
+   "m": 182,
+   "tel": "(302) 658-1381",
+   "website": "https://www.westernunion.com"
+  },
+  {
+   "fsq": "Scalessa's \"My Way\" Old School Italian Kitchen",
+   "categories": [
+    "Dining and Drinking > Restaurant > Italian Restaurant",
+    "Dining and Drinking > Restaurant > Sandwich Spot"
+   ],
+   "m": 183,
+   "tel": "(302) 656-1362",
+   "website": "http://www.scalessas.com"
+  },
+  {
+   "fsq": "Boyd's Flowers",
+   "categories": [
+    "Retail > Flower Store",
+    "Retail > Garden Center"
+   ],
+   "m": 184,
+   "tel": "(302) 421-2900",
+   "website": "https://www.boydsflowers.com"
+  },
+  {
+   "fsq": "Libby Zurkow Enterprises LLC",
+   "categories": [
+    "Business and Professional Services > Real Estate Service > Real Estate Agency"
+   ],
+   "m": 185,
+   "tel": "(302) 300-1704",
+   "website": "http://www.libbyzurkowenterprises.com"
+  },
+  {
+   "fsq": "Walgreens",
+   "categories": [
+    "Retail > Pharmacy"
+   ],
+   "m": 186,
+   "tel": "(302) 658-1381",
+   "website": "https://www.walgreens.com/locator/walgreens-1313+N+UNION+ST-Wilmington-DE-19806/id=11070"
+  },
+  {
+   "fsq": "Kid Shelleen's Charcoal House & Saloon",
+   "categories": [
+    "Dining and Drinking > Restaurant",
+    "Dining and Drinking > Bar"
+   ],
+   "m": 186,
+   "tel": "(302) 658-4600",
+   "website": "https://www.harryshospitalitygroup.com/kid-shelleens"
+  },
+  {
+   "fsq": "Westminster Presbyterian Church",
+   "categories": [
+    "Community and Government > Spiritual Center"
+   ],
+   "m": 188,
+   "tel": "(302) 654-5214",
+   "website": "http://www.wpc.org"
+  },
+  {
+   "fsq": "Anchor Health Properties",
+   "categories": [
+    "Business and Professional Services > Real Estate Service > Real Estate Agency",
+    "Business and Professional Services > Real Estate Service > Real Estate Development and Title Company"
+   ],
+   "m": 189,
+   "tel": "(302) 655-1010",
+   "website": "http://www.anchorhealthproperties.com"
+  },
+  {
+   "fsq": "St Ann School",
+   "categories": [
+    "Community and Government > Education > Primary and Secondary School > Elementary School"
+   ],
+   "m": 190,
+   "tel": "(302) 652-6567",
+   "website": "https://www.thesaintannschool.org/index.cfm"
+  },
+  {
+   "fsq": "Broomuda Triangle",
+   "categories": null,
+   "m": 192,
+   "tel": null,
+   "website": null
+  },
+  {
+   "fsq": "Lincoln Bookkeeping Services",
+   "categories": [
+    "Business and Professional Services > Financial Service > Accounting and Bookkeeping Service"
+   ],
+   "m": 192,
+   "tel": "(302) 652-4610",
+   "website": null
+  },
+  {
+   "fsq": "KT&D inc",
+   "categories": [
+    "Business and Professional Services > Office"
+   ],
+   "m": 193,
+   "tel": "(302) 429-8500",
+   "website": "http://www.ktd-ins.com"
+  },
+  {
+   "fsq": "Wilks Lukoff & Bracegirdle",
+   "categories": [
+    "Business and Professional Services > Legal Service > Law Office"
+   ],
+   "m": 193,
+   "tel": "(302) 225-0850",
+   "website": "http://www.wlblaw.com"
+  },
+  {
+   "fsq": "Criterium Jagiasi Engineers",
+   "categories": [
+    "Business and Professional Services > Engineer"
+   ],
+   "m": 196,
+   "tel": "(302) 498-5600",
+   "website": "http://www.criterium-jagiasi.com"
+  },
+  {
+   "fsq": "Akin & Herron PA",
+   "categories": [
+    "Business and Professional Services > Legal Service > Law Office"
+   ],
+   "m": 196,
+   "tel": "(302) 655-5552",
+   "website": "http://www.rabhlaw.com"
+  },
+  {
+   "fsq": "Interior Concepts - Interior Design",
+   "categories": [
+    "Business and Professional Services > Home Improvement Service > Doors and Windows Contractor",
+    "Business and Professional Services > Home Improvement Service > Interior Designer"
+   ],
+   "m": 197,
+   "tel": "(302) 658-5400",
+   "website": "http://www.interiorconceptsofde.com"
+  },
+  {
+   "fsq": "Gloss In The City",
+   "categories": [
+    "Business and Professional Services > Health and Beauty Service > Hair Salon",
+    "Business and Professional Services > Health and Beauty Service > Spa"
+   ],
+   "m": 197,
+   "tel": "(302) 888-4520",
+   "website": "http://www.salondelaware.com"
+  },
+  {
+   "fsq": "Delaware College Counseling",
+   "categories": [
+    "Community and Government > Education > Adult Education"
+   ],
+   "m": 199,
+   "tel": "(267) 210-2209",
+   "website": "http://decollegecounseling.org"
+  },
+  {
+   "fsq": "Xneeti",
+   "categories": [
+    "Business and Professional Services > Technology Business > Software Company",
+    "Business and Professional Services > Search Engine Marketing and Optimization Service"
+   ],
+   "m": 200,
+   "tel": "(207) 709-0833",
+   "website": "https://xneeti.com"
+  },
+  {
+   "fsq": "Trolley Treehouse",
+   "categories": null,
+   "m": 200,
+   "tel": null,
+   "website": null
+  },
+  {
+   "fsq": "Corrin Tree & Landscape Co.",
+   "categories": [
+    "Business and Professional Services > Home Improvement Service > Landscaper and Gardener",
+    "Business and Professional Services > Home Improvement Service > Tree Service"
+   ],
+   "m": 200,
+   "tel": "(302) 753-8733",
+   "website": "http://corrintree.com"
+  },
+  {
+   "fsq": "Saxton Jack III Construction Company",
+   "categories": [
+    "Business and Professional Services > Home Improvement Service > General Contractor"
+   ],
+   "m": 202,
+   "tel": "(302) 654-4553",
+   "website": null
+  },
+  {
+   "fsq": "Zumbatime",
+   "categories": [
+    "Sports and Recreation > Gym and Studio > Gym"
+   ],
+   "m": 203,
+   "tel": null,
+   "website": null
+  },
+  {
+   "fsq": "Stapler Park",
+   "categories": [
+    "Landmarks and Outdoors > Park > Playground"
+   ],
+   "m": 204,
+   "tel": null,
+   "website": null
+  },
+  {
+   "fsq": "Union Park",
+   "categories": [
+    "Community and Government > Housing Development"
+   ],
+   "m": 205,
+   "tel": null,
+   "website": null
+  },
+  {
+   "fsq": "Winner Chevrolet",
+   "categories": [
+    "Retail > Automotive Retail > Car Dealership"
+   ],
+   "m": 208,
+   "tel": null,
+   "website": null
+  },
+  {
+   "fsq": "Xavier A School For Young",
+   "categories": [
+    "Business and Professional Services > Child Care Service > Daycare"
+   ],
+   "m": 209,
+   "tel": "(302) 655-1962",
+   "website": "https://www.xavierschoolde.org/contact"
+  },
+  {
+   "fsq": "Counterpoint Software",
+   "categories": [
+    "Business and Professional Services > Technology Business > IT Service",
+    "Retail > Computers and Electronics Retail > Electronics Store"
+   ],
+   "m": 209,
+   "tel": "(302) 294-0384",
+   "website": "http://www.counterpointsoftwareinc.com"
+  },
+  {
+   "fsq": "Jimmy Choo's",
+   "categories": [
+    "Retail > Fashion Retail > Shoe Store"
+   ],
+   "m": 210,
+   "tel": null,
+   "website": null
+  },
+  {
+   "fsq": "1406 N Lincoln St",
+   "categories": null,
+   "m": 210,
+   "tel": null,
+   "website": null
+  },
+  {
+   "fsq": "1406",
+   "categories": null,
+   "m": 210,
+   "tel": null,
+   "website": null
+  },
+  {
+   "fsq": "Phoenix & Young",
+   "categories": [
+    "Business and Professional Services > Advertising Agency"
+   ],
+   "m": 211,
+   "tel": null,
+   "website": null
+  },
+  {
+   "fsq": "Voting at Westminster Presby Church",
+   "categories": [
+    "Community and Government > Polling Place"
+   ],
+   "m": 218,
+   "tel": null,
+   "website": null
+  },
+  {
+   "fsq": "Chez Joey Hair Studio",
+   "categories": [
+    "Business and Professional Services > Health and Beauty Service > Hair Salon"
+   ],
+   "m": 218,
+   "tel": "(302) 428-0250",
+   "website": null
+  },
+  {
+   "fsq": "Xavier Day Care",
+   "categories": [
+    "Business and Professional Services"
+   ],
+   "m": 220,
+   "tel": null,
+   "website": null
+  },
+  {
+   "fsq": "St. Ann School Gym",
+   "categories": [
+    "Sports and Recreation"
+   ],
+   "m": 221,
+   "tel": null,
+   "website": null
+  },
+  {
+   "fsq": "Stuart Kingston",
+   "categories": [
+    "Retail > Fashion Retail > Jewelry Store"
+   ],
+   "m": 221,
+   "tel": "(302) 652-7978",
+   "website": "http://www.stuartkingstonjewelers.com"
+  },
+  {
+   "fsq": "Max Measure Estimators",
+   "categories": null,
+   "m": 222,
+   "tel": null,
+   "website": null
+  },
+  {
+   "fsq": "Simon Master & Sidlow Pa",
+   "categories": [
+    "Business and Professional Services > Financial Service > Accounting and Bookkeeping Service"
+   ],
+   "m": 224,
+   "tel": "(302) 652-3480",
+   "website": "http://www.mastersidlow.com"
+  },
+  {
+   "fsq": "Tel Med",
+   "categories": [
+    "Community and Government > Library"
+   ],
+   "m": 226,
+   "tel": "(302) 571-1010",
+   "website": null
+  },
+  {
+   "fsq": "Master, Sidlow And Associates",
+   "categories": [
+    "Business and Professional Services > Office"
+   ],
+   "m": 227,
+   "tel": null,
+   "website": null
+  },
+  {
+   "fsq": "Intellitec Solutions",
+   "categories": [
+    "Business and Professional Services > Technology Business > IT Service"
+   ],
+   "m": 228,
+   "tel": "(302) 656-7050",
+   "website": "http://www.intellitecsolutions.com"
+  },
+  {
+   "fsq": "Gordon Fournaris & Mammarella Pa",
+   "categories": [
+    "Business and Professional Services > Legal Service > Law Office"
+   ],
+   "m": 229,
+   "tel": "(302) 652-2900",
+   "website": "https://www.gfmlaw.com"
+  },
+  {
+   "fsq": "Highlands Neighborhood",
+   "categories": [
+    "Landmarks and Outdoors > States and Municipalities > Neighborhood"
+   ],
+   "m": 231,
+   "tel": null,
+   "website": null
+  },
+  {
+   "fsq": "Bisque Restaurant",
+   "categories": null,
+   "m": 233,
+   "tel": null,
+   "website": null
+  },
+  {
+   "fsq": "Lexus of Wilmington",
+   "categories": [
+    "Retail > Automotive Retail > Car Dealership"
+   ],
+   "m": 235,
+   "tel": "(302) 295-8460",
+   "website": "https://www.lexusofwilmington.com"
+  },
+  {
+   "fsq": "Bar Code",
+   "categories": [
+    "Dining and Drinking > Bar"
+   ],
+   "m": 237,
+   "tel": "(302) 354-0949",
+   "website": null
+  },
+  {
+   "fsq": "Stapler Pl",
+   "categories": [
+    "Landmarks and Outdoors > Park > Playground"
+   ],
+   "m": 237,
+   "tel": null,
+   "website": null
+  },
+  {
+   "fsq": "Veterans Memorial",
+   "categories": [
+    "Landmarks and Outdoors > Park"
+   ],
+   "m": 242,
+   "tel": null,
+   "website": null
+  },
+  {
+   "fsq": "Diver Chevrolet",
+   "categories": [
+    "Retail > Automotive Retail > Car Dealership",
+    "Business and Professional Services > Automotive Service > Automotive Repair Shop"
+   ],
+   "m": 245,
+   "tel": "(302) 504-8313",
+   "website": "http://www.diverchev.com"
+  },
+  {
+   "fsq": "North Union Street Diner",
+   "categories": [
+    "Dining and Drinking > Breakfast Spot"
+   ],
+   "m": 245,
+   "tel": null,
+   "website": null
+  },
+  {
+   "fsq": "DART Route 10",
+   "categories": [
+    "Travel and Transportation > Transportation Service > Public Transportation > Bus Line"
+   ],
+   "m": 246,
+   "tel": null,
+   "website": null
+  },
+  {
+   "fsq": "Frank W Diver",
+   "categories": [
+    "Business and Professional Services > Office",
+    "Retail > Automotive Retail > Car Dealership"
+   ],
+   "m": 262,
+   "tel": "(302) 575-0161",
+   "website": "http://www.diverchev.com"
+  },
+  {
+   "fsq": "Philadelphia cheesesteak Festival Party Bus",
+   "categories": [
+    "Event > Entertainment Event > Festival"
+   ],
+   "m": 262,
+   "tel": null,
+   "website": null
+  },
+  {
+   "fsq": "North Union Street Swim Club",
+   "categories": [
+    "Sports and Recreation"
+   ],
+   "m": 263,
+   "tel": null,
+   "website": null
+  },
+  {
+   "fsq": "Highlands Elementary School",
+   "categories": [
+    "Community and Government > Education > Primary and Secondary School > Elementary School",
+    "Landmarks and Outdoors > Park > Playground"
+   ],
+   "m": 272,
+   "tel": "(302) 651-2715",
+   "website": "https://de01903704.schoolwires.net/highlands"
+  },
+  {
+   "fsq": "Highlands Community Playground",
+   "categories": [
+    "Landmarks and Outdoors > Park > Playground"
+   ],
+   "m": 272,
+   "tel": null,
+   "website": null
+  },
+  {
+   "fsq": "Voting at HIGHLANDS ELEMENTARY SCHOOL",
+   "categories": [
+    "Community and Government > Polling Place"
+   ],
+   "m": 273,
+   "tel": null,
+   "website": null
+  },
+  {
+   "fsq": "Voting at Highlands Elementary School",
+   "categories": [
+    "Community and Government > Polling Place"
+   ],
+   "m": 273,
+   "tel": null,
+   "website": null
+  },
+  {
+   "fsq": "Lutheran Community Service",
+   "categories": [
+    "Community and Government > Public and Social Service"
+   ],
+   "m": 273,
+   "tel": "(302) 654-8886",
+   "website": "http://www.lcsde.org"
+  },
+  {
+   "fsq": "Denbigh",
+   "categories": [
+    "Community and Government > Residential Building > Apartment or Condo"
+   ],
+   "m": 277,
+   "tel": "(302) 652-8795",
+   "website": null
+  },
+  {
+   "fsq": "Fourteen-O-One Condominium Apartments",
+   "categories": [
+    "Business and Professional Services > Real Estate Service > Property Management Office",
+    "Community and Government > Residential Building"
+   ],
+   "m": 279,
+   "tel": "(302) 656-8171",
+   "website": "http://www.the1401.com"
+  },
+  {
+   "fsq": "Smile Brite Dental Care",
+   "categories": [
+    "Health and Medicine > Dentist"
+   ],
+   "m": 279,
+   "tel": "(302) 384-8448",
+   "website": null
+  },
+  {
+   "fsq": "Used Car Dealer Inc",
+   "categories": [
+    "Retail > Automotive Retail > Car Dealership"
+   ],
+   "m": 279,
+   "tel": "(302) 597-7817",
+   "website": "http://usedcardealerdelawarevalley.com"
+  },
+  {
+   "fsq": "My Delaware Payday",
+   "categories": [
+    "Business and Professional Services > Office"
+   ],
+   "m": 286,
+   "tel": "(302) 789-0582",
+   "website": "http://www.mydelawarepayday.com"
+  },
+  {
+   "fsq": "Ursuline Convent Chapel",
+   "categories": [
+    "Community and Government > Spiritual Center > Church"
+   ],
+   "m": 286,
+   "tel": null,
+   "website": null
+  },
+  {
+   "fsq": "Parkline North East",
+   "categories": [
+    "Business and Professional Services > Metals Supplier"
+   ],
+   "m": 291,
+   "tel": "(302) 658-0840",
+   "website": "http://www.parklinenortheast.com/contact"
+  },
+  {
+   "fsq": "1401 Hair Designs And Massage Therapy Ltd",
+   "categories": [
+    "Business and Professional Services > Health and Beauty Service > Hair Salon"
+   ],
+   "m": 292,
+   "tel": "(302) 655-1401",
+   "website": "https://1401bell.com"
+  },
+  {
+   "fsq": "The 1401",
+   "categories": [
+    "Community and Government > Residential Building > Apartment or Condo"
+   ],
+   "m": 292,
+   "tel": null,
+   "website": null
+  },
+  {
+   "fsq": "Briggs Church & Roxy",
+   "categories": [
+    "Community and Government > Spiritual Center > Church"
+   ],
+   "m": 293,
+   "tel": "(302) 652-1689",
+   "website": null
+  },
+  {
+   "fsq": "Lunch Room At 2215",
+   "categories": [
+    "Business and Professional Services > Office > Coworking Space"
+   ],
+   "m": 312,
+   "tel": null,
+   "website": null
+  },
+  {
+   "fsq": "David E Mastrota",
+   "categories": [
+    "Health and Medicine > Dentist"
+   ],
+   "m": 352,
+   "tel": "(302) 654-0100",
+   "website": "http://www.greatwhitesdental.com"
+  },
+  {
+   "fsq": "Swp Management",
+   "categories": [
+    "Business and Professional Services > Real Estate Service > Property Management Office"
+   ],
+   "m": 375,
+   "tel": "(302) 652-7003",
+   "website": null
+  },
+  {
+   "fsq": "Oblates of St Francis Desales",
+   "categories": [
+    "Community and Government > Spiritual Center > Church"
+   ],
+   "m": 438,
+   "tel": "(302) 656-8529",
+   "website": "http://www.oblates.org"
+  },
+  {
+   "fsq": "friendship house",
+   "categories": [
+    "Community and Government > Organization > Non-Profit Organization"
+   ],
+   "m": 509,
+   "tel": null,
+   "website": null
+  },
+  {
+   "fsq": "Voting at Delaware Art Museum",
+   "categories": [
+    "Community and Government > Polling Place"
+   ],
+   "m": 560,
+   "tel": null,
+   "website": null
+  }
+ ],
+ "venues_total": 32,
+ "venues_matched": 9,
+ "coverage": {
+  "tel": 7,
+  "website": 7,
+  "email": 4,
+  "instagram": 0,
+  "facebook_id": 5,
+  "twitter": 4,
+  "fsq_category_labels": 9,
+  "date_closed": 1,
+  "address": 9
+ },
+ "coverage_pct": {
+  "tel": 78,
+  "website": 78,
+  "email": 44,
+  "instagram": 0,
+  "facebook_id": 56,
+  "twitter": 44,
+  "fsq_category_labels": 100,
+  "date_closed": 11,
+  "address": 100
+ },
+ "matched": [
+  {
+   "venue": "Grotto Pizza",
+   "fsq": "Grotto Pizza",
+   "m": 12,
+   "categories": [
+    "Dining and Drinking > Restaurant > Pizzeria",
+    "Dining and Drinking > Bar"
+   ],
+   "instagram": null,
+   "twitter": "GrottoPizzaDE",
+   "date_closed": null
+  },
+  {
+   "venue": "Boston Market",
+   "fsq": "Boston Market",
+   "m": 6,
+   "categories": [
+    "Dining and Drinking > Restaurant > American Restaurant",
+    "Dining and Drinking > Restaurant > Fast Food Restaurant"
+   ],
+   "instagram": null,
+   "twitter": "bostonmarket",
+   "date_closed": null
+  },
+  {
+   "venue": "Brew Ha ha",
+   "fsq": "Brew Ha Ha",
+   "m": 202,
+   "categories": [
+    "Dining and Drinking > Restaurant > Diner"
+   ],
+   "instagram": null,
+   "twitter": null,
+   "date_closed": null
+  },
+  {
+   "venue": "Gianni's Pizza",
+   "fsq": "Gianni's Pizza",
+   "m": 8,
+   "categories": [
+    "Dining and Drinking > Restaurant > Pizzeria"
+   ],
+   "instagram": null,
+   "twitter": null,
+   "date_closed": null
+  },
+  {
+   "venue": "Kelly's Logan House",
+   "fsq": "Kelly's Logan House",
+   "m": 3,
+   "categories": [
+    "Dining and Drinking > Bar > Irish Pub"
+   ],
+   "instagram": null,
+   "twitter": "loganhouse",
+   "date_closed": null
+  },
+  {
+   "venue": "Crow Bar",
+   "fsq": "Crow Bar",
+   "m": 3,
+   "categories": [
+    "Dining and Drinking > Bar > Cocktail Bar"
+   ],
+   "instagram": null,
+   "twitter": null,
+   "date_closed": null
+  },
+  {
+   "venue": "The Post",
+   "fsq": "The Post",
+   "m": 11,
+   "categories": [
+    "Dining and Drinking > Restaurant"
+   ],
+   "instagram": null,
+   "twitter": null,
+   "date_closed": null
+  },
+  {
+   "venue": "SouthEast Kitchen",
+   "fsq": "Southeast Kitchen",
+   "m": 11,
+   "categories": [
+    "Dining and Drinking > Restaurant > Asian Restaurant"
+   ],
+   "instagram": null,
+   "twitter": null,
+   "date_closed": null
+  },
+  {
+   "venue": "Gallucio's",
+   "fsq": "Gallucio's Restaurant",
+   "m": 9,
+   "categories": [
+    "Dining and Drinking > Restaurant > Italian Restaurant",
+    "Dining and Drinking > Restaurant > American Restaurant",
+    "Dining and Drinking > Bar > Dive Bar"
+   ],
+   "instagram": null,
+   "twitter": "galluciosital",
+   "date_closed": "2025-08-29"
+  }
+ ],
+ "unmatched": [
+  "Dunkin' Donuts",
+  "El Diablo Burritos Trolley Square",
+  "Holden's Speakeasy",
+  "Unique",
+  "Taco Bell",
+  "KFC",
+  "China House",
+  "Snack Bar",
+  "McDonald's",
+  "Dragon City Chinese Restaurant",
+  "Dunkin'",
+  "Faire Cafe",
+  "Le Cavalier",
+  "Chelsea Tavern",
+  "Jimmy John's",
+  "Evelyn’s Soul Food",
+  "Cavanaugh's Restaurant",
+  "Dunkin'",
+  "Starbucks",
+  "Books Coffee",
+  "bardea food & drink",
+  "The Quoin Restaurant",
+  "Bardea Steak"
+ ],
+ "LICENCE": "FSQ OS Places: Apache 2.0 (attribution required if redistributed)"
+}
