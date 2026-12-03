@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<meta name="description" content="What's open right now in Trolley Square, Wilmington, Delaware — browse restaurants, bars and cafés on a list or a map, with hours, price band and what to order." />
+<meta name="description" content="What's open right now in Trolley Square, Wilmington, Delaware — browse restaurants, bars and cafés on a list or a map, with hours and what to order." />
 <meta name="theme-color" content="#FBFBFA" />
 <title>TSQ - Eat &amp; Drink</title>
 <link rel="preconnect" href="https://server.arcgisonline.com" crossorigin>
@@ -797,9 +797,7 @@ function cardHtml(v){
       '<span class="pill ' + s.cls + '">' + s.txt + '</span>' +
     '</span>' +
     '<span class="cmeta">' +
-      esc(what) + '<span class="dot">\u00b7</span>' +
-      '<span class="band">' + v.band + '</span>' +
-      (farEnough(v.m) ? '<span class="dot">\u00b7</span>' + yards(v.m) : '') +
+      [esc(what), farEnough(v.m) ? yards(v.m) : ''].filter(Boolean).join('<span class="dot">\u00b7</span>') +
     '</span>' +
     (v.happyHour || v.brunch || (v.events && v.events.length)
       ? '<span class="ctags">' +
@@ -1015,8 +1013,7 @@ function openSheet(id){
   const st = statusOf(v.hours);
   document.getElementById('sName').textContent = v.name;
   document.getElementById('sSub').textContent =
-    TYPE[v.type] + ((v.cuisines||[]).length ? ' \u00b7 ' + (v.cuisines||[]).map(c => c.replace(/_/g,' ')).join(', ') : '') +
-    ' \u00b7 ' + v.band + (farEnough(v.m) ? ' \u00b7 ' + yards(v.m) : '');
+    [TYPE[v.type], ((v.cuisines||[]).length ? (v.cuisines||[]).map(c => c.replace(/_/g,' ')).join(', ') : ''), (farEnough(v.m) ? yards(v.m) : '')].filter(Boolean).join(' \u00b7 ');
 
   const s = document.getElementById('sStatus');
   s.className = 'status ' + (st.open === true ? 'ok' : st.open === false ? 'shut' : '');
