@@ -106,8 +106,9 @@ def main():
             "phone": d.get("phone") or (v.get("phone") if isinstance(v, dict) else None),
             "lat": lat, "lon": lon,
             "source": d.get("notes", "")[:200] or "compiled from Foursquare OS Places + Overture Maps",
-            "checked": "2026-12-03",
             "status": a.get("status", "unknown"),
+            "statusNote": f'{a.get("status","unknown")} — checked 2026-12-03',
+            "statusSource": a.get("source_url"),
             "sample": False,
         }
         # Hours are prose-only for now: the delegates returned hours as human
@@ -119,8 +120,10 @@ def main():
         else:
             nohours.append(name)
             if d.get("hours"):
-                rec["hoursNote"] = d["hours"]  # keep the prose, clearly labelled, not parsed
+                rec["note"] = "Hours (from the venue\u2019s own site, not yet machine-converted): " + d["hours"]
         rec = {k: val for k, val in rec.items() if val not in (None, "", [])}
+        wanted = ("addr", "website", "phone", "lat", "lon", "cuisines", "hours")
+        rec["m"] = round(100 * (1 + sum(1 for k in wanted if rec.get(k))) / (1 + len(wanted)))
         out.append(rec)
 
     out.sort(key=lambda r: r["name"].lower())
