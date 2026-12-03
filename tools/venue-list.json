@@ -1,0 +1,532 @@
+[
+ {
+  "name": "Grotto Pizza",
+  "type": "restaurant",
+  "lat": 39.755946,
+  "lon": -75.566491,
+  "phone": "+1 302-777-3278",
+  "website": "https://grottopizza.com/locations/pennsylvania-avenue/",
+  "status": "on the guide",
+  "source": "guide"
+ },
+ {
+  "name": "Boston Market",
+  "type": "fast_food",
+  "lat": 39.754871,
+  "lon": -75.56438,
+  "phone": "+1 302-652-0765",
+  "website": "https://www.bostonmarket.com/location/de/wilmington/1611-pennsylvania-ave",
+  "status": "on the guide",
+  "source": "guide"
+ },
+ {
+  "name": "Dunkin' Donuts",
+  "type": "fast_food",
+  "lat": 39.75602,
+  "lon": -75.567123,
+  "phone": "+1 302-778-2168",
+  "website": "https://locations.dunkindonuts.com/en/de/wilmington/1901-pennsylvania-ave/340090",
+  "status": "on the guide",
+  "source": "guide"
+ },
+ {
+  "name": "Brew Ha ha",
+  "type": "restaurant",
+  "lat": 39.756511,
+  "lon": -75.563131,
+  "phone": "+1 302-384-6344",
+  "website": "https://www.toasttab.com/brewhahatrolley/v3",
+  "status": "on the guide",
+  "source": "guide"
+ },
+ {
+  "name": "Gianni's Pizza",
+  "type": "restaurant",
+  "lat": 39.757188,
+  "lon": -75.561815,
+  "phone": "+1 302-654-5331",
+  "website": "https://www.giannispizzatrolleysquare.com",
+  "status": "on the guide",
+  "source": "guide"
+ },
+ {
+  "name": "Kelly's Logan House",
+  "type": "bar",
+  "lat": 39.758287,
+  "lon": -75.562388,
+  "phone": "+1 302-652-9493",
+  "website": "https://www.loganhouse.com/",
+  "status": "on the guide",
+  "source": "guide"
+ },
+ {
+  "name": "Crow Bar",
+  "type": "bar",
+  "lat": 39.758552,
+  "lon": -75.562808,
+  "phone": "+1 302-482-1241",
+  "website": "https://www.crowbarwilmington.com/",
+  "status": "on the guide",
+  "source": "guide"
+ },
+ {
+  "name": "The Post",
+  "type": "restaurant",
+  "lat": 39.758634,
+  "lon": -75.562921,
+  "phone": "",
+  "website": "",
+  "status": "on the guide",
+  "source": "guide"
+ },
+ {
+  "name": "El Diablo Burritos Trolley Square",
+  "type": "restaurant",
+  "lat": 39.757531,
+  "lon": -75.561393,
+  "phone": "+1-302-220-7911",
+  "website": "https://www.eldiabloburritos.com/",
+  "status": "on the guide",
+  "source": "guide"
+ },
+ {
+  "name": "Holden's Speakeasy",
+  "type": "restaurant",
+  "lat": 39.759991,
+  "lon": -75.564191,
+  "phone": "",
+  "website": "",
+  "status": "on the guide",
+  "source": "guide"
+ },
+ {
+  "name": "SouthEast Kitchen",
+  "type": "restaurant",
+  "lat": 39.760021,
+  "lon": -75.56423,
+  "phone": "+1 302-691-7728",
+  "website": "http://www.southeastkitchen.net",
+  "status": "on the guide",
+  "source": "guide"
+ },
+ {
+  "name": "Gallucio's",
+  "type": "restaurant",
+  "lat": 39.760663,
+  "lon": -75.560019,
+  "phone": "",
+  "website": "",
+  "status": "on the guide",
+  "source": "guide"
+ },
+ {
+  "name": "Unique",
+  "type": "restaurant",
+  "lat": 39.747358,
+  "lon": -75.567958,
+  "phone": "",
+  "website": "https://www.uniquechinesejapanese.com",
+  "status": "on the guide",
+  "source": "guide"
+ },
+ {
+  "name": "Taco Bell",
+  "type": "fast_food",
+  "lat": 39.746993,
+  "lon": -75.57421,
+  "phone": "+1 302-575-1566",
+  "website": "https://locations.tacobell.com/de/wilmington/1925-lancaster-ave.html",
+  "status": "on the guide",
+  "source": "guide"
+ },
+ {
+  "name": "KFC",
+  "type": "fast_food",
+  "lat": 39.746959,
+  "lon": -75.574186,
+  "phone": "+1 302-575-1566",
+  "website": "https://locations.kfc.com/de/wilmington/1925-lancaster-ave/",
+  "status": "on the guide",
+  "source": "guide"
+ },
+ {
+  "name": "China House",
+  "type": "restaurant",
+  "lat": 39.743632,
+  "lon": -75.567993,
+  "phone": "",
+  "website": "",
+  "status": "on the guide",
+  "source": "guide"
+ },
+ {
+  "name": "Snack Bar",
+  "type": "fast_food",
+  "lat": 39.755077,
+  "lon": -75.548346,
+  "phone": "",
+  "website": "",
+  "status": "on the guide",
+  "source": "guide"
+ },
+ {
+  "name": "McDonald's",
+  "type": "fast_food",
+  "lat": 39.742804,
+  "lon": -75.558161,
+  "phone": "+1 302-655-8077",
+  "website": "https://www.mcdonalds.com/us/en-us/location/10019.html",
+  "status": "on the guide",
+  "source": "guide"
+ },
+ {
+  "name": "Dragon City Chinese Restaurant",
+  "type": "restaurant",
+  "lat": 39.750206,
+  "lon": -75.583323,
+  "phone": "",
+  "website": "",
+  "status": "on the guide",
+  "source": "guide"
+ },
+ {
+  "name": "Dunkin'",
+  "type": "fast_food",
+  "lat": 39.751308,
+  "lon": -75.58488,
+  "phone": "+1 302-425-4020",
+  "website": "https://locations.dunkindonuts.com/en/de/wilmington/3001-lancaster-ave/340232",
+  "status": "on the guide",
+  "source": "guide"
+ },
+ {
+  "name": "Faire Cafe",
+  "type": "cafe",
+  "lat": 39.745283,
+  "lon": -75.550279,
+  "phone": "",
+  "website": "https://www.fairecafe.com/",
+  "status": "on the guide",
+  "source": "guide"
+ },
+ {
+  "name": "Le Cavalier",
+  "type": "restaurant",
+  "lat": 39.746407,
+  "lon": -75.547536,
+  "phone": "+1 302-594-3154",
+  "website": "https://www.lecavalierde.com",
+  "status": "on the guide",
+  "source": "guide"
+ },
+ {
+  "name": "Chelsea Tavern",
+  "type": "bar",
+  "lat": 39.744082,
+  "lon": -75.548984,
+  "phone": "+1 302-482-3333",
+  "website": "https://chelseatavern.com",
+  "status": "on the guide",
+  "source": "guide"
+ },
+ {
+  "name": "Jimmy John's",
+  "type": "fast_food",
+  "lat": 39.744083,
+  "lon": -75.548627,
+  "phone": "+1 302-777-1300",
+  "website": "https://locations.jimmyjohns.com/de/wilmington/sandwiches-2005.html",
+  "status": "on the guide",
+  "source": "guide"
+ },
+ {
+  "name": "Evelyn\u2019s Soul Food",
+  "type": "restaurant",
+  "lat": 39.74928,
+  "lon": -75.544563,
+  "phone": "",
+  "website": "",
+  "status": "on the guide",
+  "source": "guide"
+ },
+ {
+  "name": "Cavanaugh's Restaurant",
+  "type": "restaurant",
+  "lat": 39.742908,
+  "lon": -75.549985,
+  "phone": "+1 302-656-4067",
+  "website": "https://www.cavanaughswilmington.com",
+  "status": "on the guide",
+  "source": "guide"
+ },
+ {
+  "name": "Dunkin'",
+  "type": "fast_food",
+  "lat": 39.742855,
+  "lon": -75.550019,
+  "phone": "+1 302-481-6225",
+  "website": "https://locations.dunkindonuts.com/en/de/wilmington/701-n-market-st/357571",
+  "status": "on the guide",
+  "source": "guide"
+ },
+ {
+  "name": "Starbucks",
+  "type": "cafe",
+  "lat": 39.742621,
+  "lon": -75.55001,
+  "phone": "+1 302-295-8310",
+  "website": "https://www.starbucks.com/store-locator/store/1015974/n-market-st-w-7th-st-627-market-st-wilmington-de-19801-us",
+  "status": "on the guide",
+  "source": "guide"
+ },
+ {
+  "name": "Books Coffee",
+  "type": "cafe",
+  "lat": 39.742196,
+  "lon": -75.550631,
+  "phone": "",
+  "website": "",
+  "status": "on the guide",
+  "source": "guide"
+ },
+ {
+  "name": "bardea food & drink",
+  "type": "restaurant",
+  "lat": 39.742502,
+  "lon": -75.549742,
+  "phone": "+1 302-426-2069",
+  "website": "https://bardeawilmington.com/",
+  "status": "on the guide",
+  "source": "guide"
+ },
+ {
+  "name": "The Quoin Restaurant",
+  "type": "restaurant",
+  "lat": 39.741891,
+  "lon": -75.550533,
+  "phone": "+1 302-446-5600",
+  "website": "https://www.thequoinhotel.com/",
+  "status": "on the guide",
+  "source": "guide"
+ },
+ {
+  "name": "Bardea Steak",
+  "type": "restaurant",
+  "lat": 39.742207,
+  "lon": -75.549883,
+  "phone": "+1-302-550-9600",
+  "website": "https://www.bardeasteak.com/",
+  "status": "on the guide",
+  "source": "guide"
+ },
+ {
+  "name": "Anejo Mexican Grill & Tequila Bar",
+  "type": "mexican_restaurant",
+  "lat": 39.75864,
+  "lon": -75.563007,
+  "phone": "(302) 655-5080",
+  "website": "http://www.1717delave.com",
+  "status": "open",
+  "source": "Foursquare + Overture"
+ },
+ {
+  "name": "Goobers Diner",
+  "type": "diner",
+  "lat": 39.756119,
+  "lon": -75.56702,
+  "phone": "(302) 274-2692",
+  "website": "http://www.goobersdiner.com",
+  "status": "open",
+  "source": "Foursquare + Overture"
+ },
+ {
+  "name": "Skratch Bar + Kitchen",
+  "type": "american_restaurant",
+  "lat": 39.75848,
+  "lon": -75.56271,
+  "phone": "(302) 365-0709",
+  "website": "http://Www.skratch1709.com/",
+  "status": "open",
+  "source": "Foursquare + Overture"
+ },
+ {
+  "name": "Trolley Square Oyster House",
+  "type": "seafood_restaurant",
+  "lat": 39.758419,
+  "lon": -75.562817,
+  "phone": "(302) 384-7310",
+  "website": "http://trolleysquareoysterhouse.com",
+  "status": "open",
+  "source": "Foursquare + Overture"
+ },
+ {
+  "name": "Hayworth & Finch Caf\u00e9",
+  "type": "restaurant",
+  "lat": 39.757607,
+  "lon": -75.56155,
+  "phone": "(302) 510-6194",
+  "website": "https://www.hayworthandfinch.com",
+  "status": "open",
+  "source": "Foursquare + Overture"
+ },
+ {
+  "name": "Poke Bowl",
+  "type": "poke_restaurant",
+  "lat": null,
+  "lon": null,
+  "phone": "(302) 888-0888",
+  "website": "",
+  "status": "unknown",
+  "source": "Foursquare"
+ },
+ {
+  "name": "Piccolina Toscana",
+  "type": "italian_restaurant",
+  "lat": 39.756613,
+  "lon": -75.56274,
+  "phone": "(302) 654-8001",
+  "website": "https://www.piccolinatoscana.com",
+  "status": "open",
+  "source": "Foursquare + Overture"
+ },
+ {
+  "name": "Opa! Opa",
+  "type": "greek_restaurant",
+  "lat": 39.757877,
+  "lon": -75.561726,
+  "phone": "(302) 654-4500",
+  "website": "https://opaopagyros.com",
+  "status": "open",
+  "source": "Foursquare + Overture"
+ },
+ {
+  "name": "Trolley Tap House",
+  "type": "pub",
+  "lat": 39.757515,
+  "lon": -75.562214,
+  "phone": "(302) 652-2255",
+  "website": "http://www.trolleytaphouse.com",
+  "status": "open",
+  "source": "Foursquare + Overture"
+ },
+ {
+  "name": "Gaudiello's Italian Hoagies",
+  "type": "sandwich_spot",
+  "lat": 39.758083,
+  "lon": -75.561363,
+  "phone": "(302) 428-1060",
+  "website": "http://sandwichmob.com",
+  "status": "open",
+  "source": "Foursquare + Overture"
+ },
+ {
+  "name": "Good Vibes Nutrition - Wilmington Delaware",
+  "type": "health_and_medicine",
+  "lat": 39.757919,
+  "lon": -75.561291,
+  "phone": "(302) 888-4511",
+  "website": "https://lindawalto.goherbalife.com/Catalog/Home/Index/en-US",
+  "status": "open",
+  "source": "Foursquare + Overture"
+ },
+ {
+  "name": "Hong Kong Chinese Food",
+  "type": "chinese_restaurant",
+  "lat": 39.758148,
+  "lon": -75.561329,
+  "phone": "(302) 656-1018",
+  "website": "http://441hongkong.com",
+  "status": "open",
+  "source": "Foursquare + Overture"
+ },
+ {
+  "name": "Catherine Rooney's",
+  "type": "pub",
+  "lat": 39.757637,
+  "lon": -75.562279,
+  "phone": "(302) 654-9700",
+  "website": "http://www.catherinerooneys.com",
+  "status": "open",
+  "source": "Foursquare + Overture"
+ },
+ {
+  "name": "Pinji's Cafe - Smoothies & Sandwiches",
+  "type": "sandwich_spot",
+  "lat": null,
+  "lon": null,
+  "phone": "(302) 655-4959",
+  "website": "",
+  "status": "unknown",
+  "source": "Foursquare"
+ },
+ {
+  "name": "Hummingbird to Mars",
+  "type": "lounge",
+  "lat": null,
+  "lon": null,
+  "phone": "(302) 407-5971",
+  "website": "http://catherinerooneys.com/hummingbird/",
+  "status": "unknown",
+  "source": "Foursquare"
+ },
+ {
+  "name": "SIKAR Lounge of Wilmington",
+  "type": "smoke_shop",
+  "lat": null,
+  "lon": null,
+  "phone": "(302) 468-6146",
+  "website": "",
+  "status": "unknown",
+  "source": "Foursquare"
+ },
+ {
+  "name": "Angelo's Luncheonette",
+  "type": "american_restaurant",
+  "lat": 39.759361,
+  "lon": -75.562416,
+  "phone": "(302) 658-8625",
+  "website": "",
+  "status": "open",
+  "source": "Foursquare + Overture"
+ },
+ {
+  "name": "Santa Fe Mexican Grill",
+  "type": "restaurant",
+  "lat": 39.756407,
+  "lon": -75.568874,
+  "phone": "+13024821954",
+  "website": "https://mexicangrillwilmington.com/",
+  "status": "open",
+  "source": "Overture"
+ },
+ {
+  "name": "The Brandywine Restaurant",
+  "type": "french_restaurant",
+  "lat": null,
+  "lon": null,
+  "phone": "",
+  "website": "https://thebrandywinebar.com",
+  "status": "unknown",
+  "source": "Foursquare"
+ },
+ {
+  "name": "Scalessa's \"My Way\" Old School Italian Kitchen",
+  "type": "italian_restaurant",
+  "lat": 39.760801,
+  "lon": -75.562519,
+  "phone": "(302) 656-1362",
+  "website": "http://www.scalessas.com",
+  "status": "open",
+  "source": "Foursquare + Overture"
+ },
+ {
+  "name": "Kid Shelleen's Charcoal House & Saloon",
+  "type": "restaurant",
+  "lat": null,
+  "lon": null,
+  "phone": "(302) 658-4600",
+  "website": "https://www.harryshospitalitygroup.com/kid-shelleens",
+  "status": "unknown",
+  "source": "Foursquare"
+ }
+]
