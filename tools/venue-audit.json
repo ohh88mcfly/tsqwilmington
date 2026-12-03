@@ -1,0 +1,283 @@
+{
+ "audited": "2026-12-03",
+ "method": "targeted web search per venue; a directory listing is not evidence of trading",
+ "summary": {
+  "open": 29,
+  "closed": 3,
+  "uncertain": 2
+ },
+ "venues": [
+  {
+   "name": "Grotto Pizza (Trolley Square)",
+   "status": "open",
+   "evidence": "Grotto Pizza's own website lists its 'Pennsylvania Ave.' location at 1819 Pennsylvania Ave, Wilmington DE 19806 - the Trolley Square-area Grotto - as currently open, with daily 11 AM-1 AM hours and posted 2026 Thanksgiving (open 4 PM) and Christmas (closed) holiday hours. No closure, sale, or relocation report found for this site (the 2026 news about Grotto moving to the Avenue North development in 2027 concerns its separate Concord Pike location).",
+   "source_url": "https://www.grottopizza.com/locations/pennsylvania-avenue/",
+   "date": null,
+   "notes": "Grotto has no location literally branded 'Trolley Square'; its Wilmington sites are Pennsylvania Ave. (1819 Pennsylvania Ave, 19806, at Trolley Square) and Concord Pike (2015 Concord Pike). Yelp 'search' pages referencing '12A/20C Trolley Square' are not a separate venue - they return the Pennsylvania Ave location. Classified open on the strength of the venue's own website listing current 2026 holiday hours; no independent 2026-dated trading report was found, so openness rests mainly on the operator's own site."
+  },
+  {
+   "name": "Boston Market",
+   "status": "closed",
+   "evidence": "Yelp's page for the Boston Market at 1611 Pennsylvania Ave (Store #404C), the Trolley Square-area Wilmington location, is titled 'BOSTON MARKET - CLOSED' (listings page last updated July 2026). A YouTube walkthrough posted Nov 2, 2024, 'Abandoned Boston Market - Wilmington, DE,' documents the storefront as a gutted, long-shuttered site, and multiple other 'abandoned Boston Market Wilmington' videos span 2024-2026. This is consistent with the chain's 2023-2024 collapse, in which most Boston Market locations around Wilmington closed.",
+   "source_url": "https://www.yelp.com/biz/boston-market-wilmington",
+   "date": "2024-11-02",
+   "notes": "No dated news article naming the exact closing date of the 1611 Pennsylvania Ave store was found. Classification rests on the Yelp 'CLOSED' designation plus video documentation of an abandoned building; a Boston Market at 3130 Kirkwood Hwy may still trade, but that is a different (Newark-area) site, not the Trolley Square venue."
+  },
+  {
+   "name": "Dunkin' Donuts (Trolley Square)",
+   "status": "open",
+   "evidence": "Dunkin's own store locator lists store #340090 at 1901 Pennsylvania Ave, Wilmington DE 19806 (Trolley Square) as a current location with posted hours; the Yelp listing for Dunkin' at 1901 Pennsylvania Ave was updated October 2026 showing current 5 AM-8 PM hours with no 'closed' marker. The only Wilmington Dunkin closure reported in 2026 was the unrelated downtown store at 101 N. Third St., which closed at the end of 2025.",
+   "source_url": "https://www.dunkindonuts.com/en/locations/us/de/wilmington/1901-pennsylvania-ave/store-340090",
+   "date": null,
+   "notes": "Venue's own (franchisor) locator plus a 2026-updated third-party listing indicate open, but no dated 2026 activity post from the store itself and no dated news report of trading were found; evidence is therefore weaker than for venues with live 2026 social/website content."
+  },
+  {
+   "name": "Brew Ha ha",
+   "status": "open",
+   "evidence": "Brew HaHa!'s own website locations page lists 'TROLLEY SQUARE, 1400 N. DuPont St., Wilmington DE 19806' as a current cafe with Mon-Fri 6:30am-5pm and Sat-Sun 7am-5pm hours and a dedicated store email; Yelp's current listing for Brew HaHa! at 1400 N. DuPont St. (133 reviews) was updated December 2026. No closure report found for this location.",
+   "source_url": "https://www.brewhaha.com/brewlocations/",
+   "date": "2026-12",
+   "notes": "A separate, older Yelp listing for 'Brew HaHa! - 27 Trolley Sq' is marked CLOSED; that appears to be a superseded/duplicate Trolley Square address rather than the current 1400 N. DuPont St. cafe, which the company still lists as open. Classified open on the venue's own live listing plus a December 2026-updated Yelp page."
+  },
+  {
+   "name": "Gianni's Pizza",
+   "status": "open",
+   "evidence": "Gianni's Pizza Trolley Square (1600 Delaware Ave, 19806) maintains an active website and an Instagram account (@giannis_pizza_trolleysq) with recent 2026 posts; Yelp's listing for Gianni's Pizza (1600 Delaware Ave, Wilmington) was updated November 2026 with current hours. No closure, sale, or relocation report found.",
+   "source_url": "https://giannispizzatrolleysquare.com/",
+   "date": "2026-11",
+   "notes": "Openness supported by the venue's own live website/Instagram and a November 2026-updated Yelp listing; no dated news report specifically affirming 2026 trading was found."
+  },
+  {
+   "name": "Kelly's Logan House",
+   "status": "open",
+   "evidence": "Delaware Online's Oct 14, 2026 feature 'Look back at Delaware's most beloved, oldest restaurants' lists Kelly's Logan House (1864, same family since 1889, 1701 Delaware Ave) as still operating; the bar's own website lists current live-music/DJ/brunch/happy-hour events, and it was cited in a July 16, 2026 Business Insider piece as Delaware's oldest bar.",
+   "source_url": "https://www.delawareonline.com/story/life/food/2026/10/14/delawares-oldest-restaurants-are-legendary-still-popular/92169687007/",
+   "date": "2026-10-14",
+   "notes": "Strong dated 2026 evidence (Oct 2026 news report plus live events page). No closure report found."
+  },
+  {
+   "name": "Crow Bar",
+   "status": "open",
+   "evidence": "Crow Bar's own website (crowbarwilmington.com) is live, listing 1711 Delaware Ave, Wilmington DE 19806 with current Wed-Thu 5-10pm / Fri-Sat 5pm-12am hours and phone 302-482-1241; Yelp's listing 'The Crow Bar' (1711 Delaware Ave) was updated November 2026 with current hours and no 'closed' marker. No closure report found.",
+   "source_url": "https://www.crowbarwilmington.com/",
+   "date": "2026-11",
+   "notes": "Openness supported by the venue's own live website plus a November 2026-updated Yelp listing; no dated news report of 2026 trading was found."
+  },
+  {
+   "name": "The Post",
+   "status": "open",
+   "evidence": "The Post's own website (post1715.com) carries current content dated to late 2026 - Thanksgiving 2026 posts about smoked-turkey orders and holiday hours, plus current brunch/lunch/dinner and specials - for 1715 Delaware Ave, Wilmington; Yelp's listing for The Post (1715 Delaware Ave) was updated November 2026 and again December 2026. No closure report found.",
+   "source_url": "https://www.post1715.com/",
+   "date": "2026-11",
+   "notes": "Openness supported by the venue's own website posting dated November-December 2026 content and a December 2026-updated Yelp listing."
+  },
+  {
+   "name": "El Diablo Burritos Trolley Square",
+   "status": "open",
+   "evidence": "El Diablo Burritos' own website (eldiabloburritos.com) lists its Trolley Square location at 13A Trolley Square, Wilmington DE 19806 (takeout/curbside, 11am-9pm daily), and its Facebook (@eldiabloburritos) carries 2026 posts including Thanksgiving-2026 hours; Yelp's listing for El Diablo Burritos (13A Trolley Sq) was updated December 2026. No closure report found.",
+   "source_url": "https://www.eldiabloburritos.com/visit",
+   "date": "2026-11",
+   "notes": "Openness supported by the venue's own live website and 2026 social posts plus a December 2026-updated Yelp listing; no dated news report of closure or of 2026 trading beyond the operator's own channels."
+  },
+  {
+   "name": "Holden's Speakeasy",
+   "status": "uncertain",
+   "evidence": "No venue-owned website, social account, news report, or any dated 2025/2026 activity could be found; the name appears ONLY in low-quality POI/directory aggregators (mouthains, latlong.net, i95.exitexplorer, moovit) listing it at 1903 Delaware Ave, an address actually occupied by Polished Salon. No closure report exists either.",
+   "source_url": "https://mouthains.com/place/holdens-speakeasy-delaware",
+   "date": null,
+   "notes": "Cannot confirm trading or closure. Given only directory crumbs exist and the listed address is a nail salon, it may be a defunct/data-artifact listing, but there is no dated closure evidence, so classified uncertain rather than closed."
+  },
+  {
+   "name": "SouthEast Kitchen",
+   "status": "open",
+   "evidence": "The restaurant's own Facebook page (facebook.com/SoutheastKitchen, 1901 Delaware Ave) posted on June 29, 2026: 'We are CLOSED from June 30th to July 5th for vacation' - a temporary vacation notice implying it was otherwise trading; the page shows 'Open now'; its Yelp listing was updated November 2026.",
+   "source_url": "https://www.facebook.com/SoutheastKitchen/",
+   "date": "2026-06-29",
+   "notes": "Own-channel 2026 post plus November 2026 listing update. Website southeastkitchen.net and Toast online ordering live."
+  },
+  {
+   "name": "Gallucio's",
+   "status": "closed",
+   "evidence": "Abruptly closed August 25-26, 2025 after ~54 years; Delaware Online reported it 'closed, under contract to be sold' (Aug 26, 2025). The site at 1709 Lovering Ave was subsequently sold to new owner Jimmy Guerrieri, who as of Nov 19, 2025 was considering demolishing the historic building for townhomes.",
+   "source_url": "https://www.delawareonline.com/story/life/2025/08/26/gallucios-wilmington-forty-acres-closed-under-contract-to-be-sold-realtor-delaware/85818618007/",
+   "date": "2025-08-26",
+   "notes": "REPLACEMENT: none found. No restaurant has been reported operating at the former site as of Dec 2026; the 2025 plan on the table was possible demolition/townhomes, not a new restaurant. Yelp still labels it 'Ferme' (closed)."
+  },
+  {
+   "name": "Anejo Mexican Grill & Tequila Bar",
+   "status": "open",
+   "evidence": "The venue's own Instagram (@anejotequilabar, 1717 Delaware Ave, site anejode.com) posted on January 25, 2026 ('Your seat is waiting for you!') and again on March 8, 2026 ('An extra hour of daylight... and day drinking outside'); its Yelp listing was updated November 2026.",
+   "source_url": "https://www.instagram.com/anejotequilabar/",
+   "date": "2026-03-08",
+   "notes": "Own-channel 2026 posts confirm it was trading in 2026. Listing aggregators (restaurantguru, restaurantji updated Nov 2026) show an active operating schedule."
+  },
+  {
+   "name": "Goobers Diner",
+   "status": "open",
+   "evidence": "Facebook page (facebook.com/GoobersDiner, 1203 N Lincoln St) shows 'Open now' and its most recent visible post is dated February 19, 2026; it is listed as a 2026 USA TODAY 10Best Readers' Choice Awards nominee ('Goober's Diner and Garage'); Yelp listing updated November 2026.",
+   "source_url": "https://10best.usatoday.com/awards/goobers-diner-and-garage-wilmington/",
+   "date": "2026-11",
+   "notes": "Website goobersdiner-de.com live with hours. No closure report found."
+  },
+  {
+   "name": "Skratch Bar + Kitchen",
+   "status": "open",
+   "evidence": "Opened in early 2026 - Delaware Online, January 16, 2026: 'Skratch, new Trolley Square-area bar, hopes to recapture MaGoo magic' (launched at 1709 Delaware Ave, the former Scratch MaGoo's). Its Yelp listing was updated November 2026 and its own site advertises a Monday Night Football event dated Nov 16, 2026.",
+   "source_url": "https://www.delawareonline.com/story/life/food/2026/01/16/skratch-launches/",
+   "date": "2026-01-16",
+   "notes": "Newly opened in 2026; website skratch1709.com live. No closure report."
+  },
+  {
+   "name": "Trolley Square Oyster House",
+   "status": "open",
+   "evidence": "The venue's own Instagram (@trolleysquareoysterhouse) posted on October 21, 2026: '$2 House Oysters every Wednesday at Trolley...'; account bio reads 'Presented by Atlas Restaurant Group - A fixture in the Heart of Trolley Square'. Its Yelp listing was updated December 2026.",
+   "source_url": "https://www.instagram.com/trolleysquareoysterhouse/",
+   "date": "2026-10-21",
+   "notes": "Own-channel Oct 2026 post confirms trading. Note: 1707 Delaware Ave address has changed operating groups over the years but the business name is active. No closure report."
+  },
+  {
+   "name": "Hayworth & Finch Cafe",
+   "status": "open",
+   "evidence": "The cafe's own Facebook page (facebook.com/hayworth.finch.cafe, 11A Trolley Square) posted on September 18, 2026 and shows 'Open now'; its Yelp listing was updated November 2026 (21 reviews).",
+   "source_url": "https://www.facebook.com/hayworth.finch.cafe/",
+   "date": "2026-09-18",
+   "notes": "Own-channel Sept 2026 post confirms trading. Website hayworthandfinch.com live. No closure report."
+  },
+  {
+   "name": "Poke Bowl",
+   "status": "open",
+   "evidence": "Restaurantji shows customer reviews dated July 2026, May 2026 and March 2026 for Poke Bowl at 1606 Delaware Ave (i.e., visits after any prior concept change); its Yelp listing was updated November 2026, and its Instagram (@pokebowlde) remains active advertising the 1606 Delaware Ave location.",
+   "source_url": "https://www.yelp.com/biz/poke-bowl-wilmington",
+   "date": "2026-07",
+   "notes": "Distinguish from 'Island Fin Poke' (a different concept at 1608 Delaware Ave) which closed. Poke Bowl at 1606 Delaware Ave has 2026-dated reviews and an active presence. No closure report for Poke Bowl itself."
+  },
+  {
+   "name": "Piccolina Toscana",
+   "status": "open",
+   "evidence": "Out & About Magazine (Mar 26, 2026) feature on the restaurant's 35th anniversary states owner Dan Butler's establishment 'not only renewed its lease but this year, it is celebrating its 35th anniversary.'",
+   "source_url": "https://outandaboutnow.com/a-table-for-generations/",
+   "date": "2026-03-26",
+   "notes": "Dated 2026 report that it is trading; no closure report found. Website (piccolinatoscana.com) live with Memorial-hours listings."
+  },
+  {
+   "name": "Opa! Opa",
+   "status": "open",
+   "evidence": "Out & About Magazine (Jun 25, 2026) lists 'Opa! Opa! in Trolley Square' among current local fast-casual Mediterranean operations; a DoorDash customer review for the store is dated 3/11/2026 ('Best Greek restaurant in Delaware').",
+   "source_url": "https://outandaboutnow.com/the-other-mediterranean/",
+   "date": "2026-06-25",
+   "notes": "Live Toast online ordering and website (opaopagyros.com). delawareonline's inspection database carries an 'Opa-opa LLC (Closed)' record but no news outlet reports a closure, and 2026 ordering/reviews indicate the restaurant is trading; record kept open, not upgraded beyond evidence."
+  },
+  {
+   "name": "Trolley Tap House",
+   "status": "open",
+   "evidence": "Delaware Online (Nov 24, 2026) article 'Catherine Rooney's, Trolley Tap House among best in US for Thanksgiving Eve' describes the operating Trolley Square bar; its Instagram @trolleytaphouse posted a Nov 30, 2026 events roundup.",
+   "source_url": "https://www.delawareonline.com/story/entertainment/2026/11/24/catherine-rooneys-trolley-tap-house-among-best-in-us-for-thanksgiving-eve-bars/92590183007/",
+   "date": "2026-11-24",
+   "notes": "Dated late-2026 news and self-posted social activity."
+  },
+  {
+   "name": "Gaudiello's Italian Hoagies",
+   "status": "open",
+   "evidence": "Instagram @gaudiellostrolleysquare posted on July 2, 2026: 'We are open both locations normal hours this holiday weekend' (Trolley Square, Wilmington).",
+   "source_url": "https://www.instagram.com/p/DaTwbezDRJc/",
+   "date": "2026-07-02",
+   "notes": "Dated 2026 activity from the venue's own account. Website (sandwichmob.com) live with online ordering."
+  },
+  {
+   "name": "Good Vibes Nutrition - Wilmington Delaware",
+   "status": "open",
+   "evidence": "Instagram @goodvibesnutrition24 posted on June 30, 2026 ('We helped Kevin celebrate his birthday... the other day'), and the account (4,000+ posts, bio 'M-F 7-3 SAT 9-2') continues to post.",
+   "source_url": "https://www.instagram.com/p/DaO9K0hKYBy/",
+   "date": "2026-06-30",
+   "notes": "Dated 2026 posts from the venue's own account; address 25A Trolley Square."
+  },
+  {
+   "name": "Hong Kong Chinese Food",
+   "status": "open",
+   "evidence": "DoorDash store page for the 28A Trolley Square location carries customer reviews dated 10/4/26, 10/17/26 and 11/6/2026 (e.g. Brian C, 11/6/26: 'genuinely the best chinese take out i have had in years').",
+   "source_url": "https://www.doordash.com/store/hong-kong-wilmington-27724607/",
+   "date": "2026-11-06",
+   "notes": "2026 reviews place orders within the last two months; store's own site (hongkongwilmington.com) live with hours. Last health inspection on record is Sep 25, 2025."
+  },
+  {
+   "name": "Catherine Rooney's",
+   "status": "open",
+   "evidence": "Delaware Online (Nov 24, 2026) article 'Catherine Rooney's, Trolley Tap House among best in US for Thanksgiving Eve' describes Catherine Rooney's as the most popular operating spot in Trolley Square.",
+   "source_url": "https://www.delawareonline.com/story/entertainment/2026/11/24/catherine-rooneys-trolley-tap-house-among-best-in-us-for-thanksgiving-eve-bars/92590183007/",
+   "date": "2026-11-24",
+   "notes": "Dated late-2026 news report it is trading; website (catherinerooneys.com) live."
+  },
+  {
+   "name": "Pinji's Cafe - Smoothies & Sandwiches",
+   "status": "open",
+   "evidence": "Instagram @pinjis_cafe posted on September 13, 2026: 'Summer's wrapping up, so we're changing our hours. Starting now, we're open 7am to 4pm daily.'",
+   "source_url": "https://www.instagram.com/p/DdPev82tF9n/",
+   "date": "2026-09-13",
+   "notes": "Dated 2026 activity from the venue's own account; website (pinjicafe.net) and Toast ordering live."
+  },
+  {
+   "name": "Hummingbird to Mars",
+   "status": "open",
+   "evidence": "No closure found. Venue page catherinerooneys.com/hummingbird-to-mars/ lists current operating hours (Thu-Sat 5pm-1am, closed Mon-Wed/Sun) and directs patrons to the black door above Catherine Rooney's; Delaware Today's dining guide 'Enjoy Valentine's Day Dining at These Delaware Eateries' (Jan 26, 2026) listed it as a place to dine, and Chowhound named it Delaware's best speakeasy (Dec 20, 2025).",
+   "source_url": "https://catherinerooneys.com/hummingbird-to-mars/",
+   "date": "2026-01-26",
+   "notes": "Moderate confidence: its own Instagram (@h2mars) is login-walled so no direct 2026 venue post was read; relies on the venue's own site plus a dated Jan 2026 dining-guide mention, with no closure report anywhere."
+  },
+  {
+   "name": "SIKAR Lounge of Wilmington",
+   "status": "uncertain",
+   "evidence": "No closure report found. The Delaware ABC Commissioner issued a Decision and Order on Dec 11, 2025 on Sikar Lounge & Club, Inc.'s protested application (hearing Dec 3, 2025) for a club license with patio permit and Sunday sales, i.e. the business was pursuing licensing; however no dated 2026 statement from the venue itself or a news report of it trading was located.",
+   "source_url": "https://oabcc.delaware.gov/decisions/",
+   "date": "2025-12-11",
+   "notes": "Yelp/restaurantji/Facebook/Snapchat/WilmToday listing pages remain online (some showing 2026 crawl dates) but a listing proves nothing about trading; nothing conclusive either way for Dec 2026."
+  },
+  {
+   "name": "Angelo's Luncheonette",
+   "status": "open",
+   "evidence": "Put up for sale but still trading: NBC10 reported Aug 14, 2026 that owner August Muzzi, 77, listed the luncheonette for $690,000 with no buyer yet and no firm exit date, and the active commercial listing (Zillow MLS #DENC2107858, from Aug 2026) states the luncheonette 'currently operates on a limited Monday-through-Friday schedule, with evenings and weekends currently closed.'",
+   "source_url": "https://www.zillow.com/homedetails/1722-N-Scott-St-Wilmington-DE-19806/464379304_zpid/",
+   "date": "2026-08-14",
+   "notes": "Trading while on the market (asking price later reduced toward $630k); future status depends on a sale."
+  },
+  {
+   "name": "Santa Fe Mexican Grill",
+   "status": "open",
+   "evidence": "No closure found. The venue's own site (santafemexicangrill.com/wilmington) lists current Wilmington hours and both the Wilmington (2000 Pennsylvania Ave) and Newark locations, and Santa Fe appears in multiple 2026 Delaware dining guides (Delaware Today 'National Margarita Day,' Feb 20, 2026; 'Cinco de Mayo,' May 1, 2026; Delaware Online 'restaurant weeks' deals, Sep 13, 2026).",
+   "source_url": "https://www.santafemexicangrill.com/wilmington",
+   "date": "2026-05-01",
+   "notes": "Classification rests on the live venue website plus dated 2026 dining-guide mentions, not on bare aggregator listings."
+  },
+  {
+   "name": "The Brandywine Restaurant",
+   "status": "closed",
+   "evidence": "Closed: Delaware Online reported on Aug 26, 2025 that the restaurant at 2000 Pennsylvania Ave - rebranded 'Brandywine Brasserie' - 'closes its doors,' effective Aug. 24, 2025, after two management changes since its November 2023 opening.",
+   "source_url": "https://www.delawareonline.com/story/life/food/2025/08/26/wilmington-restaurant-the-brandywine-brasserie-closes/85823240007/",
+   "date": "2025-08-24",
+   "notes": "No evidence anything reopened at 2000 Pennsylvania Ave as this venue; the 2026 'Wilmington restaurant making a comeback, opening in new site' coverage refers to Moro Bistro relocating, a different restaurant. (Note: Santa Fe Mexican Grill occupies Suite 105 at the same street address.)"
+  },
+  {
+   "name": "Scalessa's 'My Way' Old School Italian Kitchen",
+   "status": "open",
+   "evidence": "No closure found. Review aggregator restaurantguru.com shows a Google review of Scalessa's posted approximately two weeks before Dec 3, 2026 (i.e., around mid-November 2026), and the venue's website (scalessas.com) lists current hours (Mon-Thu 11am-8pm, Fri-Sat 11am-8:30pm) at 1836 N. Lincoln St.",
+   "source_url": "https://www.scalessas.com/",
+   "date": "2026-11",
+   "notes": "A Yelp 'closed restaurants in Wilmington' search page surfaced Scalessa's, but that is a Yelp search artifact (e.g. 'closed now' hours or listicle noise), contradicted by the recent (~Nov 2026) review; no news of closure."
+  },
+  {
+   "name": "Kid Shelleen's Charcoal House & Saloon",
+   "status": "open",
+   "evidence": "Open: the venue's own site (Harry's Hospitality Group, harryshospitalitygroup.com/kid-shelleens/) lists recurring 'Family Night with Jungle John' events on Dec 7, 14, 21 and 28, 2026 and Jan 4, 2027 with normal Mon-Sun hours. It had closed only temporarily - about a week from July 19, 2026 for minor renovations (Delaware Online, July 17, 2026).",
+   "source_url": "https://www.harryshospitalitygroup.com/kid-shelleens/",
+   "date": "2026-12-07",
+   "notes": "The July 2026 pause was explicitly temporary ('a freshening up'); venue lists dated events into Jan 2027."
+  },
+  {
+   "name": "Columbus Inn",
+   "status": "open",
+   "evidence": "Open: OpenTable lists a bookable 'Santa Brunch #1' experience at Columbus Inn for Dec 13, 2026, the venue website (columbusinn.net) lists current weekly specials (Steak & Cake Monday, Wine Wednesday), and it appears in Nov 2026 Delaware Thanksgiving dining coverage (Delaware Today, Nov 16, 2026).",
+   "source_url": "https://www.opentable.com/columbus-inn",
+   "date": "2026-12-13",
+   "notes": "No closure news; live reservations/events for December 2026."
+  }
+ ]
+}
