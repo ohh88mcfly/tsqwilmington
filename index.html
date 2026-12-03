@@ -749,9 +749,6 @@ function cardHtml(v){
       '<span class="pill ' + s.cls + '">' + s.txt + '</span>' +
     '</span>' +
     '<span class="cmeta">' +
-      '<a class="rate" href="' + esc(gmapsUrl(v)) + '" target="_blank" rel="noreferrer" ' +
-        'aria-label="Ratings for ' + esc(v.name) + ' on Google">Ratings</a>' +
-      '<span class="dot">\u00b7</span>' +
       esc(what) + '<span class="dot">\u00b7</span>' +
       '<span class="band">' + v.band + '</span>' +
       (farEnough(v.m) ? '<span class="dot">\u00b7</span>' + yards(v.m) : '') +
