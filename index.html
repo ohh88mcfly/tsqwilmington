@@ -288,7 +288,7 @@ a.rate:hover{text-decoration:underline; text-underline-offset:3px}
 .act a.tap .emj{font-size:16px; line-height:1}
 .act a svg{width:15px; height:15px; flex:none}
 .promo{margin:0 0 10px; font-size:13px; color:var(--ink-2)}
-.foot .promo a{color:var(--brand); font-weight:550; text-underline-offset:2px}
+.foot .promo a{color:var(--brand); text-underline-offset:2px}
 .foot .meta p, .foot .meta{margin:0}
 .report{margin:16px 0 0; font-size:13.5px}
 .report a{color:var(--ink-2); text-underline-offset:2px}
@@ -417,7 +417,7 @@ const MAP_HOME = [39.75725, -75.56179], MAP_HOME_ZOOM = 17;
 // away the default view. This lets the FIRST paint keep it, while later filter
 // changes still fit as before.
 let mapSettled = false;
-let kind = null, onlyOpen = true, lateOnly = false, cheapOnly = false, happyNow = false, eventsOnly = false;
+let kind = null, onlyOpen = true, lateOnly = false, happyNow = false, eventsOnly = false;
 
 /* ================================ hours ================================ */
 function splitDayGroups(spec){
@@ -629,8 +629,7 @@ const CHIPS = [
   {k:'drink', label:'Drink'},
   {k:'coffee',label:'Coffee'},
   {k:'quick', label:'Quick bite'},
-  {k:'late',  label:'Open late'},
-  {k:'cheap', label:'Under $25'}
+  {k:'late',  label:'Open late'}
 ];
 const KIND_OF = {eat:'restaurant', drink:'bar', coffee:'cafe', quick:'fast_food'};
 
@@ -650,7 +649,6 @@ function buildChips(){
     const k = b.dataset.k;
     if(k === 'open') onlyOpen = !onlyOpen;
     else if(k === 'late') lateOnly = !lateOnly;
-    else if(k === 'cheap') cheapOnly = !cheapOnly;
     else if(k === 'happy') happyNow = !happyNow;
     else if(k === 'events') eventsOnly = !eventsOnly;
     else kind = (kind === k) ? null : k;
@@ -663,14 +661,13 @@ function syncChips(){
     const k = b.dataset.k;
     b.setAttribute('aria-pressed', String(
       k === 'open' ? onlyOpen : k === 'late' ? lateOnly :
-      k === 'cheap' ? cheapOnly : k === 'happy' ? happyNow : k === 'events' ? eventsOnly : kind === k));
+      k === 'happy' ? happyNow : k === 'events' ? eventsOnly : kind === k));
   });
 }
 
 /* ================================ filter + render ================================ */
 function matches(v, q){
   if(kind && v.type !== KIND_OF[kind]) return false;
-  if(cheapOnly && !['$','$$'].includes(v.band)) return false;
   // A search is a search: name a place or a dish and you want it, open or not.
   const st = statusOf(v.hours);
   // Unknown hours must NOT hide a venue — a gap in our data is not a fact about
@@ -711,7 +708,7 @@ function render(){
        : '<p>Try clearing a filter or searching differently.</p>') + '</div>';
     const b = document.getElementById('showAll');
     if(b) b.addEventListener('click', () => {
-      onlyOpen = lateOnly = cheapOnly = happyNow = eventsOnly = false; kind = null;
+      onlyOpen = lateOnly = happyNow = eventsOnly = false; kind = null;
       syncChips(); render();
     });
     renderMap();
@@ -998,12 +995,6 @@ function openSheet(id){
         '</dd></div>' : '') +
     defRow('Address', v.addr || 'not recorded') +
     defRow('Phone', v.phone || 'not recorded') +
-    (v.reservations ? '<div><dt>Reservations</dt><dd>' +
-      (v.reservations === 'books'
-        ? (v.reservationUrl
-            ? '<a href="' + esc(v.reservationUrl) + '" target="_blank" rel="noreferrer">Book a table</a>'
-            : 'Takes reservations')
-        : 'Walk-in only') + '</dd></div>' : '') +
     (v.website ? '<div><dt>Web</dt><dd><a href="' + esc(v.website) + '" target="_blank" rel="noreferrer">' +
       esc(domainOf(v.website)) + '</a></dd></div>' : '') +
     (v.instagram ? '<div><dt>Instagram</dt><dd><a href="' + esc(igUrl(v)) + '" target="_blank" rel="noreferrer">' +
@@ -1046,7 +1037,7 @@ function openSheet(id){
   if(v.untappd){ tap.hidden = false; tap.href = v.untappd; }
   else { tap.hidden = true; tap.removeAttribute('href'); }
   document.getElementById('sLat').textContent =
-    v.lat.toFixed(4) + ', ' + v.lon.toFixed(4) + ' \u00b7 ' + yards(v.m) + ' from the square';
+    v.lat.toFixed(4) + ', ' + v.lon.toFixed(4);
 
   const soon = document.getElementById('sSoon');
   if(st.open === false){
