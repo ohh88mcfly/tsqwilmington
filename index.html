@@ -230,15 +230,6 @@ body.mapview #mapwrap{display:block; flex:1; min-height:0; position:relative; z-
 .close:hover{background:rgba(255,255,255,.3); color:#fff}
 .sheetbody{overflow:auto; padding:14px 20px calc(26px + env(safe-area-inset-bottom));
            -webkit-overflow-scrolling:touch}
-/* Venue photo header. Optional per venue: with a photo it is a 16:9 banner,
-   without one the placeholder band below is shown instead (see PHOTO_PLACEHOLDER). */
-.vphoto{margin:0 0 14px}
-.vphoto img{display:block; width:100%; aspect-ratio:16/9; max-height:200px;
-            object-fit:cover; border-radius:var(--r); background:var(--line-2)}
-.vphoto-ph{display:flex; align-items:center; justify-content:center; gap:8px;
-           padding:14px; border:1px dashed var(--line); border-radius:var(--r);
-           color:var(--ink-3); font-size:13px}
-.vphoto-ph svg{width:17px; height:17px; flex:none}
 .status{display:flex; align-items:center; gap:9px; padding:11px 13px; border-radius:var(--r);
         background:var(--line-2); font-size:15px; font-weight:550; margin:0 0 14px}
 .status .led{width:8px; height:8px; border-radius:50%; background:var(--ink-3); flex:none}
@@ -369,10 +360,6 @@ a.rate:hover{text-decoration:underline; text-underline-offset:3px}
     <button class="close" id="sClose" type="button" aria-label="Close"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.2 4.2l7.6 7.6M11.8 4.2l-7.6 7.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
   </div>
   <div class="sheetbody">
-    <div class="vphoto" id="sPhoto" hidden>
-      <img id="sPhotoImg" alt="" loading="lazy" decoding="async" hidden>
-      <div class="vphoto-ph" id="sPhotoPh" hidden><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="1.6" y="4.6" width="12.8" height="8.8" rx="1.6" stroke="currentColor" stroke-width="1.4"/><path d="M5.6 4.6 6.7 2.9h2.6l1.1 1.7" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><circle cx="8" cy="9" r="2.2" stroke="currentColor" stroke-width="1.4"/></svg><span>Venue photo &mdash; to add</span></div>
-    </div>
     <div class="status" id="sStatus"><span class="led"></span><span id="sStatusText"></span></div>
     <p class="note" id="sNote"></p>
     <dl class="defs" id="sDefs"></dl>
@@ -402,9 +389,6 @@ let markers = {}, fitKey = '', fitZoom = null, leafletP = null, view = 'list';
 // Corrections & contact. CHANGE THIS ADDRESS — it must exist and be monitored,
 // or corrections go nowhere. It is the ONLY place the address is written.
 // ---------------------------------------------------------------------------
-// Set false to hide the 'Venue photo - to add' band once real photos exist.
-const PHOTO_PLACEHOLDER = true;
-
 const CONTACT_EMAIL = 'contact@tsqwilmington.com';
 const mailto = (subject, body) => 'mailto:' + CONTACT_EMAIL +
   '?subject=' + encodeURIComponent(subject) + (body ? '&body=' + encodeURIComponent(body) : '');
@@ -676,7 +660,7 @@ function matches(v, q){
   if(happyNow && !q && !inHappyHour(v)) return false;
   if(eventsOnly && !q && !hasEventsToday(v)) return false;
   if(q){
-    const hay = (v.name + ' ' + v.cuisines.join(' ') + ' ' + TYPE[v.type] + ' ' +
+    const hay = (v.name + ' ' + (v.cuisines||[]).join(' ') + ' ' + TYPE[v.type] + ' ' +
                  (v.addr||'') + ' ' + (v.note||'') + ' ' +
                  (v.signature ? v.signature.dish : '')).toLowerCase();
     if(!hay.includes(q)) return false;
@@ -741,7 +725,7 @@ function render(){
 
 function cardHtml(v){
   const s = statusLine(v);
-  const what = TYPE[v.type] + (v.cuisines.length ? ' \u00b7 ' + cuis(v.cuisines[0]) : '');
+  const what = TYPE[v.type] + ((v.cuisines||[]).length ? ' \u00b7 ' + cuis(v.cuisines[0]) : '');
   return '<div class="card" data-id="' + esc(v.id) + '">' +
     '<button class="cardhit" type="button" aria-label="Details for ' + esc(v.name) + '"></button>' +
     '<span class="cardtop">' +
@@ -955,7 +939,7 @@ function openSheet(id){
   const st = statusOf(v.hours);
   document.getElementById('sName').textContent = v.name;
   document.getElementById('sSub').textContent =
-    TYPE[v.type] + (v.cuisines.length ? ' \u00b7 ' + v.cuisines.map(c => c.replace(/_/g,' ')).join(', ') : '') +
+    TYPE[v.type] + ((v.cuisines||[]).length ? ' \u00b7 ' + (v.cuisines||[]).map(c => c.replace(/_/g,' ')).join(', ') : '') +
     ' \u00b7 ' + v.band + (farEnough(v.m) ? ' \u00b7 ' + yards(v.m) : '');
 
   const s = document.getElementById('sStatus');
@@ -995,20 +979,6 @@ function openSheet(id){
         (ev.note ? '<span class="ev-n">' + esc(ev.note) + '</span>' : '') + '</div>';
     }).join('');
   } else evWrap.hidden = true;
-
-  // Optional venue photo. No photo yet -> show the placeholder band instead, so it
-  // is obvious in the UI which venues still need one.
-  const photoWrap = document.getElementById('sPhoto');
-  const photoImg  = document.getElementById('sPhotoImg');
-  const photoPh   = document.getElementById('sPhotoPh');
-  if(v.photo){
-    photoImg.src = v.photo; photoImg.hidden = false; photoPh.hidden = true;
-    photoWrap.hidden = false;
-  } else {
-    photoImg.removeAttribute('src'); photoImg.hidden = true;
-    photoPh.hidden = !PHOTO_PLACEHOLDER;
-    photoWrap.hidden = !PHOTO_PLACEHOLDER;
-  }
 
   document.getElementById('sMaps').href = gmapsUrl(v);
   // Pre-fill the venue name so a correction arrives already identified.
@@ -1300,7 +1270,11 @@ fetch('venues.json?v=23').then(r => r.json()).then(data => {
   if(view === 'events') renderEvents();
   // NB: do NOT call setView('map') here — the initial setView already initialised
   // Leaflet, and calling ensureMap twice throws "Map container is already initialized".
-}).catch(() => {
+}).catch(e => {
+  // Log the real error. This catch also covers render(), so a bug in the UI used to
+  // surface as "venues.json could not load" - a network message for a code fault,
+  // which sends you looking in the wrong place entirely.
+  console.error('venues.json load or render failed:', e);
   document.getElementById('list').innerHTML =
     '<div class="empty"><b>venues.json could not load</b>' +
     '<p>Serve this folder over HTTP \u2014 fetch will not read a file:// path.</p></div>';
