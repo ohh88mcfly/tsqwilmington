@@ -317,6 +317,8 @@ a.rate:hover{text-decoration:underline; text-underline-offset:3px}
 @media (prefers-reduced-motion: reduce){
   *{transition-duration:.001ms!important; animation-duration:.001ms!important}
 }
+/* events disclaimer — muted, sits above the day groups */
+.disc{margin:0 0 12px;font-size:12.5px;line-height:1.45;color:var(--ink-2);max-width:60ch}
 </style>
 </head>
 <body>
@@ -1254,6 +1256,7 @@ function eventOccurrences(){
   out.sort((a,b) => a.dist - b.dist || evMin(a.ev) - evMin(b.ev) || a.ev.title.localeCompare(b.ev.title));
   return out;
 }
+const EV_NOTICE = '<p class="disc">Most events are weekly and can shift for holidays and specials. Check with the venue.</p>';
 function renderEvents(){
   const host = document.getElementById('events');
   const occ = eventOccurrences();
@@ -1262,7 +1265,7 @@ function renderEvents(){
       '<p>Nothing on the calendar yet.</p></div>';
     return;
   }
-  let html = '', last = -1;
+  let html = EV_NOTICE, last = -1;
   for(const o of occ){
     if(o.dist !== last){
       last = o.dist;
