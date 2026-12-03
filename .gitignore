@@ -17,3 +17,7 @@ draft-*.json
 # Data-pass work products: draft extractions and the raw page cache. The cache holds
 # third-party page HTML, which must not be redistributed.
 tools/drafts/
+
+# Generated worksheets. Both are rebuilt by tools/*.py — they are not source, and on a
+# Pages repo a committed xlsx is a publicly downloadable xlsx.
+tsq-*.xlsx

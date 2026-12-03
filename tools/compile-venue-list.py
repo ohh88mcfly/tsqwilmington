@@ -24,7 +24,7 @@ import json, pathlib, re, sys, unicodedata
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 XLSX = sys.argv[1] if len(sys.argv) > 1 else \
-    "/opt/data/profiles/webdev/attachments/tsq-review.xlsx"
+    "/opt/data/profiles/webdev/venue-work/tsq-review-filled-2026-12-03.xlsx"
 
 GUIDE = json.loads((ROOT / "venues.json").read_text())
 FSQ = json.loads((ROOT / "tools/fsq-area.json").read_text())
