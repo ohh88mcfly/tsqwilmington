@@ -22,13 +22,6 @@ the UI. **None of it is researched or verified.**
 - **`reservations`** — `walkin` / `books`, invented, and `reservationUrl` is a
   **Resy city search**, not the venue's own booking page. OpenTable blocks automated
   requests (HTTP 000), so it was not used.
-- **`photo`** — optional, and **empty for every venue right now**. Where a photo
-  exists the sheet shows it as a 16:9 banner capped at 200px; where it doesn't, a
-  **"Venue photo — to add"** placeholder band shows instead (controlled by
-  `PHOTO_PLACEHOLDER` at the top of `index.html` — set it to `false` to hide the
-  placeholder once photos exist). Photos must be ones **you own or have permission to
-  use** — see the sourcing note in `DESIGN-BRIEF.md`. Do not substitute stock images:
-  a generic photo standing in for a named venue is a lie.
 - Every record carries **`"sample": true`** to mark this in the data itself.
 
 Replace all of it in the data pass — see `../tsqwilmington/DESIGN-BRIEF.md`.
@@ -44,7 +37,6 @@ Replace all of it in the data pass — see `../tsqwilmington/DESIGN-BRIEF.md`.
 | `untappd` | 5 (bars) |
 | `patio` | 28 (4 unset = not recorded) |
 | `reservations` | 32 |
-| `photo` | 0 (optional — none sourced yet) |
 
 ## Shapes
 
@@ -57,7 +49,6 @@ Replace all of it in the data pass — see `../tsqwilmington/DESIGN-BRIEF.md`.
 "patio":     "yes" | "sidewalk" | "no"
 "reservations": "walkin" | "books"
 "reservationUrl": "https://…"
-"photo":     "photos/venue.jpg"   (optional — omit when there is none)
 ```
 
 `days` uses the OSM codes `mo tu we th fr sa su`. `start`/`end` are 24-hour
