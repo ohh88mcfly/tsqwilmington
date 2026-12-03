@@ -318,7 +318,7 @@ a.rate:hover{text-decoration:underline; text-underline-offset:3px}
 
   <header class="bar">
     <div class="barhead">
-      <a class="brand" href="#list" aria-label="TSQ — Trolley Square, Wilmington"><span class="brand-badge" aria-hidden="true"><span class="bb-t">TSQ</span></span><span class="word">Trolley Square</span></a>
+      <a class="brand" href="./" aria-label="TSQ — Trolley Square, Wilmington"><span class="brand-badge" aria-hidden="true"><span class="bb-t">TSQ</span></span><span class="word">Trolley Square</span></a>
       <div class="seg" id="seg" role="group" aria-label="List, map or events">
         <button type="button" data-v="list" aria-pressed="true">
           <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
@@ -1282,6 +1282,18 @@ function setView(v, silent){
 }
 document.querySelectorAll('#seg button').forEach(b =>
   b.addEventListener('click', () => setView(b.dataset.v)));
+// The brand doubles as the route to the list view (href="#list"), but as a real
+// anchor the browser ALSO scrolls #list to the top of the viewport. The sticky bar
+// is 169px tall, so the first entry slides up behind it and the list looks like it
+// jumped down a row. Suppress the default scroll and drive the view ourselves.
+document.querySelector('.brand').addEventListener('click', e => {
+  e.preventDefault();
+  // setView already syncs the URL through history.replaceState (which does NOT scroll).
+  // Assigning location.hash here would re-introduce the fragment scroll we are
+  // preventing, and "#list" is not even this app's list route — the list is the
+  // empty hash; only #map and #events are named.
+  setView('list');
+});
 setView(hashToView(), true);
 
 /* ================================ wiring ================================ */
