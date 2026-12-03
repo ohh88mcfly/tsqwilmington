@@ -152,6 +152,12 @@ a{color:var(--brand); text-underline-offset:3px; text-decoration-thickness:1px}
 .cnote{margin:6px 0 0; font-size:13.5px; line-height:1.5; color:var(--ink-2);
        display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden}
 
+/* Shown only if the tile provider actually fails, so a blank pane is never
+   left unexplained. Hidden again on the first good tile. */
+.mapmsg{position:absolute; left:50%; top:14px; transform:translateX(-50%); z-index:500;
+        background:rgba(20,20,24,.86); color:#fff; font-size:13px; line-height:1.4;
+        padding:8px 13px; border-radius:8px; max-width:calc(100% - 28px); text-align:center}
+.mapmsg[hidden]{display:none}
 .empty{padding:72px 28px; text-align:center; color:var(--ink-2)}
 .empty b{display:block; font-size:16px; font-weight:600; color:var(--ink); margin-bottom:6px}
 .empty p{margin:0 0 16px; font-size:14px}
@@ -337,6 +343,7 @@ a.rate:hover{text-decoration:underline; text-underline-offset:3px}
 
   <main id="mapwrap" role="main" aria-label="Map of nearby places">
     <div id="map"></div>
+    <p class="mapmsg" id="mapmsg" hidden>Map tiles aren’t loading — the list still works.</p>
     <button class="fitbtn" id="fitbtn" type="button" hidden><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 6V2h4M14 6V2h-4M2 10v4h4M14 10v4h-4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>Everything</button>
   </div>
 
@@ -684,7 +691,11 @@ function render(){
   const list = document.getElementById('list');
   if(!shown.length){
     list.innerHTML = '<div class="empty"><b>Nothing matches</b>' +
-      (happyNow ? '<p>No happy hour is running right now.</p>' +
+      ((document.getElementById('q').value || '').trim()
+        ? '<p>No place here matches \u201c' +
+          esc(document.getElementById('q').value.trim()) + '\u201d.</p>' +
+          '<button type="button" id="showAll">Show everything anyway</button>'
+       : happyNow ? '<p>No happy hour is running right now.</p>' +
         '<button type="button" id="showAll">Show everything anyway</button>'
        : onlyOpen ? '<p>Nothing open under those filters at this hour.</p>' +
         '<button type="button" id="showAll">Show everything anyway</button>'
@@ -784,11 +795,23 @@ function ensureMap(){
     // Desaturated in CSS (see #map .leaflet-tile) so it still reads quiet.
     // Note Esri's tile order is {z}/{y}/{x}.
     const ESRI = 'https://server.arcgisonline.com/ArcGIS/rest/services/';
+    const mapmsg = document.getElementById('mapmsg');
+    let tileErrs = 0;
     const base = L.tileLayer(ESRI + 'World_Street_Map/MapServer/tile/{z}/{y}/{x}', {
       maxZoom: 19, keepBuffer: 0,
       attribution: 'Tiles &copy; <a href="https://www.esri.com/">Esri</a> &mdash; Esri, HERE, Garmin, &copy; OpenStreetMap contributors'
     });
     base.addTo(lmap);
+    // A failed provider leaves a blank grey pane that reads as "the map is broken".
+    // Wait for several failures so one slow tile does not trip it, and clear the
+    // notice as soon as a tile arrives.
+    base.on('tileerror', () => {
+      if(mapmsg && ++tileErrs >= 4) mapmsg.hidden = false;
+    });
+    base.on('tileload', () => {
+      tileErrs = 0;
+      if(mapmsg && !mapmsg.hidden) mapmsg.hidden = true;
+    });
     lmap.on('zoomend', () => { applyClusters(); syncFitBtn(); });
     return true;
   });
@@ -1276,8 +1299,10 @@ fetch('venues.json?v=23').then(r => r.json()).then(data => {
   // which sends you looking in the wrong place entirely.
   console.error('venues.json load or render failed:', e);
   document.getElementById('list').innerHTML =
-    '<div class="empty"><b>venues.json could not load</b>' +
-    '<p>Serve this folder over HTTP \u2014 fetch will not read a file:// path.</p></div>';
+    '<div class="empty"><b>Couldn\u2019t load the places</b>' +
+    '<p>The list didn\u2019t download. Check your connection and reload the page. ' +
+    'If it keeps happening, tell us \u2014 the details are in the footer.</p>' +
+    '<button type="button" onclick="location.reload()">Try again</button></div>';
 });
 </script>
 </body>
