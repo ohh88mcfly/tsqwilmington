@@ -1,0 +1,306 @@
+{
+ "release": "2026-11-17",
+ "fsq_rows_in_bbox": 5607,
+ "venues_total": 32,
+ "venues_matched": 23,
+ "coverage": {
+  "tel": 21,
+  "website": 21,
+  "email": 8,
+  "instagram": 2,
+  "facebook_id": 13,
+  "twitter": 10,
+  "fsq_category_labels": 23,
+  "date_closed": 1,
+  "address": 23
+ },
+ "coverage_pct": {
+  "tel": 91,
+  "website": 91,
+  "email": 35,
+  "instagram": 9,
+  "facebook_id": 57,
+  "twitter": 43,
+  "fsq_category_labels": 100,
+  "date_closed": 4,
+  "address": 100
+ },
+ "matched": [
+  {
+   "venue": "Grotto Pizza",
+   "fsq": "Grotto Pizza",
+   "m": 12,
+   "categories": [
+    "Dining and Drinking > Restaurant > Pizzeria",
+    "Dining and Drinking > Bar"
+   ],
+   "instagram": null,
+   "twitter": "GrottoPizzaDE",
+   "date_closed": null
+  },
+  {
+   "venue": "Boston Market",
+   "fsq": "Boston Market",
+   "m": 6,
+   "categories": [
+    "Dining and Drinking > Restaurant > American Restaurant",
+    "Dining and Drinking > Restaurant > Fast Food Restaurant"
+   ],
+   "instagram": null,
+   "twitter": "bostonmarket",
+   "date_closed": null
+  },
+  {
+   "venue": "Brew Ha ha",
+   "fsq": "Brew Ha Ha",
+   "m": 202,
+   "categories": [
+    "Dining and Drinking > Restaurant > Diner"
+   ],
+   "instagram": null,
+   "twitter": null,
+   "date_closed": null
+  },
+  {
+   "venue": "Gianni's Pizza",
+   "fsq": "Gianni's Pizza",
+   "m": 8,
+   "categories": [
+    "Dining and Drinking > Restaurant > Pizzeria"
+   ],
+   "instagram": null,
+   "twitter": null,
+   "date_closed": null
+  },
+  {
+   "venue": "Kelly's Logan House",
+   "fsq": "Kelly's Logan House",
+   "m": 3,
+   "categories": [
+    "Dining and Drinking > Bar > Irish Pub"
+   ],
+   "instagram": null,
+   "twitter": "loganhouse",
+   "date_closed": null
+  },
+  {
+   "venue": "Crow Bar",
+   "fsq": "Crow Bar",
+   "m": 3,
+   "categories": [
+    "Dining and Drinking > Bar > Cocktail Bar"
+   ],
+   "instagram": null,
+   "twitter": null,
+   "date_closed": null
+  },
+  {
+   "venue": "The Post",
+   "fsq": "The Post",
+   "m": 11,
+   "categories": [
+    "Dining and Drinking > Restaurant"
+   ],
+   "instagram": null,
+   "twitter": null,
+   "date_closed": null
+  },
+  {
+   "venue": "SouthEast Kitchen",
+   "fsq": "Southeast Kitchen",
+   "m": 11,
+   "categories": [
+    "Dining and Drinking > Restaurant > Asian Restaurant"
+   ],
+   "instagram": null,
+   "twitter": null,
+   "date_closed": null
+  },
+  {
+   "venue": "Gallucio's",
+   "fsq": "Gallucio's Restaurant",
+   "m": 9,
+   "categories": [
+    "Dining and Drinking > Restaurant > Italian Restaurant",
+    "Dining and Drinking > Restaurant > American Restaurant",
+    "Dining and Drinking > Bar > Dive Bar"
+   ],
+   "instagram": null,
+   "twitter": "galluciosital",
+   "date_closed": "2025-08-29"
+  },
+  {
+   "venue": "Taco Bell",
+   "fsq": "Taco Bell / KFC",
+   "m": 9,
+   "categories": [
+    "Dining and Drinking > Restaurant > Fast Food Restaurant",
+    "Dining and Drinking > Restaurant > Fried Chicken Joint"
+   ],
+   "instagram": null,
+   "twitter": "kfc",
+   "date_closed": null
+  },
+  {
+   "venue": "McDonald's",
+   "fsq": "McDonald's",
+   "m": 13,
+   "categories": [
+    "Dining and Drinking > Restaurant > Fast Food Restaurant"
+   ],
+   "instagram": null,
+   "twitter": "mcdonalds",
+   "date_closed": null
+  },
+  {
+   "venue": "Dunkin'",
+   "fsq": "Dunkin'",
+   "m": 4,
+   "categories": [
+    "Dining and Drinking > Donut Shop",
+    "Dining and Drinking > Cafe, Coffee, and Tea House > Coffee Shop"
+   ],
+   "instagram": null,
+   "twitter": "dunkindonuts",
+   "date_closed": null
+  },
+  {
+   "venue": "Faire Cafe",
+   "fsq": "Faire Cafe",
+   "m": 4,
+   "categories": [
+    "Dining and Drinking > Cafe, Coffee, and Tea House > Coffee Shop"
+   ],
+   "instagram": null,
+   "twitter": null,
+   "date_closed": null
+  },
+  {
+   "venue": "Le Cavalier",
+   "fsq": "Le Cavalier",
+   "m": 6,
+   "categories": [
+    "Dining and Drinking > Restaurant > French Restaurant"
+   ],
+   "instagram": "lecavalierde",
+   "twitter": null,
+   "date_closed": null
+  },
+  {
+   "venue": "Chelsea Tavern",
+   "fsq": "Chelsea Tavern",
+   "m": 9,
+   "categories": [
+    "Dining and Drinking > Restaurant > Gastropub",
+    "Dining and Drinking > Restaurant > American Restaurant"
+   ],
+   "instagram": null,
+   "twitter": "chelseatavern",
+   "date_closed": null
+  },
+  {
+   "venue": "Jimmy John's",
+   "fsq": "Jimmy John's",
+   "m": 34,
+   "categories": [
+    "Dining and Drinking > Restaurant > Sandwich Spot",
+    "Dining and Drinking > Restaurant > Fast Food Restaurant"
+   ],
+   "instagram": null,
+   "twitter": "jimmyjohns",
+   "date_closed": null
+  },
+  {
+   "venue": "Evelyn’s Soul Food",
+   "fsq": "Evelyn's Soul Food",
+   "m": 12,
+   "categories": [
+    "Dining and Drinking > Restaurant > Southern Food Restaurant"
+   ],
+   "instagram": null,
+   "twitter": null,
+   "date_closed": null
+  },
+  {
+   "venue": "Cavanaugh's Restaurant",
+   "fsq": "Cavanaugh's Restaurant",
+   "m": 5,
+   "categories": [
+    "Dining and Drinking > Restaurant > American Restaurant",
+    "Dining and Drinking > Bar"
+   ],
+   "instagram": null,
+   "twitter": null,
+   "date_closed": null
+  },
+  {
+   "venue": "Dunkin'",
+   "fsq": "Dunkin'",
+   "m": 16,
+   "categories": [
+    "Dining and Drinking > Donut Shop"
+   ],
+   "instagram": null,
+   "twitter": null,
+   "date_closed": null
+  },
+  {
+   "venue": "Starbucks",
+   "fsq": "Starbucks",
+   "m": 11,
+   "categories": [
+    "Dining and Drinking > Cafe, Coffee, and Tea House > Coffee Shop"
+   ],
+   "instagram": null,
+   "twitter": "starbucks",
+   "date_closed": null
+  },
+  {
+   "venue": "bardea food & drink",
+   "fsq": "Bardea Food & Drink",
+   "m": 7,
+   "categories": [
+    "Dining and Drinking > Restaurant > Italian Restaurant",
+    "Dining and Drinking > Bar",
+    "Dining and Drinking > Restaurant > Mediterranean Restaurant"
+   ],
+   "instagram": null,
+   "twitter": null,
+   "date_closed": null
+  },
+  {
+   "venue": "The Quoin Restaurant",
+   "fsq": "The Quoin",
+   "m": 8,
+   "categories": [
+    "Travel and Transportation > Lodging > Hotel"
+   ],
+   "instagram": null,
+   "twitter": null,
+   "date_closed": null
+  },
+  {
+   "venue": "Bardea Steak",
+   "fsq": "Bardea Steak",
+   "m": 27,
+   "categories": [
+    "Dining and Drinking > Restaurant > Steakhouse"
+   ],
+   "instagram": "bardeasteak",
+   "twitter": null,
+   "date_closed": null
+  }
+ ],
+ "unmatched": [
+  "Dunkin' Donuts",
+  "El Diablo Burritos Trolley Square",
+  "Holden's Speakeasy",
+  "Unique",
+  "KFC",
+  "China House",
+  "Snack Bar",
+  "Dragon City Chinese Restaurant",
+  "Books Coffee"
+ ],
+ "LICENCE": "FSQ OS Places: Apache 2.0 (attribution required if redistributed)"
+}

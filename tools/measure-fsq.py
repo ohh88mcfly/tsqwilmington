@@ -119,10 +119,41 @@ TO '{SCRATCH}/fsq-box.ndjson' (FORMAT JSON);"""
     }
     (ROOT / args.out).write_text(json.dumps(summary, indent=1, ensure_ascii=False) + "\n")
 
+    # A quarterly review only works if the run says what CHANGED. Keep one snapshot per
+    # release so the next run diffs against it instead of re-reading 23 rows by eye.
+    hist = ROOT / "tools/fsq-history"
+    hist.mkdir(parents=True, exist_ok=True)
+    snap = hist / f"{dt}.json"
+    prev = sorted(hist.glob("*.json"))
+    prev = [f for f in prev if f.name != snap.name]
+    before = json.loads(prev[-1].read_text()) if prev else None
+    if before:
+        print(f"\n=== CHANGES since {before['release']} ===")
+        b = {m["venue"]: m for m in before["matched"]}
+        a = {m["venue"]: m for m in summary["matched"]}
+        new_v = sorted(set(a) - set(b)); gone = sorted(set(b) - set(a))
+        if new_v: print(f"  NEW in FSQ ({len(new_v)}): " + ", ".join(new_v))
+        if gone:  print(f"  LOST from FSQ ({len(gone)}): " + ", ".join(gone))
+        changes = 0
+        for name in sorted(set(a) & set(b)):
+            for f in ("categories", "instagram", "twitter", "date_closed"):
+                if a[name][f] != b[name][f]:
+                    print(f"  {name}: {f} {b[name][f]!r} -> {a[name][f]!r}")
+                    changes += 1
+        if not (new_v or gone or changes):
+            print("  nothing changed")
+        flagged = [n for n, m in a.items() if m.get("date_closed")]
+        if flagged:
+            print(f"  review closures: {', '.join(flagged)}")
+    else:
+        print("\n  first snapshot - no previous release to diff against")
+
     print(f"\nmatched {len(matched)}/{len(venues)}")
     for k in FIELDS:
         print(f"  {k:22} {cover[k]:>3}/{len(matched)}  {summary['coverage_pct'][k]:>3}%")
+    snap.write_text(json.dumps(summary, indent=1, ensure_ascii=False) + "\n")
     print(f"\nwrote {ROOT/args.out}")
+    print(f"snapshot {snap.relative_to(ROOT)}  ({len(prev)+1} release(s) on file)")
 
 
 if __name__ == "__main__":
