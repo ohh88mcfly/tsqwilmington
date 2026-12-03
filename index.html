@@ -166,6 +166,15 @@ a{color:var(--brand); text-underline-offset:3px; text-decoration-thickness:1px}
 .empty button{display:inline-flex; align-items:center; min-height:44px; padding:0 16px;
               border-radius:var(--r); background:var(--brand); color:#fff; font-weight:550; font-size:14.5px}
 
+/* Quiet by design: it sits in the footer with the other asides rather than as a
+   floating install nudge, and stays hidden until the platform can act on it. */
+.install{display:flex; align-items:center; gap:7px;
+         color:var(--ink-2); font-size:13.5px; margin:0 0 12px}
+.install[hidden]{display:none}
+.install svg{width:15px; height:15px; flex:none}
+.install button{font:inherit; font-size:13.5px; font-weight:550; color:var(--brand);
+                background:none; border:0; padding:0; cursor:pointer;
+                text-decoration:underline; text-underline-offset:2px}
 .foot{max-width:640px; margin:0 auto;   /* the footer sits outside .wrap, so on
        desktop it was flush-left while the content was centred. Match the column. */
       padding:24px 18px calc(32px + env(safe-area-inset-bottom)); border-top:1px solid var(--line);
@@ -351,6 +360,7 @@ a.rate:hover{text-decoration:underline; text-underline-offset:3px}
 
   <div class="foot" id="foot" hidden>
     <p class="promo">Save money when dining in Trolley! <a href="https://www.instagram.com/trolleysquarecommunity/" target="_blank" rel="noreferrer">Click here to join the TSQ Community</a>.</p>
+    <p class="meta install" id="install" hidden></p>
     <p class="meta"><a id="footMail" href="#">Contact Us</a><br>
     Place data &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">OpenStreetMap</a>
     contributors (ODbL).</p>
@@ -398,6 +408,43 @@ let markers = {}, fitKey = '', fitZoom = null, leafletP = null, view = 'list';
 // Corrections & contact. CHANGE THIS ADDRESS — it must exist and be monitored,
 // or corrections go nowhere. It is the ONLY place the address is written.
 // ---------------------------------------------------------------------------
+// ---------------------------------------------------------------------------
+// Add to home screen. Wherever the browser supports install - Android Chrome and
+// desktop Chrome both do - beforeinstallprompt fires and we can offer a real button
+// that opens the native prompt. iOS Safari has NO such API, so all we can honestly do
+// there is say where the control is. Browsers that support neither (Firefox, Safari
+// on desktop) fire nothing and show nothing, which is correct.
+// Hidden when already installed: display-mode:standalone, plus the iOS-only
+// navigator.standalone.
+// ---------------------------------------------------------------------------
+function wireInstall(){
+  const el = document.getElementById('install');
+  if(!el) return;
+  if(matchMedia('(display-mode: standalone)').matches || navigator.standalone === true) return;
+  const ua = navigator.userAgent;
+  const ios = /iPad|iPhone|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  const SHARE = '<svg viewBox="0 0 16 16" fill="none" aria-hidden="true">' +
+    '<path d="M8 10.6V2.4M8 2.4 5.4 5M8 2.4l2.6 2.6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>' +
+    '<path d="M4.3 7.7h-.9A1.4 1.4 0 0 0 2 9.1v3.5A1.4 1.4 0 0 0 3.4 14h9.2a1.4 1.4 0 0 0 1.4-1.4V9.1a1.4 1.4 0 0 0-1.4-1.4h-.9" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>';
+  let deferred = null;
+  const paint = () => {
+    if(deferred){
+      el.innerHTML = '<button type="button" id="installBtn">Add to home screen</button>';
+      el.querySelector('#installBtn').addEventListener('click', async () => {
+        deferred.prompt();
+        await deferred.userChoice;
+        deferred = null; el.hidden = true; el.innerHTML = '';
+      });
+      el.hidden = false;
+    } else if(ios){
+      el.innerHTML = SHARE + '<span>Keep it handy \u2014 tap <b>Share</b>, then <b>Add to Home Screen</b></span>';
+      el.hidden = false;
+    }
+  };
+  addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferred = e; paint(); });
+  if(ios) paint();
+}
+
 const CONTACT_EMAIL = 'contact@tsqwilmington.com';
 const mailto = (subject, body) => 'mailto:' + CONTACT_EMAIL +
   '?subject=' + encodeURIComponent(subject) + (body ? '&body=' + encodeURIComponent(body) : '');
@@ -1291,6 +1338,7 @@ fetch('venues.json?v=23').then(r => r.json()).then(data => {
   buildChips();
   render();
   document.getElementById('footMail').href = mailto('Trolley Square guide');
+  wireInstall();
   document.getElementById('foot').hidden = false;
   if(view === 'events') renderEvents();
   // NB: do NOT call setView('map') here — the initial setView already initialised
