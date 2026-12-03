@@ -61,7 +61,8 @@
    }
   ],
   "patio": "yes",
-  "reservations": "walkin"
+  "reservations": "walkin",
+  "smaple": true
  },
  {
   "id": "way/699031061",
