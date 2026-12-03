@@ -1,0 +1,129 @@
+#!/usr/bin/env python3
+"""
+Measure Foursquare OS Places (FSQ) coverage against venues.json.
+
+FSQ OS Places is the Permissive/Apache-2.0 POI dataset; since 2026 it is gated on
+HuggingFace (release/dt=YYYY-MM-DD/places/parquet/places_NNNNNN.parquet, 100 files,
+~12 GB globally). DuckDB can read those remote parquet files over HTTPS with range
+requests, so only the row groups matching the bbox are fetched - the whole scan for
+one neighbourhood takes seconds, not the 12 GB download you would fear.
+
+Needs HF_TOKEN in the environment (gated dataset; account must have accepted terms):
+    . /opt/data/profiles/webdev/secrets/hf.env
+
+USAGE
+    python3 tools/measure-fsq.py                 # latest release, venues.json bbox
+    python3 tools/measure-fsq.py --dt 2026-11-17
+"""
+
+import argparse, collections, json, math, os, pathlib, re, subprocess, sys, unicodedata
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+SCRATCH = pathlib.Path("/opt/data/profiles/webdev/cache/scratch")
+HF = "https://huggingface.co/datasets/foursquare/fsq-os-places"
+API = "https://huggingface.co/api/datasets/foursquare/fsq-os-places/tree/main"
+
+
+def api(path, tok):
+    import urllib.request
+    r = urllib.request.Request(f"{API}/{path}", headers={"Authorization": f"Bearer {tok}"})
+    with urllib.request.urlopen(r, timeout=60) as f:
+        return json.load(f)
+
+
+def norm(s):
+    s = unicodedata.normalize("NFKD", (s or "").lower())
+    s = re.sub(r"[^a-z0-9 ]", " ", s)
+    s = re.sub(r"\b(restaurant|bar|the|of|and|inc|llc|grill|kitchen)\b", " ", s)
+    return re.sub(r"\s+", " ", s).strip()
+
+
+def dist(a, b, c, d):
+    return math.hypot((a - c) * 111320 * math.cos(math.radians(b)), (b - d) * 110540)
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--dt", default=None, help="release date, e.g. 2026-11-17")
+    ap.add_argument("--out", default="tools/fsq-measure.json")
+    args = ap.parse_args()
+
+    tok = os.environ.get("HF_TOKEN")
+    if not tok:
+        sys.exit("HF_TOKEN not set - source /opt/data/profiles/webdev/secrets/hf.env first")
+
+    dt = args.dt
+    if not dt:
+        rels = sorted(e["path"] for e in api("release", tok) if e.get("type") == "directory")
+        dt = rels[-1].split("dt=")[-1]
+    print(f"release: {dt}")
+
+    venues = json.loads((ROOT / "venues.json").read_text())
+    # bbox from the venue data itself, with a small margin
+    lats = [v["lat"] for v in venues]; lons = [v["lon"] for v in venues]
+    s, n, w, e_ = min(lats) - .005, max(lats) + .005, min(lons) - .005, max(lons) + .005
+    print(f"bbox: {s:.4f},{w:.4f} .. {n:.4f},{e_:.4f}")
+
+    files = [x["path"] for x in api(f"release/dt={dt}/places/parquet", tok) if x["path"].endswith(".parquet")]
+    print(f"{len(files)} part files")
+    urls = ",\n    ".join(f"'{HF}/resolve/main/{p}'" for p in files)
+
+    SCRATCH.mkdir(parents=True, exist_ok=True)
+    sql = f"""INSTALL httpfs; LOAD httpfs;
+CREATE OR REPLACE SECRET hf (TYPE HTTP, EXTRA_HTTP_HEADERS MAP {{'Authorization': 'Bearer {tok}'}});
+COPY (SELECT * FROM read_parquet([{urls}])
+      WHERE latitude BETWEEN {s} AND {n} AND longitude BETWEEN {w} AND {e_})
+TO '{SCRATCH}/fsq-box.ndjson' (FORMAT JSON);"""
+    (SCRATCH / "fsq-run.sql").write_text(sql)
+    r = subprocess.run([str(SCRATCH / "duckdb"), "-no-agent", "-c", ".read fsq-run.sql"],
+                       cwd=SCRATCH, capture_output=True, text=True, timeout=3600)
+    if r.returncode:
+        sys.exit(f"duckdb failed:\n{r.stderr[-1200:]}")
+
+    rows = [json.loads(l) for l in (SCRATCH / "fsq-box.ndjson").read_text().splitlines() if l.strip()]
+    print(f"FSQ rows in bbox: {len(rows)}")
+
+    idx = collections.defaultdict(list)
+    for f in rows:
+        idx[norm(f.get("name"))].append(f)
+
+    matched = []
+    for v in venues:
+        nv = norm(v["name"]); cands = list(idx.get(nv, []))
+        if not cands:
+            for k, os_ in idx.items():
+                if k and (k.startswith(nv) or nv.startswith(k)) and abs(len(k) - len(nv)) <= 6:
+                    cands += os_
+        if not cands:
+            continue
+        o = min(cands, key=lambda o: dist(v["lon"], v["lat"], o["longitude"] or 0, o["latitude"] or 0))
+        d = dist(v["lon"], v["lat"], o["longitude"] or 0, o["latitude"] or 0)
+        if d <= 250:
+            matched.append((v, o, d))
+
+    FIELDS = ["tel", "website", "email", "instagram", "facebook_id", "twitter",
+              "fsq_category_labels", "date_closed", "address"]
+    cover = {k: sum(1 for _, o, _ in matched if o.get(k)) for k in FIELDS}
+    summary = {
+        "release": dt, "fsq_rows_in_bbox": len(rows),
+        "venues_total": len(venues), "venues_matched": len(matched),
+        "coverage": cover,
+        "coverage_pct": {k: round(100 * c / max(len(matched), 1)) for k, c in cover.items()},
+        "matched": [{"venue": v["name"], "fsq": o.get("name"), "m": round(d),
+                     "categories": o.get("fsq_category_labels"),
+                     "instagram": o.get("instagram"), "twitter": o.get("twitter"),
+                     "date_closed": o.get("date_closed")} for v, o, d in matched],
+        "unmatched": [v["name"] for v in venues
+                      if v["name"] not in {m[0]["name"] for m in matched}],
+        "LICENCE": "FSQ OS Places: Apache 2.0 (attribution required if redistributed)",
+    }
+    (ROOT / args.out).write_text(json.dumps(summary, indent=1, ensure_ascii=False) + "\n")
+
+    print(f"\nmatched {len(matched)}/{len(venues)}")
+    for k in FIELDS:
+        print(f"  {k:22} {cover[k]:>3}/{len(matched)}  {summary['coverage_pct'][k]:>3}%")
+    print(f"\nwrote {ROOT/args.out}")
+
+
+if __name__ == "__main__":
+    main()
