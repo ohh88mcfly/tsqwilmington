@@ -13,7 +13,6 @@
   "lat": 39.755946,
   "lon": -75.566491,
   "m": 98,
-  "price": null,
   "happyHour": {
    "days": [
     "mo",
@@ -41,7 +40,6 @@
    "start": "11:00",
    "end": "14:00"
   },
-  "tags": [],
   "osmEdited": "2025-11-01",
   "osmVersion": 4,
   "source": "OpenStreetMap",
@@ -49,6 +47,8 @@
   "osmStale": false,
   "instagram": "grottopizza",
   "sample": true,
+  "patio": "yes",
+  "reservations": "walkin",
   "events": [
    {
     "title": "Family night",
@@ -59,9 +59,7 @@
     "end": "20:00",
     "note": "Kids eat free"
    }
-  ],
-  "patio": "yes",
-  "reservations": "walkin"
+  ]
  },
  {
   "id": "way/699031061",
@@ -78,14 +76,9 @@
   "lat": 39.754871,
   "lon": -75.56438,
   "m": 118,
-  "price": null,
-  "happyHour": null,
   "note": "Chain rotisserie chicken, counter service.",
   "band": "$",
   "conf": "typ",
-  "signature": null,
-  "brunch": null,
-  "tags": [],
   "osmEdited": "2025-11-01",
   "osmVersion": 5,
   "source": "OpenStreetMap",
@@ -96,7 +89,6 @@
   "statusSource": "LoopNet listing for \"Former Boston Market\", 1611 Pennsylvania Ave",
   "instagram": "bostonmarket",
   "sample": true,
-  "events": [],
   "patio": "no",
   "reservations": "walkin"
  },
@@ -115,14 +107,9 @@
   "lat": 39.75602,
   "lon": -75.567123,
   "m": 150,
-  "price": null,
-  "happyHour": null,
   "note": "Coffee and donuts.",
   "band": "$",
   "conf": "typ",
-  "signature": null,
-  "brunch": null,
-  "tags": [],
   "osmEdited": "2024-05-08",
   "osmVersion": 6,
   "source": "OpenStreetMap",
@@ -130,7 +117,6 @@
   "osmStale": true,
   "instagram": "dunkindonuts",
   "sample": true,
-  "events": [],
   "patio": "no",
   "reservations": "walkin"
  },
@@ -149,7 +135,6 @@
   "lat": 39.756511,
   "lon": -75.563131,
   "m": 231,
-  "price": null,
   "happyHour": {
    "days": [
     "tu",
@@ -164,7 +149,6 @@
   "note": "Local New Castle County coffee chain, described as a boutique cafe experience.",
   "band": "$",
   "conf": "web",
-  "signature": null,
   "brunch": {
    "days": [
     "sa",
@@ -173,7 +157,6 @@
    "start": "10:00",
    "end": "15:00"
   },
-  "tags": [],
   "osmEdited": "2023-01-18",
   "osmVersion": 3,
   "source": "OpenStreetMap",
@@ -181,7 +164,6 @@
   "osmStale": true,
   "instagram": "brewhaha",
   "sample": true,
-  "events": [],
   "patio": "sidewalk",
   "reservations": "walkin"
  },
@@ -189,7 +171,6 @@
   "id": "node/8319586344",
   "name": "Gianni's Pizza",
   "type": "restaurant",
-  "cuisines": [],
   "hours": "Mo-Sa 10:00-22:00; Su 11:00-22:00",
   "addr": "1600 Delaware Avenue",
   "website": "https://www.giannispizzatrolleysquare.com",
@@ -197,7 +178,6 @@
   "lat": 39.757188,
   "lon": -75.561815,
   "m": 366,
-  "price": null,
   "happyHour": {
    "days": [
     "tu",
@@ -212,7 +192,6 @@
   "note": "Neighbourhood pizza and Italian.",
   "band": "$$",
   "conf": "typ",
-  "signature": null,
   "brunch": {
    "days": [
     "su"
@@ -220,7 +199,6 @@
    "start": "10:00",
    "end": "14:00"
   },
-  "tags": [],
   "osmEdited": "2023-04-01",
   "osmVersion": 2,
   "source": "OpenStreetMap",
@@ -228,7 +206,6 @@
   "osmStale": true,
   "instagram": "giannispizza",
   "sample": true,
-  "events": [],
   "patio": "sidewalk",
   "reservations": "walkin"
  },
@@ -236,7 +213,6 @@
   "id": "way/368338533",
   "name": "Kelly's Logan House",
   "type": "bar",
-  "cuisines": [],
   "hours": "Mo-Th 15:00-01:00; Fr-Su 11:00-01:00",
   "addr": "1701 Delaware Avenue",
   "website": "https://www.loganhouse.com/",
@@ -244,7 +220,6 @@
   "lat": 39.758287,
   "lon": -75.562388,
   "m": 407,
-  "price": null,
   "happyHour": {
    "days": [
     "mo",
@@ -272,7 +247,6 @@
    "start": "10:00",
    "end": "14:00"
   },
-  "tags": [],
   "osmEdited": "2023-10-30",
   "osmVersion": 7,
   "source": "OpenStreetMap",
@@ -280,6 +254,9 @@
   "osmStale": true,
   "instagram": "kellysloganhouse",
   "sample": true,
+  "untappd": "https://untappd.com/search?q=Kelly%27s+Logan+House+Wilmington+DE&type=venue",
+  "patio": "yes",
+  "reservations": "walkin",
   "events": [
    {
     "title": "Trivia night",
@@ -298,16 +275,12 @@
     ],
     "start": "21:00"
    }
-  ],
-  "untappd": "https://untappd.com/search?q=Kelly%27s+Logan+House+Wilmington+DE&type=venue",
-  "patio": "yes",
-  "reservations": "walkin"
+  ]
  },
  {
   "id": "way/512075484",
   "name": "Crow Bar",
   "type": "bar",
-  "cuisines": [],
   "hours": "Mo-Tu,Su off; We-Th 17:00-22:00; Fr-Sa 17:00-24:00",
   "addr": "1711 Delaware Avenue",
   "website": "https://www.crowbarwilmington.com/",
@@ -315,7 +288,6 @@
   "lat": 39.758552,
   "lon": -75.562808,
   "m": 408,
-  "price": null,
   "happyHour": {
    "days": [
     "tu",
@@ -341,7 +313,6 @@
    "start": "11:00",
    "end": "15:00"
   },
-  "tags": [],
   "osmEdited": "2025-11-06",
   "osmVersion": 4,
   "source": "OpenStreetMap",
@@ -349,6 +320,9 @@
   "osmStale": false,
   "instagram": "crowbarwilmington",
   "sample": true,
+  "untappd": "https://untappd.com/search?q=Crow+Bar+Wilmington+DE&type=venue",
+  "patio": "yes",
+  "reservations": "walkin",
   "events": [
    {
     "title": "Karaoke",
@@ -358,31 +332,19 @@
     "start": "21:00",
     "note": "Sign-up from 9pm"
    }
-  ],
-  "untappd": "https://untappd.com/search?q=Crow+Bar+Wilmington+DE&type=venue",
-  "patio": "yes",
-  "reservations": "walkin"
+  ]
  },
  {
   "id": "way/512075479",
   "name": "The Post",
   "type": "restaurant",
-  "cuisines": [],
-  "hours": "",
   "addr": "1715 Delaware Avenue",
-  "website": "",
-  "phone": "",
   "lat": 39.758634,
   "lon": -75.562921,
   "m": 411,
-  "price": null,
-  "happyHour": null,
   "note": "Eclectic barbecue in Forty Acres, beside Trolley Square. Dinner only, Tuesday to Sunday.",
   "band": "$$",
   "conf": "web",
-  "signature": null,
-  "brunch": null,
-  "tags": [],
   "osmEdited": "2025-11-09",
   "osmVersion": 2,
   "source": "OpenStreetMap",
@@ -390,6 +352,10 @@
   "osmStale": false,
   "instagram": "thepost",
   "sample": true,
+  "untappd": "https://untappd.com/search?q=The+Post+Wilmington+DE&type=venue",
+  "patio": "yes",
+  "reservations": "books",
+  "reservationUrl": "https://resy.com/cities/wilmington-de?query=The+Post",
   "events": [
    {
     "title": "Live music",
@@ -405,11 +371,7 @@
     ],
     "start": "17:00"
    }
-  ],
-  "untappd": "https://untappd.com/search?q=The+Post+Wilmington+DE&type=venue",
-  "patio": "yes",
-  "reservations": "books",
-  "reservationUrl": "https://resy.com/cities/wilmington-de?query=The+Post"
+  ]
  },
  {
   "id": "node/11519961669",
@@ -425,7 +387,6 @@
   "lat": 39.757531,
   "lon": -75.561393,
   "m": 417,
-  "price": null,
   "happyHour": {
    "days": [
     "tu",
@@ -440,7 +401,6 @@
   "note": "Burrito shop, build-your-own.",
   "band": "$",
   "conf": "typ",
-  "signature": null,
   "brunch": {
    "days": [
     "sa",
@@ -449,7 +409,6 @@
    "start": "10:00",
    "end": "14:00"
   },
-  "tags": [],
   "osmEdited": "2024-02-06",
   "osmVersion": 3,
   "source": "OpenStreetMap",
@@ -457,7 +416,6 @@
   "osmStale": true,
   "instagram": "eldiabloburritostrolleys",
   "sample": true,
-  "events": [],
   "patio": "sidewalk",
   "reservations": "walkin"
  },
@@ -465,20 +423,13 @@
   "id": "way/909373623",
   "name": "Holden's Speakeasy",
   "type": "restaurant",
-  "cuisines": [],
-  "hours": "",
   "addr": "1903 Delaware Avenue",
-  "website": "",
-  "phone": "",
   "lat": 39.759991,
   "lon": -75.564191,
   "m": 509,
-  "price": null,
-  "happyHour": null,
   "note": "No public menu or description found - not verified.",
   "band": "$$",
   "conf": "typ",
-  "signature": null,
   "brunch": {
    "days": [
     "sa",
@@ -487,7 +438,6 @@
    "start": "09:00",
    "end": "13:00"
   },
-  "tags": [],
   "osmEdited": "2023-06-30",
   "osmVersion": 3,
   "source": "OpenStreetMap",
@@ -495,7 +445,6 @@
   "osmStale": true,
   "instagram": "holdensspeakeasy",
   "sample": true,
-  "events": [],
   "patio": "yes",
   "reservations": "books",
   "reservationUrl": "https://resy.com/cities/wilmington-de?query=Holden%27s+Speakeasy"
@@ -514,14 +463,9 @@
   "lat": 39.760021,
   "lon": -75.56423,
   "m": 511,
-  "price": null,
-  "happyHour": null,
   "note": "Thai and Vietnamese cooking, pad thai through to pho.",
   "band": "$$",
   "conf": "web",
-  "signature": null,
-  "brunch": null,
-  "tags": [],
   "osmEdited": "2025-11-06",
   "osmVersion": 6,
   "source": "OpenStreetMap",
@@ -529,7 +473,6 @@
   "osmStale": false,
   "instagram": "southeastkitchen",
   "sample": true,
-  "events": [],
   "reservations": "books",
   "reservationUrl": "https://resy.com/cities/wilmington-de?query=SouthEast+Kitchen"
  },
@@ -537,15 +480,10 @@
   "id": "node/6382328486",
   "name": "Gallucio's",
   "type": "restaurant",
-  "cuisines": [],
   "hours": "Mo-Sa 11:00-01:00, Su 10:00-01:00",
-  "addr": "",
-  "website": "",
-  "phone": "",
   "lat": 39.760663,
   "lon": -75.560019,
   "m": 739,
-  "price": null,
   "happyHour": {
    "days": [
     "mo",
@@ -561,7 +499,6 @@
   "note": "Trolley Square Italian with billiards, karaoke, trivia and a back patio.",
   "band": "$$",
   "conf": "web",
-  "signature": null,
   "brunch": {
    "days": [
     "sa",
@@ -570,7 +507,6 @@
    "start": "10:00",
    "end": "14:00"
   },
-  "tags": [],
   "osmEdited": "2021-09-30",
   "osmVersion": 2,
   "source": "OpenStreetMap",
@@ -581,6 +517,10 @@
   "statusSource": "Delaware Online / The News Journal, Aug 2025",
   "instagram": "gallucios",
   "sample": true,
+  "untappd": "https://untappd.com/search?q=Gallucio%27s+Wilmington+DE&type=venue",
+  "patio": "yes",
+  "reservations": "books",
+  "reservationUrl": "https://resy.com/cities/wilmington-de?query=Gallucio%27s",
   "events": [
    {
     "title": "Karaoke",
@@ -596,25 +536,16 @@
     ],
     "start": "19:00"
    }
-  ],
-  "untappd": "https://untappd.com/search?q=Gallucio%27s+Wilmington+DE&type=venue",
-  "patio": "yes",
-  "reservations": "books",
-  "reservationUrl": "https://resy.com/cities/wilmington-de?query=Gallucio%27s"
+  ]
  },
  {
   "id": "node/8630229388",
   "name": "Unique",
   "type": "restaurant",
-  "cuisines": [],
-  "hours": "",
-  "addr": "",
   "website": "https://www.uniquechinesejapanese.com",
-  "phone": "",
   "lat": 39.747358,
   "lon": -75.567958,
   "m": 924,
-  "price": null,
   "happyHour": {
    "days": [
     "mo",
@@ -629,9 +560,6 @@
   "note": "No public menu or description found - not verified.",
   "band": "$$",
   "conf": "typ",
-  "signature": null,
-  "brunch": null,
-  "tags": [],
   "osmEdited": "2021-04-14",
   "osmVersion": 1,
   "source": "OpenStreetMap",
@@ -639,7 +567,6 @@
   "osmStale": true,
   "instagram": "unique",
   "sample": true,
-  "events": [],
   "patio": "sidewalk",
   "reservations": "walkin"
  },
@@ -657,14 +584,9 @@
   "lat": 39.746993,
   "lon": -75.57421,
   "m": 1200,
-  "price": null,
-  "happyHour": null,
   "note": "Chain Mexican, late hours.",
   "band": "$",
   "conf": "typ",
-  "signature": null,
-  "brunch": null,
-  "tags": [],
   "osmEdited": "2026-02-02",
   "osmVersion": 2,
   "source": "OpenStreetMap",
@@ -672,7 +594,6 @@
   "osmStale": false,
   "instagram": "tacobell",
   "sample": true,
-  "events": [],
   "patio": "no",
   "reservations": "walkin"
  },
@@ -690,14 +611,9 @@
   "lat": 39.746959,
   "lon": -75.574186,
   "m": 1202,
-  "price": null,
-  "happyHour": null,
   "note": "Chain fried chicken.",
   "band": "$",
   "conf": "typ",
-  "signature": null,
-  "brunch": null,
-  "tags": [],
   "osmEdited": "2026-02-02",
   "osmVersion": 2,
   "source": "OpenStreetMap",
@@ -705,7 +621,6 @@
   "osmStale": false,
   "instagram": "kfc",
   "sample": true,
-  "events": [],
   "patio": "no",
   "reservations": "walkin"
  },
@@ -716,14 +631,9 @@
   "cuisines": [
    "chinese"
   ],
-  "hours": "",
-  "addr": "",
-  "website": "",
-  "phone": "",
   "lat": 39.743632,
   "lon": -75.567993,
   "m": 1329,
-  "price": null,
   "happyHour": {
    "days": [
     "mo",
@@ -738,7 +648,6 @@
   "note": "Chinese kitchen doing mostly takeout.",
   "band": "$",
   "conf": "web",
-  "signature": null,
   "brunch": {
    "days": [
     "sa",
@@ -747,7 +656,6 @@
    "start": "10:00",
    "end": "15:00"
   },
-  "tags": [],
   "osmEdited": "2019-03-27",
   "osmVersion": 1,
   "source": "OpenStreetMap",
@@ -755,7 +663,6 @@
   "osmStale": true,
   "instagram": "chinahouse",
   "sample": true,
-  "events": [],
   "patio": "no",
   "reservations": "walkin"
  },
@@ -763,22 +670,12 @@
   "id": "way/1149768971",
   "name": "Snack Bar",
   "type": "fast_food",
-  "cuisines": [],
-  "hours": "",
-  "addr": "",
-  "website": "",
-  "phone": "",
   "lat": 39.755077,
   "lon": -75.548346,
   "m": 1469,
-  "price": null,
-  "happyHour": null,
   "note": "No public menu or description found - not verified.",
   "band": "$",
   "conf": "typ",
-  "signature": null,
-  "brunch": null,
-  "tags": [],
   "osmEdited": "2023-02-28",
   "osmVersion": 2,
   "source": "OpenStreetMap",
@@ -786,7 +683,6 @@
   "osmStale": true,
   "instagram": "snackbar",
   "sample": true,
-  "events": [],
   "patio": "no",
   "reservations": "walkin"
  },
@@ -804,14 +700,9 @@
   "lat": 39.742804,
   "lon": -75.558161,
   "m": 1538,
-  "price": null,
-  "happyHour": null,
   "note": "Chain burgers, open very late.",
   "band": "$",
   "conf": "typ",
-  "signature": null,
-  "brunch": null,
-  "tags": [],
   "osmEdited": "2026-04-05",
   "osmVersion": 9,
   "source": "OpenStreetMap",
@@ -819,7 +710,6 @@
   "osmStale": false,
   "instagram": "mcdonalds",
   "sample": true,
-  "events": [],
   "patio": "no",
   "reservations": "walkin"
  },
@@ -830,19 +720,12 @@
   "cuisines": [
    "chinese"
   ],
-  "hours": "",
-  "addr": "",
-  "website": "",
-  "phone": "",
   "lat": 39.750206,
   "lon": -75.583323,
   "m": 1634,
-  "price": null,
-  "happyHour": null,
   "note": "Chinese takeout, dine-in or to go, described as affordable.",
   "band": "$",
   "conf": "web",
-  "signature": null,
   "brunch": {
    "days": [
     "sa",
@@ -851,7 +734,6 @@
    "start": "10:30",
    "end": "14:30"
   },
-  "tags": [],
   "osmEdited": "2019-06-22",
   "osmVersion": 1,
   "source": "OpenStreetMap",
@@ -859,7 +741,6 @@
   "osmStale": true,
   "instagram": "dragoncitychineserestaur",
   "sample": true,
-  "events": [],
   "patio": "no",
   "reservations": "walkin"
  },
@@ -878,14 +759,9 @@
   "lat": 39.751308,
   "lon": -75.58488,
   "m": 1722,
-  "price": null,
-  "happyHour": null,
   "note": "Coffee and donuts.",
   "band": "$",
   "conf": "typ",
-  "signature": null,
-  "brunch": null,
-  "tags": [],
   "osmEdited": "2025-01-27",
   "osmVersion": 6,
   "source": "OpenStreetMap",
@@ -893,27 +769,21 @@
   "osmStale": false,
   "instagram": "dunkin",
   "sample": true,
-  "events": [],
   "reservations": "walkin"
  },
  {
   "id": "way/1082402087",
   "name": "Faire Cafe",
   "type": "cafe",
-  "cuisines": [],
   "hours": "Mo,Su off; Tu-Fr 07:00-18:00; Sa 08:00-15:00",
   "addr": "216 West 9th Street",
   "website": "https://www.fairecafe.com/",
-  "phone": "",
   "lat": 39.745283,
   "lon": -75.550279,
   "m": 1724,
-  "price": null,
-  "happyHour": null,
   "note": "Coffee, sandwiches and cocktails on West 9th.",
   "band": "$$",
   "conf": "web",
-  "signature": null,
   "brunch": {
    "days": [
     "su"
@@ -921,7 +791,6 @@
    "start": "10:00",
    "end": "14:00"
   },
-  "tags": [],
   "osmEdited": "2025-11-22",
   "osmVersion": 4,
   "source": "OpenStreetMap",
@@ -929,7 +798,6 @@
   "osmStale": false,
   "instagram": "fairecafe",
   "sample": true,
-  "events": [],
   "patio": "sidewalk",
   "reservations": "walkin"
  },
@@ -940,15 +808,12 @@
   "cuisines": [
    "french"
   ],
-  "hours": "",
   "addr": "42 West 11th Street",
   "website": "https://www.lecavalierde.com",
   "phone": "+1 302-594-3154",
   "lat": 39.746407,
   "lon": -75.547536,
   "m": 1837,
-  "price": null,
-  "happyHour": null,
   "note": "French brasserie in the Hotel du Pont. Mains $28-46; reviewers put a meal near $75 a head.",
   "band": "$$$",
   "conf": "menu",
@@ -963,7 +828,6 @@
    "start": "10:00",
    "end": "14:00"
   },
-  "tags": [],
   "osmEdited": "2024-06-25",
   "osmVersion": 3,
   "source": "OpenStreetMap",
@@ -971,6 +835,9 @@
   "osmStale": true,
   "instagram": "lecavalier",
   "sample": true,
+  "patio": "yes",
+  "reservations": "books",
+  "reservationUrl": "https://resy.com/cities/wilmington-de?query=Le+Cavalier",
   "events": [
    {
     "title": "Sunday brunch service",
@@ -980,16 +847,12 @@
     "start": "10:30",
     "end": "14:00"
    }
-  ],
-  "patio": "yes",
-  "reservations": "books",
-  "reservationUrl": "https://resy.com/cities/wilmington-de?query=Le+Cavalier"
+  ]
  },
  {
   "id": "node/3412035893",
   "name": "Chelsea Tavern",
   "type": "bar",
-  "cuisines": [],
   "hours": "Mo-Fr 11:00-23:00;Sa-Su 10:00-14:00, 16:00-25:00",
   "addr": "821 North Market Street",
   "website": "https://chelseatavern.com",
@@ -997,7 +860,6 @@
   "lat": 39.744082,
   "lon": -75.548984,
   "m": 1895,
-  "price": null,
   "happyHour": {
    "days": [
     "we",
@@ -1015,8 +877,6 @@
    "dish": "Philly cheesesteak",
    "detail": "$17.50"
   },
-  "brunch": null,
-  "tags": [],
   "osmEdited": "2023-04-01",
   "osmVersion": 3,
   "source": "OpenStreetMap",
@@ -1024,6 +884,10 @@
   "osmStale": true,
   "instagram": "chelseatavern",
   "sample": true,
+  "untappd": "https://untappd.com/search?q=Chelsea+Tavern+Wilmington+DE&type=venue",
+  "patio": "yes",
+  "reservations": "books",
+  "reservationUrl": "https://resy.com/cities/wilmington-de?query=Chelsea+Tavern",
   "events": [
    {
     "title": "Trivia",
@@ -1039,11 +903,7 @@
     ],
     "start": "21:30"
    }
-  ],
-  "untappd": "https://untappd.com/search?q=Chelsea+Tavern+Wilmington+DE&type=venue",
-  "patio": "yes",
-  "reservations": "books",
-  "reservationUrl": "https://resy.com/cities/wilmington-de?query=Chelsea+Tavern"
+  ]
  },
  {
   "id": "node/6366134050",
@@ -1059,14 +919,9 @@
   "lat": 39.744083,
   "lon": -75.548627,
   "m": 1918,
-  "price": null,
-  "happyHour": null,
   "note": "Chain sandwiches, weekday lunch only.",
   "band": "$",
   "conf": "typ",
-  "signature": null,
-  "brunch": null,
-  "tags": [],
   "osmEdited": "2024-05-20",
   "osmVersion": 4,
   "source": "OpenStreetMap",
@@ -1074,7 +929,6 @@
   "osmStale": true,
   "instagram": "jimmyjohns",
   "sample": true,
-  "events": [],
   "patio": "no",
   "reservations": "walkin"
  },
@@ -1082,15 +936,10 @@
   "id": "way/688740964",
   "name": "Evelyn’s Soul Food",
   "type": "restaurant",
-  "cuisines": [],
-  "hours": "",
   "addr": "6 East 15th Street",
-  "website": "",
-  "phone": "",
   "lat": 39.74928,
   "lon": -75.544563,
   "m": 1919,
-  "price": null,
   "happyHour": {
    "days": [
     "mo",
@@ -1105,7 +954,6 @@
   "note": "Soul food on Maryland Avenue, open from 8am.",
   "band": "$",
   "conf": "web",
-  "signature": null,
   "brunch": {
    "days": [
     "sa",
@@ -1114,7 +962,6 @@
    "start": "11:00",
    "end": "15:00"
   },
-  "tags": [],
   "osmEdited": "2026-03-20",
   "osmVersion": 3,
   "source": "OpenStreetMap",
@@ -1122,7 +969,6 @@
   "osmStale": false,
   "instagram": "evelynssoulfood",
   "sample": true,
-  "events": [],
   "reservations": "books",
   "reservationUrl": "https://resy.com/cities/wilmington-de?query=Evelyn%E2%80%99s+Soul+Food"
  },
@@ -1130,7 +976,6 @@
   "id": "way/368223193",
   "name": "Cavanaugh's Restaurant",
   "type": "restaurant",
-  "cuisines": [],
   "hours": "Mo-Th 11:00-15:00; Fr 11:00-14:00; Sa-Su off",
   "addr": "703 North Market Street",
   "website": "https://www.cavanaughswilmington.com",
@@ -1138,14 +983,9 @@
   "lat": 39.742908,
   "lon": -75.549985,
   "m": 1924,
-  "price": null,
-  "happyHour": null,
   "note": "Downtown lunch room, weekdays only.",
   "band": "$$",
   "conf": "web",
-  "signature": null,
-  "brunch": null,
-  "tags": [],
   "osmEdited": "2023-04-01",
   "osmVersion": 5,
   "source": "OpenStreetMap",
@@ -1156,7 +996,6 @@
   "statusSource": "cavanaughswilmington.com",
   "instagram": "cavanaughsrestaurant",
   "sample": true,
-  "events": [],
   "patio": "yes",
   "reservations": "books",
   "reservationUrl": "https://resy.com/cities/wilmington-de?query=Cavanaugh%27s+Restaurant"
@@ -1176,14 +1015,9 @@
   "lat": 39.742855,
   "lon": -75.550019,
   "m": 1926,
-  "price": null,
-  "happyHour": null,
   "note": "Coffee and donuts.",
   "band": "$",
   "conf": "typ",
-  "signature": null,
-  "brunch": null,
-  "tags": [],
   "osmEdited": "2025-11-22",
   "osmVersion": 4,
   "source": "OpenStreetMap",
@@ -1191,7 +1025,6 @@
   "osmStale": false,
   "instagram": "dunkin",
   "sample": true,
-  "events": [],
   "reservations": "walkin"
  },
  {
@@ -1208,12 +1041,9 @@
   "lat": 39.742621,
   "lon": -75.55001,
   "m": 1945,
-  "price": null,
-  "happyHour": null,
   "note": "Chain coffee.",
   "band": "$",
   "conf": "typ",
-  "signature": null,
   "brunch": {
    "days": [
     "sa",
@@ -1222,7 +1052,6 @@
    "start": "10:00",
    "end": "15:00"
   },
-  "tags": [],
   "osmEdited": "2024-05-10",
   "osmVersion": 4,
   "source": "OpenStreetMap",
@@ -1230,7 +1059,6 @@
   "osmStale": true,
   "instagram": "starbucks",
   "sample": true,
-  "events": [],
   "patio": "sidewalk",
   "reservations": "walkin"
  },
@@ -1241,21 +1069,12 @@
   "cuisines": [
    "coffee_shop"
   ],
-  "hours": "",
-  "addr": "",
-  "website": "",
-  "phone": "",
   "lat": 39.742196,
   "lon": -75.550631,
   "m": 1945,
-  "price": null,
-  "happyHour": null,
   "note": "Coffee shop.",
   "band": "$",
   "conf": "typ",
-  "signature": null,
-  "brunch": null,
-  "tags": [],
   "osmEdited": "2026-05-28",
   "osmVersion": 1,
   "source": "OpenStreetMap",
@@ -1263,7 +1082,6 @@
   "osmStale": false,
   "instagram": "bookscoffee",
   "sample": true,
-  "events": [],
   "patio": "sidewalk",
   "reservations": "walkin"
  },
@@ -1282,7 +1100,6 @@
   "lat": 39.742502,
   "lon": -75.549742,
   "m": 1971,
-  "price": null,
   "happyHour": {
    "days": [
     "tu",
@@ -1308,7 +1125,6 @@
    "start": "09:00",
    "end": "13:00"
   },
-  "tags": [],
   "osmEdited": "2026-05-08",
   "osmVersion": 3,
   "source": "OpenStreetMap",
@@ -1316,6 +1132,9 @@
   "osmStale": false,
   "instagram": "bardeafoodanddrink",
   "sample": true,
+  "patio": "yes",
+  "reservations": "books",
+  "reservationUrl": "https://resy.com/cities/wilmington-de?query=bardea+food+%26+drink",
   "events": [
    {
     "title": "Wine tasting",
@@ -1325,10 +1144,7 @@
     "start": "18:00",
     "end": "20:00"
    }
-  ],
-  "patio": "yes",
-  "reservations": "books",
-  "reservationUrl": "https://resy.com/cities/wilmington-de?query=bardea+food+%26+drink"
+  ]
  },
  {
   "id": "node/11519944686",
@@ -1345,7 +1161,6 @@
   "lat": 39.741891,
   "lon": -75.550533,
   "m": 1976,
-  "price": null,
   "happyHour": {
    "days": [
     "tu",
@@ -1371,7 +1186,6 @@
    "start": "09:00",
    "end": "13:00"
   },
-  "tags": [],
   "osmEdited": "2024-06-25",
   "osmVersion": 4,
   "source": "OpenStreetMap",
@@ -1379,7 +1193,6 @@
   "osmStale": true,
   "instagram": "thequoinrestaurant",
   "sample": true,
-  "events": [],
   "patio": "yes",
   "reservations": "books",
   "reservationUrl": "https://resy.com/cities/wilmington-de?query=The+Quoin+Restaurant"
@@ -1399,7 +1212,6 @@
   "lat": 39.742207,
   "lon": -75.549883,
   "m": 1986,
-  "price": null,
   "happyHour": {
    "days": [
     "mo",
@@ -1418,8 +1230,6 @@
    "dish": "Premium steaks",
    "detail": "Top 50 in North America, 2025"
   },
-  "brunch": null,
-  "tags": [],
   "osmEdited": "2024-06-25",
   "osmVersion": 4,
   "source": "OpenStreetMap",
@@ -1427,7 +1237,6 @@
   "osmStale": true,
   "instagram": "bardeasteak",
   "sample": true,
-  "events": [],
   "patio": "yes",
   "reservations": "books",
   "reservationUrl": "https://resy.com/cities/wilmington-de?query=Bardea+Steak"
