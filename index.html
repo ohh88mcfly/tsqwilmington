@@ -1256,7 +1256,7 @@ function eventOccurrences(){
   out.sort((a,b) => a.dist - b.dist || evMin(a.ev) - evMin(b.ev) || a.ev.title.localeCompare(b.ev.title));
   return out;
 }
-const EV_NOTICE = '<p class="disc">Most events are weekly and can shift for holidays and specials. Check with the venue.</p>';
+const EV_NOTICE = '<p class="disc">Weekly events may shift or change based on holidays etc. Check with the venue for the most up to date schedule.</p>';
 function renderEvents(){
   const host = document.getElementById('events');
   const occ = eventOccurrences();
