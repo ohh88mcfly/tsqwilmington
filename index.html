@@ -278,7 +278,6 @@ a.rate{color:var(--brand)}          /* a real link goes navy, star included */
 a.rate svg{color:currentColor}
 a.rate:hover{text-decoration:underline; text-underline-offset:3px}
 .rate svg{width:12px; height:12px; color:var(--warm); flex:none}
-.rate .rn{color:var(--ink-2); font-weight:450}
 .defs dd{margin:0; min-width:0; word-break:break-word}
 .act{display:flex; gap:10px; margin:0 0 16px}
 .act a{flex:1; min-height:46px; border-radius:var(--r); display:flex; align-items:center;
@@ -750,15 +749,9 @@ function cardHtml(v){
       '<span class="pill ' + s.cls + '">' + s.txt + '</span>' +
     '</span>' +
     '<span class="cmeta">' +
-      (v.rating && v.rating.score != null
-        ? (v.rating.url
-            ? '<a class="rate" href="' + esc(v.rating.url) + '" target="_blank" rel="noreferrer" ' +
-              'aria-label="Reviews for ' + esc(v.name) + '">'
-            : '<span class="rate">') +
-          STAR + esc(v.rating.score.toFixed(1)) +
-          (v.rating.count != null ? '<span class="rn">(' + esc(v.rating.count) + ')</span>' : '') +
-          (v.rating.url ? '</a>' : '</span>') +
-          '<span class="dot">\u00b7</span>' : '') +
+      '<a class="rate" href="' + esc(gmapsUrl(v)) + '" target="_blank" rel="noreferrer" ' +
+        'aria-label="Ratings for ' + esc(v.name) + ' on Google">Ratings</a>' +
+      '<span class="dot">\u00b7</span>' +
       esc(what) + '<span class="dot">\u00b7</span>' +
       '<span class="band">' + v.band + '</span>' +
       (farEnough(v.m) ? '<span class="dot">\u00b7</span>' + yards(v.m) : '') +
@@ -983,16 +976,8 @@ function openSheet(id){
     (v.hours ? defRow('Hours', formatHours(v.hours) || 'Hours unknown') : '') +
     (v.happyHour ? defRow('Happy hour', happyHourLine(v.happyHour)) : '') +
     (v.brunch ? defRow('Brunch', brunchLine(v.brunch)) : '') +
-    (v.rating && v.rating.score != null
-      ? '<div><dt>Rating</dt><dd>' +
-        (v.rating.url
-          ? '<a class="rate" href="' + esc(v.rating.url) + '" target="_blank" rel="noreferrer">'
-          : '<span class="rate">') +
-        STAR + esc(v.rating.score.toFixed(1)) +
-        (v.rating.count != null ? '<span class="rn">(' + esc(v.rating.count) + ' reviews' +
-          (v.rating.source ? ' on ' + esc(v.rating.source) : '') + ')</span>' : '') +
-        (v.rating.url ? '</a>' : '</span>') +
-        '</dd></div>' : '') +
+    '<div><dt>Ratings</dt><dd><a class="rate" href="' + esc(gmapsUrl(v)) +
+      '" target="_blank" rel="noreferrer">View ratings on Google</a></dd></div>' +
     defRow('Address', v.addr || 'not recorded') +
     defRow('Phone', v.phone || 'not recorded') +
     (v.website ? '<div><dt>Web</dt><dd><a href="' + esc(v.website) + '" target="_blank" rel="noreferrer">' +
@@ -1149,7 +1134,6 @@ function eventTag(v){
   const when = b.dist === 0 ? 'today' : DAYSHORT[b.dow];
   return '<span class="tag' + (b.dist === 0 ? ' now' : '') + '">' + esc(b.ev.title) + ' \u00b7 ' + when + '</span>';
 }
-const STAR = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.7l1.9 3.85 4.25.62-3.08 3 .73 4.23L8 11.4l-3.8 2 .73-4.23-3.08-3 4.25-.62z" fill="currentColor"/></svg>';
 const DOWCODE = ['su','mo','tu','we','th','fr','sa'];   // index by JS getDay()
 function inHappyHour(v){
   const hh = v.happyHour;

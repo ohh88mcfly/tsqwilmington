@@ -60,12 +60,6 @@
     "note": "Kids eat free"
    }
   ],
-  "rating": {
-   "score": 4.3,
-   "count": 261,
-   "source": "Google",
-   "url": "https://www.google.com/maps/search/?api=1&query=Grotto+Pizza+1819+Pennsylvania+Avenue+Wilmington+DE"
-  },
   "patio": "yes",
   "reservations": "walkin"
  },
@@ -103,12 +97,6 @@
   "instagram": "bostonmarket",
   "sample": true,
   "events": [],
-  "rating": {
-   "score": 3.5,
-   "count": 197,
-   "source": "Google",
-   "url": "https://www.google.com/maps/search/?api=1&query=Boston+Market+1611+Pennsylvania+Avenue+Wilmington+DE"
-  },
   "patio": "no",
   "reservations": "walkin"
  },
@@ -143,12 +131,6 @@
   "instagram": "dunkindonuts",
   "sample": true,
   "events": [],
-  "rating": {
-   "score": 4.9,
-   "count": 803,
-   "source": "Google",
-   "url": "https://www.google.com/maps/search/?api=1&query=Dunkin%27+Donuts+1901+Pennsylvania+Avenue+Wilmington+DE"
-  },
   "patio": "no",
   "reservations": "walkin"
  },
@@ -200,12 +182,6 @@
   "instagram": "brewhaha",
   "sample": true,
   "events": [],
-  "rating": {
-   "score": 4.6,
-   "count": 642,
-   "source": "Google",
-   "url": "https://www.google.com/maps/search/?api=1&query=Brew+Ha+ha+1400+North+Dupont+Street+Wilmington+DE"
-  },
   "patio": "sidewalk",
   "reservations": "walkin"
  },
@@ -253,12 +229,6 @@
   "instagram": "giannispizza",
   "sample": true,
   "events": [],
-  "rating": {
-   "score": 4.7,
-   "count": 448,
-   "source": "Google",
-   "url": "https://www.google.com/maps/search/?api=1&query=Gianni%27s+Pizza+1600+Delaware+Avenue+Wilmington+DE"
-  },
   "patio": "sidewalk",
   "reservations": "walkin"
  },
@@ -329,12 +299,6 @@
     "start": "21:00"
    }
   ],
-  "rating": {
-   "score": 4.7,
-   "count": 595,
-   "source": "Google",
-   "url": "https://www.google.com/maps/search/?api=1&query=Kelly%27s+Logan+House+1701+Delaware+Avenue+Wilmington+DE"
-  },
   "untappd": "https://untappd.com/search?q=Kelly%27s+Logan+House+Wilmington+DE&type=venue",
   "patio": "yes",
   "reservations": "walkin"
@@ -395,12 +359,6 @@
     "note": "Sign-up from 9pm"
    }
   ],
-  "rating": {
-   "score": 4.8,
-   "count": 644,
-   "source": "Google",
-   "url": "https://www.google.com/maps/search/?api=1&query=Crow+Bar+1711+Delaware+Avenue+Wilmington+DE"
-  },
   "untappd": "https://untappd.com/search?q=Crow+Bar+Wilmington+DE&type=venue",
   "patio": "yes",
   "reservations": "walkin"
@@ -448,12 +406,6 @@
     "start": "17:00"
    }
   ],
-  "rating": {
-   "score": 3.5,
-   "count": 466,
-   "source": "Google",
-   "url": "https://www.google.com/maps/search/?api=1&query=The+Post+1715+Delaware+Avenue+Wilmington+DE"
-  },
   "untappd": "https://untappd.com/search?q=The+Post+Wilmington+DE&type=venue",
   "patio": "yes",
   "reservations": "books",
@@ -506,12 +458,6 @@
   "instagram": "eldiabloburritostrolleys",
   "sample": true,
   "events": [],
-  "rating": {
-   "score": 3.7,
-   "count": 878,
-   "source": "Google",
-   "url": "https://www.google.com/maps/search/?api=1&query=El+Diablo+Burritos+Trolley+Square+13+Trolley+Square+Wilmington+DE"
-  },
   "patio": "sidewalk",
   "reservations": "walkin"
  },
@@ -550,12 +496,6 @@
   "instagram": "holdensspeakeasy",
   "sample": true,
   "events": [],
-  "rating": {
-   "score": 4.9,
-   "count": 555,
-   "source": "Google",
-   "url": "https://www.google.com/maps/search/?api=1&query=Holden%27s+Speakeasy+1903+Delaware+Avenue+Wilmington+DE"
-  },
   "patio": "yes",
   "reservations": "books",
   "reservationUrl": "https://resy.com/cities/wilmington-de?query=Holden%27s+Speakeasy"
@@ -590,12 +530,6 @@
   "instagram": "southeastkitchen",
   "sample": true,
   "events": [],
-  "rating": {
-   "score": 4.3,
-   "count": 356,
-   "source": "Google",
-   "url": "https://www.google.com/maps/search/?api=1&query=SouthEast+Kitchen+1901+Delaware+Avenue+Wilmington+DE"
-  },
   "reservations": "books",
   "reservationUrl": "https://resy.com/cities/wilmington-de?query=SouthEast+Kitchen"
  },
@@ -663,12 +597,6 @@
     "start": "19:00"
    }
   ],
-  "rating": {
-   "score": 3.7,
-   "count": 294,
-   "source": "Google",
-   "url": "https://www.google.com/maps/search/?api=1&query=Gallucio%27s++Wilmington+DE"
-  },
   "untappd": "https://untappd.com/search?q=Gallucio%27s+Wilmington+DE&type=venue",
   "patio": "yes",
   "reservations": "books",
@@ -712,12 +640,6 @@
   "instagram": "unique",
   "sample": true,
   "events": [],
-  "rating": {
-   "score": 4.2,
-   "count": 144,
-   "source": "Google",
-   "url": "https://www.google.com/maps/search/?api=1&query=Unique++Wilmington+DE"
-  },
   "patio": "sidewalk",
   "reservations": "walkin"
  },
@@ -751,12 +673,6 @@
   "instagram": "tacobell",
   "sample": true,
   "events": [],
-  "rating": {
-   "score": 4.2,
-   "count": 744,
-   "source": "Google",
-   "url": "https://www.google.com/maps/search/?api=1&query=Taco+Bell+1925+Lancaster+Avenue+Wilmington+DE"
-  },
   "patio": "no",
   "reservations": "walkin"
  },
@@ -790,12 +706,6 @@
   "instagram": "kfc",
   "sample": true,
   "events": [],
-  "rating": {
-   "score": 3.5,
-   "count": 899,
-   "source": "Google",
-   "url": "https://www.google.com/maps/search/?api=1&query=KFC+1925+Lancaster+Avenue+Wilmington+DE"
-  },
   "patio": "no",
   "reservations": "walkin"
  },
@@ -846,12 +756,6 @@
   "instagram": "chinahouse",
   "sample": true,
   "events": [],
-  "rating": {
-   "score": 4.3,
-   "count": 589,
-   "source": "Google",
-   "url": "https://www.google.com/maps/search/?api=1&query=China+House++Wilmington+DE"
-  },
   "patio": "no",
   "reservations": "walkin"
  },
@@ -883,12 +787,6 @@
   "instagram": "snackbar",
   "sample": true,
   "events": [],
-  "rating": {
-   "score": 4.4,
-   "count": 369,
-   "source": "Google",
-   "url": "https://www.google.com/maps/search/?api=1&query=Snack+Bar++Wilmington+DE"
-  },
   "patio": "no",
   "reservations": "walkin"
  },
@@ -922,12 +820,6 @@
   "instagram": "mcdonalds",
   "sample": true,
   "events": [],
-  "rating": {
-   "score": 3.7,
-   "count": 821,
-   "source": "Google",
-   "url": "https://www.google.com/maps/search/?api=1&query=McDonald%27s+700+West+4th+Street+Wilmington+DE"
-  },
   "patio": "no",
   "reservations": "walkin"
  },
@@ -968,12 +860,6 @@
   "instagram": "dragoncitychineserestaur",
   "sample": true,
   "events": [],
-  "rating": {
-   "score": 4.7,
-   "count": 657,
-   "source": "Google",
-   "url": "https://www.google.com/maps/search/?api=1&query=Dragon+City+Chinese+Restaurant++Wilmington+DE"
-  },
   "patio": "no",
   "reservations": "walkin"
  },
@@ -1008,12 +894,6 @@
   "instagram": "dunkin",
   "sample": true,
   "events": [],
-  "rating": {
-   "score": 4.5,
-   "count": 822,
-   "source": "Google",
-   "url": "https://www.google.com/maps/search/?api=1&query=Dunkin%27+3001+Lancaster+Avenue+Wilmington+DE"
-  },
   "reservations": "walkin"
  },
  {
@@ -1050,12 +930,6 @@
   "instagram": "fairecafe",
   "sample": true,
   "events": [],
-  "rating": {
-   "score": 3.9,
-   "count": 354,
-   "source": "Google",
-   "url": "https://www.google.com/maps/search/?api=1&query=Faire+Cafe+216+West+9th+Street+Wilmington+DE"
-  },
   "patio": "sidewalk",
   "reservations": "walkin"
  },
@@ -1107,12 +981,6 @@
     "end": "14:00"
    }
   ],
-  "rating": {
-   "score": 4.6,
-   "count": 758,
-   "source": "Google",
-   "url": "https://www.google.com/maps/search/?api=1&query=Le+Cavalier+42+West+11th+Street+Wilmington+DE"
-  },
   "patio": "yes",
   "reservations": "books",
   "reservationUrl": "https://resy.com/cities/wilmington-de?query=Le+Cavalier"
@@ -1172,12 +1040,6 @@
     "start": "21:30"
    }
   ],
-  "rating": {
-   "score": 4.9,
-   "count": 809,
-   "source": "Google",
-   "url": "https://www.google.com/maps/search/?api=1&query=Chelsea+Tavern+821+North+Market+Street+Wilmington+DE"
-  },
   "untappd": "https://untappd.com/search?q=Chelsea+Tavern+Wilmington+DE&type=venue",
   "patio": "yes",
   "reservations": "books",
@@ -1213,12 +1075,6 @@
   "instagram": "jimmyjohns",
   "sample": true,
   "events": [],
-  "rating": {
-   "score": 4.6,
-   "count": 897,
-   "source": "Google",
-   "url": "https://www.google.com/maps/search/?api=1&query=Jimmy+John%27s+824+North+Market+Street+Wilmington+DE"
-  },
   "patio": "no",
   "reservations": "walkin"
  },
@@ -1267,12 +1123,6 @@
   "instagram": "evelynssoulfood",
   "sample": true,
   "events": [],
-  "rating": {
-   "score": 4.9,
-   "count": 865,
-   "source": "Google",
-   "url": "https://www.google.com/maps/search/?api=1&query=Evelyn%E2%80%99s+Soul+Food+6+East+15th+Street+Wilmington+DE"
-  },
   "reservations": "books",
   "reservationUrl": "https://resy.com/cities/wilmington-de?query=Evelyn%E2%80%99s+Soul+Food"
  },
@@ -1307,12 +1157,6 @@
   "instagram": "cavanaughsrestaurant",
   "sample": true,
   "events": [],
-  "rating": {
-   "score": 4.7,
-   "count": 452,
-   "source": "Google",
-   "url": "https://www.google.com/maps/search/?api=1&query=Cavanaugh%27s+Restaurant+703+North+Market+Street+Wilmington+DE"
-  },
   "patio": "yes",
   "reservations": "books",
   "reservationUrl": "https://resy.com/cities/wilmington-de?query=Cavanaugh%27s+Restaurant"
@@ -1348,12 +1192,6 @@
   "instagram": "dunkin",
   "sample": true,
   "events": [],
-  "rating": {
-   "score": 4.5,
-   "count": 363,
-   "source": "Google",
-   "url": "https://www.google.com/maps/search/?api=1&query=Dunkin%27+701+North+Market+Street+Wilmington+DE"
-  },
   "reservations": "walkin"
  },
  {
@@ -1393,12 +1231,6 @@
   "instagram": "starbucks",
   "sample": true,
   "events": [],
-  "rating": {
-   "score": 3.6,
-   "count": 708,
-   "source": "Google",
-   "url": "https://www.google.com/maps/search/?api=1&query=Starbucks+627+Market+Street+Wilmington+DE"
-  },
   "patio": "sidewalk",
   "reservations": "walkin"
  },
@@ -1432,12 +1264,6 @@
   "instagram": "bookscoffee",
   "sample": true,
   "events": [],
-  "rating": {
-   "score": 3.7,
-   "count": 299,
-   "source": "Google",
-   "url": "https://www.google.com/maps/search/?api=1&query=Books+Coffee++Wilmington+DE"
-  },
   "patio": "sidewalk",
   "reservations": "walkin"
  },
@@ -1500,12 +1326,6 @@
     "end": "20:00"
    }
   ],
-  "rating": {
-   "score": 3.8,
-   "count": 568,
-   "source": "Google",
-   "url": "https://www.google.com/maps/search/?api=1&query=bardea+food+%26+drink+620+North+Market+Street+Wilmington+DE"
-  },
   "patio": "yes",
   "reservations": "books",
   "reservationUrl": "https://resy.com/cities/wilmington-de?query=bardea+food+%26+drink"
@@ -1560,12 +1380,6 @@
   "instagram": "thequoinrestaurant",
   "sample": true,
   "events": [],
-  "rating": {
-   "score": 3.6,
-   "count": 454,
-   "source": "Google",
-   "url": "https://www.google.com/maps/search/?api=1&query=The+Quoin+Restaurant+519+North+Market+Street+Wilmington+DE"
-  },
   "patio": "yes",
   "reservations": "books",
   "reservationUrl": "https://resy.com/cities/wilmington-de?query=The+Quoin+Restaurant"
@@ -1614,12 +1428,6 @@
   "instagram": "bardeasteak",
   "sample": true,
   "events": [],
-  "rating": {
-   "score": 4.1,
-   "count": 265,
-   "source": "Google",
-   "url": "https://www.google.com/maps/search/?api=1&query=Bardea+Steak+608+North+Market+Street+Wilmington+DE"
-  },
   "patio": "yes",
   "reservations": "books",
   "reservationUrl": "https://resy.com/cities/wilmington-de?query=Bardea+Steak"
