@@ -30,7 +30,6 @@ EVENTS = "Events"
 GUIDE = "How to fill this in"
 
 TYPES = ["restaurant", "bar", "cafe", "fast_food"]
-BANDS = ["$", "$$", "$$$", "$$$$"]
 PATIO = ["yes", "sidewalk", "no"]
 RESV = ["walkin", "books"]
 STATUS = ["open", "closed"]
@@ -44,7 +43,6 @@ COLS = [
     ("cuisines", "cuisines", "list"),
     ("tags", "tags", "list"),
     ("price", "price", "text"),
-    ("band", "band", "enum"),
     ("sig_dish", "signature.dish", "text"),
     ("sig_detail", "signature.detail", "text"),
     ("note", "note", "text"),
@@ -73,7 +71,7 @@ EVENT_COLS = [("venue_id", None, "text"), ("title", "title", "text"),
               ("days", "days", "list"), ("start", "start", "text"),
               ("end", "end", "text"), ("note", "note", "text")]
 
-ENUM_SRC = {"type": TYPES, "band": BANDS, "patio": PATIO,
+ENUM_SRC = {"type": TYPES, "patio": PATIO,
             "reservations": RESV, "status": STATUS, "sample": ["TRUE", "FALSE"]}
 
 
@@ -193,7 +191,6 @@ def export():
         ["cuisines", "Comma separated", "Pizza, Italian"],
         ["tags", "Comma separated free labels", "dive bar, late night, date night"],
         ["price", "A representative spend, not a range midpoint", "$15-25, $40+ per person"],
-        ["band", "Price tier", "$ | $$ | $$$ | $$$$"],
         ["signature", "The one thing to order", "The lamb ragù"],
         ["note", "One honest line about the place", "Free text, no marketing copy"],
         ["addr", "Street address", "1819 Pennsylvania Ave"],

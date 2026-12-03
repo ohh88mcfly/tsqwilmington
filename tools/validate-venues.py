@@ -16,14 +16,13 @@ from collections import Counter
 from urllib.parse import urlparse
 
 TYPES = {"restaurant", "bar", "cafe", "fast_food"}
-BANDS = {"$", "$$", "$$$", "$$$$"}
 DAYCODES = {"mo", "tu", "we", "th", "fr", "sa", "su", "ph"}
 REQUIRED = ("id", "name", "type", "lat", "lon", "m")
 # Everything the app or the data pass legitimately carries. Anything else is a
 # probable typo and is reported — a misspelled key fails silently at runtime.
 KNOWN = {
     "id", "name", "type", "cuisines", "hours", "addr", "website", "phone",
-    "lat", "lon", "m", "price", "happyHour", "note", "band", "conf",
+    "lat", "lon", "m", "price", "happyHour", "note", "conf",
     "signature", "brunch", "tags", "osmEdited", "osmVersion", "source",
     "osmAgeDays", "osmStale", "status", "statusNote", "statusSource",
     "instagram", "sample", "events",
@@ -126,8 +125,6 @@ def main(path: str) -> int:
 
         if v.get("type") and v["type"] not in TYPES:
             err(where, f"type {v['type']!r} not one of {', '.join(sorted(TYPES))}")
-        if v.get("band") and v["band"] not in BANDS:
-            err(where, f"band {v['band']!r} not one of {', '.join(sorted(BANDS))}")
 
         lat, lon = v.get("lat"), v.get("lon")
         if isinstance(lat, (int, float)) and not (LAT_RANGE[0] <= lat <= LAT_RANGE[1]):
