@@ -20,6 +20,20 @@ on:
 # afternoon at Esri. Tightening it per-URL needs assertMatrix, which I could not
 # verify locally, so it is not used here.
 jobs:
+  validate:
+    name: Venue data validator
+    runs-on: ubuntu-latest
+    # The validator is the safe-edit mechanism: it catches a typo'd field name, a
+    # rating off its scale, a malformed hour. It sat unused and silently failing for
+    # ~10 batches because nothing ran it - do not let that happen again.
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+      - name: Validate venues.json against the schema
+        run: python3 tools/validate-venues.py venues.json
+
   lighthouse:
     name: Lighthouse budgets
     runs-on: ubuntu-latest
