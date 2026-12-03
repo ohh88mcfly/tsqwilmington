@@ -47,6 +47,7 @@ jobs:
             --timeout 20
             --exclude-path node_modules
             --exclude-path tools/drafts
+            --exclude-path outline.html
             --exclude localhost
             --exclude '^mailto:'
             './**/*.md' './**/*.html'

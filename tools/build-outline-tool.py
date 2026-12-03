@@ -23,6 +23,7 @@ HTML = """<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=5">
+<meta name="robots" content="noindex,nofollow">   <!-- dev tool, keep out of search -->
 <title>Trolley Square — outline the area</title>
 <style>__LEAFLET_CSS__
   :root{--ink:#141418;--ink2:#585862;--line:#E4E4E8;--brand:#1B3A5B;--accent:#B45309}
@@ -36,20 +37,31 @@ HTML = """<!doctype html>
   #map{flex:1;min-height:220px;background:#F1F1F3}
   #bar{padding:11px 16px;border-top:1px solid var(--line);background:#fff;
        display:flex;flex-wrap:wrap;gap:8px;align-items:center;z-index:1000}
-  button{font:inherit;font-size:14px;padding:8px 13px;border:1px solid var(--line);
-         background:#fff;color:var(--ink);border-radius:8px;cursor:pointer}
+  button{font:inherit;font-size:15px;padding:12px 16px;min-height:44px;border:1px solid var(--line);
+         background:#fff;color:var(--ink);border-radius:9px;cursor:pointer;-webkit-tap-highlight-color:transparent}
   button:hover{background:#FAFAFB}
   button.p{background:var(--brand);border-color:var(--brand);color:#fff}
   button.p:hover{background:#15304a}
   button:disabled{opacity:.4;cursor:default}
   #stat{font-size:13.5px;color:var(--ink2);margin-left:auto}
+  @media (max-width:560px){
+    header{padding:10px 12px}
+    h1{font-size:15px}
+    .sub{font-size:12.5px}
+    #bar{gap:7px;padding:10px 12px}
+    #bar button{flex:1 1 calc(50% - 4px);padding:12px 8px;font-size:14.5px}
+    #stat{flex:1 1 100%;margin:2px 0 0;text-align:center}
+    textarea{height:150px}
+  }
   #stat b{color:var(--ink)}
   #out{display:none;padding:0 16px 16px;background:#fff}
   #out.on{display:block}
   textarea{width:100%;height:112px;font:12.5px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;
            padding:10px;border:1px solid var(--line);border-radius:8px;resize:vertical;color:var(--ink)}
+  /* 13px dot, but a 34px invisible hit area so a thumb can grab a corner */
   .vd{background:#fff;border:2px solid #fff;border-radius:50%;width:13px;height:13px;
-      box-shadow:0 1px 4px rgba(0,0,0,.4);cursor:pointer}
+      box-shadow:0 1px 4px rgba(0,0,0,.4);cursor:pointer;position:relative}
+  .vd::after{content:'';position:absolute;left:-11px;top:-11px;width:34px;height:34px}
   .vd.first{background:var(--accent)}
   .vlabel{background:rgba(255,255,255,.92);border:0;box-shadow:0 1px 3px rgba(0,0,0,.25);
           font:600 11px/1.3 -apple-system,sans-serif;color:var(--ink);padding:2px 5px;border-radius:4px}
@@ -61,7 +73,7 @@ HTML = """<!doctype html>
 <div id="wrap">
   <header>
     <h1>Trolley Square — outline the area to cover</h1>
-    <div class="sub">Tap the map to drop corners. Tap the <b>orange</b> first corner (or press <b>Finish</b>) to close the shape. The 32 current venues show as dots — <b>name them by hovering</b>.</div>
+    <div class="sub">Tap the map to drop corners. Tap the <b>orange</b> first corner (or <b>Finish shape</b>) to close it. Blue dots are the 32 current venues — <b>tap one for its name</b>.</div>
   </header>
   <div id="map"></div>
   <div id="bar">
@@ -201,6 +213,6 @@ redraw();
 html = (HTML.replace("__LEAFLET_CSS__", leaflet_css)
             .replace("__LEAFLET_JS__", leaflet_js)
             .replace("__VENUES__", json.dumps(dots, separators=(",", ":"))))
-out = ROOT / "tools" / "outline-area.html"
+out = ROOT / "outline.html"
 out.write_text(html)
 print(f"wrote {out}  ({len(html):,} bytes, {len(dots)} venues inlined)")
