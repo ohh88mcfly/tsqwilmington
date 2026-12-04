@@ -365,7 +365,7 @@ a.rate:hover{text-decoration:underline; text-underline-offset:3px}
   </div>
 
   <div class="foot" id="foot" hidden>
-    <p class="promo">Save money when dining in Trolley! <a href="https://www.instagram.com/trolleysquarecommunity/" target="_blank" rel="noreferrer">Click here to join the TSQ Community</a>.</p>
+    <p class="promo"><a href="https://www.instagram.com/trolleysquarecommunity/" target="_blank" rel="noreferrer">Join the TSQ Community</a></p>
     <p class="meta install" id="install" hidden></p>
     <p class="meta"><a id="footMail" href="#">Contact Us</a><br>
     Place data &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">OpenStreetMap</a>
@@ -799,7 +799,7 @@ function cardHtml(v){
       '<span class="pill ' + s.cls + '">' + s.txt + '</span>' +
     '</span>' +
     '<span class="cmeta">' +
-      [esc(what), farEnough(v.m) ? yards(v.m) : ''].filter(Boolean).join('<span class="dot">\u00b7</span>') +
+      esc(what) +
     '</span>' +
     (v.happyHour || v.brunch || (v.events && v.events.length)
       ? '<span class="ctags">' +
@@ -1256,7 +1256,7 @@ function eventOccurrences(){
   out.sort((a,b) => a.dist - b.dist || evMin(a.ev) - evMin(b.ev) || a.ev.title.localeCompare(b.ev.title));
   return out;
 }
-const EV_NOTICE = '<p class="disc">Weekly events may shift or change based on holidays etc. Check with the venue for the most up to date schedule.</p>';
+const EV_NOTICE = '<p class="disc">Weekly events may shift or change based on holidays etc.<br>Check with the venue for the most up to date schedule.</p>';
 function renderEvents(){
   const host = document.getElementById('events');
   const occ = eventOccurrences();
