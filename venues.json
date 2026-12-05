@@ -1,1244 +1,504 @@
 [
  {
-  "id": "way/699031062",
-  "name": "Grotto Pizza",
-  "type": "restaurant",
-  "cuisines": [
-   "pizza"
-  ],
-  "hours": "Mo-Su 11:00-23:00",
-  "addr": "1819 Pennsylvania Avenue",
-  "website": "https://grottopizza.com/locations/pennsylvania-avenue/",
-  "phone": "+1 302-777-3278",
-  "lat": 39.755946,
-  "lon": -75.566491,
-  "m": 98,
-  "happyHour": {
-   "days": [
-    "mo",
-    "tu",
-    "we",
-    "th",
-    "fr"
-   ],
-   "start": "16:00",
-   "end": "18:00",
-   "deal": "Half-price drafts"
-  },
-  "note": "Delaware-born pizza chain; the Original is the order.",
-  "band": "$$",
-  "conf": "typ",
-  "signature": {
-   "dish": "The Original",
-   "detail": "Delaware since 1960"
-  },
-  "brunch": {
-   "days": [
-    "sa",
-    "su"
-   ],
-   "start": "11:00",
-   "end": "14:00"
-  },
-  "osmEdited": "2025-11-01",
-  "osmVersion": 4,
-  "source": "OpenStreetMap",
-  "osmAgeDays": 391,
-  "osmStale": false,
-  "instagram": "grottopizza",
-  "sample": true,
-  "patio": "yes",
-  "reservations": "walkin",
-  "events": [
-   {
-    "title": "Family night",
-    "days": [
-     "mo"
-    ],
-    "start": "17:00",
-    "end": "20:00",
-    "note": "Kids eat free"
-   }
-  ]
+  "id": "tsq/anejo-mexican-grill-tequila-bar",
+  "name": "Anejo Mexican Grill & Tequila Bar",
+  "type": "bar",
+  "phone": "(302) 655-5080",
+  "lat": 39.75864,
+  "lon": -75.563007,
+  "source": "No reachable official website found. The only own-domain listed by sources (http://www.anejode.com/, e.g. on inwilmde.com and outandaboutnow.com) does not resolve (DNS NXDOMAIN as of check). Only soci",
+  "status": "open",
+  "statusNote": "open — checked 2026-12-03",
+  "statusSource": "https://www.instagram.com/anejotequilabar/",
+  "sample": false,
+  "m": 50
  },
  {
-  "id": "way/699031061",
-  "name": "Boston Market",
-  "type": "fast_food",
+  "id": "tsq/angelo-s-luncheonette",
+  "name": "Angelo's Luncheonette",
+  "type": "cafe",
   "cuisines": [
-   "american",
-   "chicken"
+   "diner"
   ],
-  "hours": "Mo-Su 11:00-22:00",
-  "addr": "1611 Pennsylvania Avenue",
-  "website": "https://www.bostonmarket.com/location/de/wilmington/1611-pennsylvania-ave",
-  "phone": "+1 302-652-0765",
-  "lat": 39.754871,
-  "lon": -75.56438,
-  "m": 118,
-  "note": "Chain rotisserie chicken, counter service.",
-  "band": "$",
-  "conf": "typ",
-  "osmEdited": "2025-11-01",
-  "osmVersion": 5,
-  "source": "OpenStreetMap",
-  "osmAgeDays": 391,
-  "osmStale": false,
-  "status": "closed",
-  "statusNote": "Closed; the site has been listed for lease since October 2026.",
-  "statusSource": "LoopNet listing for \"Former Boston Market\", 1611 Pennsylvania Ave",
-  "instagram": "bostonmarket",
-  "sample": true,
-  "patio": "no",
-  "reservations": "walkin"
+  "addr": "1722 North Scott Street, Wilmington, DE 19806",
+  "website": "https://angelosluncheonette.square.site/",
+  "phone": "(302) 658-8625",
+  "lat": 39.7592344,
+  "lon": -75.56275,
+  "source": "Source (own official site, Square-hosted): https://angelosluncheonette.square.site/ . Address, phone (302) 658-8625 and the 'Location & Hours' block (Mon-Fri 7:00am-2:00pm, Sat/Sun closed) taken from ",
+  "status": "open",
+  "statusNote": "open — checked 2026-12-03",
+  "statusSource": "https://www.zillow.com/homedetails/1722-N-Scott-St-Wilmington-DE-19806/464379304_zpid/",
+  "sample": false,
+  "note": "Hours (from the venue’s own site, not yet machine-converted): Monday-Friday 7:00am-2:00pm; Saturday-Sunday closed",
+  "m": 88
  },
  {
-  "id": "node/6564301939",
-  "name": "Dunkin' Donuts",
-  "type": "fast_food",
-  "cuisines": [
-   "donut",
-   "coffee_shop"
-  ],
-  "hours": "Mo-Fr 05:00-20:00; Sa 05:00-18:00; Su 06:00-18:00",
-  "addr": "1901 Pennsylvania Avenue",
-  "website": "https://locations.dunkindonuts.com/en/de/wilmington/1901-pennsylvania-ave/340090",
-  "phone": "+1 302-778-2168",
-  "lat": 39.75602,
-  "lon": -75.567123,
-  "m": 150,
-  "note": "Coffee and donuts.",
-  "band": "$",
-  "conf": "typ",
-  "osmEdited": "2024-05-08",
-  "osmVersion": 6,
-  "source": "OpenStreetMap",
-  "osmAgeDays": 933,
-  "osmStale": true,
-  "instagram": "dunkindonuts",
-  "sample": true,
-  "patio": "no",
-  "reservations": "walkin"
- },
- {
-  "id": "way/892691733",
+  "id": "tsq/brew-ha-ha",
   "name": "Brew Ha ha",
   "type": "restaurant",
-  "cuisines": [
-   "cafe",
-   "coffee_shop"
-  ],
-  "hours": "Mo-Fr 06:30-15:00, Sa-Su 07:00-15:00",
-  "addr": "1400 North Dupont Street",
-  "website": "https://www.toasttab.com/brewhahatrolley/v3",
   "phone": "+1 302-384-6344",
   "lat": 39.756511,
   "lon": -75.563131,
-  "m": 231,
-  "happyHour": {
-   "days": [
-    "tu",
-    "we",
-    "th",
-    "fr"
-   ],
-   "start": "16:00",
-   "end": "19:00",
-   "deal": "Half-price appetizers"
-  },
-  "note": "Local New Castle County coffee chain, described as a boutique cafe experience.",
-  "band": "$",
-  "conf": "web",
-  "brunch": {
-   "days": [
-    "sa",
-    "su"
-   ],
-   "start": "10:00",
-   "end": "15:00"
-  },
-  "osmEdited": "2023-01-18",
-  "osmVersion": 3,
-  "source": "OpenStreetMap",
-  "osmAgeDays": 1409,
-  "osmStale": true,
-  "instagram": "brewhaha",
-  "sample": true,
-  "patio": "sidewalk",
-  "reservations": "walkin"
+  "source": "compiled from Foursquare OS Places + Overture Maps",
+  "status": "open",
+  "statusNote": "open — checked 2026-12-03",
+  "statusSource": "https://www.brewhaha.com/brewlocations/",
+  "sample": false,
+  "m": 50
  },
  {
-  "id": "node/8319586344",
-  "name": "Gianni's Pizza",
-  "type": "restaurant",
-  "hours": "Mo-Sa 10:00-22:00; Su 11:00-22:00",
-  "addr": "1600 Delaware Avenue",
-  "website": "https://www.giannispizzatrolleysquare.com",
-  "phone": "+1 302-654-5331",
-  "lat": 39.757188,
-  "lon": -75.561815,
-  "m": 366,
-  "happyHour": {
-   "days": [
-    "tu",
-    "we",
-    "th",
-    "fr"
-   ],
-   "start": "15:00",
-   "end": "18:00",
-   "deal": "Half-price wine by the glass"
-  },
-  "note": "Neighbourhood pizza and Italian.",
-  "band": "$$",
-  "conf": "typ",
-  "brunch": {
-   "days": [
-    "su"
-   ],
-   "start": "10:00",
-   "end": "14:00"
-  },
-  "osmEdited": "2023-04-01",
-  "osmVersion": 2,
-  "source": "OpenStreetMap",
-  "osmAgeDays": 1337,
-  "osmStale": true,
-  "instagram": "giannispizza",
-  "sample": true,
-  "patio": "sidewalk",
-  "reservations": "walkin"
- },
- {
-  "id": "way/368338533",
-  "name": "Kelly's Logan House",
+  "id": "tsq/catherine-rooney-s",
+  "name": "Catherine Rooney's",
   "type": "bar",
-  "hours": "Mo-Th 15:00-01:00; Fr-Su 11:00-01:00",
-  "addr": "1701 Delaware Avenue",
-  "website": "https://www.loganhouse.com/",
-  "phone": "+1 302-652-9493",
-  "lat": 39.758287,
-  "lon": -75.562388,
-  "m": 407,
-  "happyHour": {
-   "days": [
-    "mo",
-    "tu",
-    "we",
-    "th",
-    "fr"
-   ],
-   "start": "16:00",
-   "end": "19:00",
-   "deal": "$2 off drafts"
-  },
-  "note": "Oldest Irish bar in Delaware, and the oldest continuously family-owned Irish bar in the country. Wings $14.",
-  "band": "$$",
-  "conf": "menu",
-  "signature": {
-   "dish": "Wings",
-   "detail": "$14"
-  },
-  "brunch": {
-   "days": [
-    "sa",
-    "su"
-   ],
-   "start": "10:00",
-   "end": "14:00"
-  },
-  "osmEdited": "2023-10-30",
-  "osmVersion": 7,
-  "source": "OpenStreetMap",
-  "osmAgeDays": 1124,
-  "osmStale": true,
-  "instagram": "kellysloganhouse",
-  "sample": true,
-  "untappd": "https://untappd.com/search?q=Kelly%27s+Logan+House+Wilmington+DE&type=venue",
-  "patio": "yes",
-  "reservations": "walkin",
-  "events": [
-   {
-    "title": "Trivia night",
-    "days": [
-     "we"
-    ],
-    "start": "19:00",
-    "end": "21:00",
-    "note": "Teams of up to six"
-   },
-   {
-    "title": "Live music",
-    "days": [
-     "fr",
-     "sa"
-    ],
-    "start": "21:00"
-   }
-  ]
+  "cuisines": [
+   "bar",
+   "irish"
+  ],
+  "addr": "1616 Delaware Avenue (Trolley Square), Wilmington, DE 19806",
+  "website": "https://catherinerooneys.com/",
+  "phone": "302-654-9700",
+  "lat": 39.7572495,
+  "lon": -75.5617931,
+  "source": "Source (own official site): https://catherinerooneys.com/ . Address, phone and hours all taken from the footer/homepage of the official site. Same ownership runs Trolley Tap House and C.R. Hummingbird",
+  "status": "open",
+  "statusNote": "open — checked 2026-12-03",
+  "statusSource": "https://www.delawareonline.com/story/entertainment/2026/11/24/catherine-rooneys-trolley-tap-house-among-best-in-us-for-thanksgiving-eve-bars/92590183007/",
+  "sample": false,
+  "note": "Hours (from the venue’s own site, not yet machine-converted): Monday-Friday 11am-1am; Saturday-Sunday 10am-1am",
+  "m": 88
  },
  {
-  "id": "way/512075484",
+  "id": "tsq/columbus-inn",
+  "name": "Columbus Inn",
+  "type": "restaurant",
+  "cuisines": [
+   "american"
+  ],
+  "addr": "2216 Pennsylvania Ave, Wilmington, DE 19806",
+  "website": "https://columbusinn.net/",
+  "phone": "(302) 571-1492",
+  "lat": 39.7576736,
+  "lon": -75.5707297,
+  "source": "Extracted from official site https://columbusinn.net/ (HOURS block on homepage, by Capano Hospitality; Chef Ross Essner). Site currently lists 'MONDAY - SATURDAY 4:30pm - 9:00PM' and 'SUNDAY BRUNCH 10",
+  "status": "open",
+  "statusNote": "open — checked 2026-12-03",
+  "statusSource": "https://www.opentable.com/columbus-inn",
+  "sample": false,
+  "note": "Hours (from the venue’s own site, not yet machine-converted): Mon: 4:30 PM-9:00 PM; Tue: 4:30 PM-9:00 PM; Wed: 4:30 PM-9:00 PM; Thu: 4:30 PM-9:00 PM; Fri: 4:30 PM-9:00 PM; Sat: 4:30 PM-9:00 PM; Sun: 10:00 AM-2:00 PM (Sunday Brunch). Happy hour and lunch menus referenced separately.",
+  "m": 88
+ },
+ {
+  "id": "tsq/crow-bar",
   "name": "Crow Bar",
   "type": "bar",
-  "hours": "Mo-Tu,Su off; We-Th 17:00-22:00; Fr-Sa 17:00-24:00",
-  "addr": "1711 Delaware Avenue",
-  "website": "https://www.crowbarwilmington.com/",
   "phone": "+1 302-482-1241",
   "lat": 39.758552,
   "lon": -75.562808,
-  "m": 408,
-  "happyHour": {
-   "days": [
-    "tu",
-    "we",
-    "th"
-   ],
-   "start": "17:00",
-   "end": "19:00",
-   "deal": "$2 off snacks"
-  },
-  "note": "Chef-driven small plates and an elevated cocktail list. Starters $8-24, large plates from $18.",
-  "band": "$$",
-  "conf": "menu",
-  "signature": {
-   "dish": "Fig toast",
-   "detail": "named in reviews"
-  },
-  "brunch": {
-   "days": [
-    "sa",
-    "su"
-   ],
-   "start": "11:00",
-   "end": "15:00"
-  },
-  "osmEdited": "2025-11-06",
-  "osmVersion": 4,
-  "source": "OpenStreetMap",
-  "osmAgeDays": 386,
-  "osmStale": false,
-  "instagram": "crowbarwilmington",
-  "sample": true,
-  "untappd": "https://untappd.com/search?q=Crow+Bar+Wilmington+DE&type=venue",
-  "patio": "yes",
-  "reservations": "walkin",
-  "events": [
-   {
-    "title": "Karaoke",
-    "days": [
-     "th"
-    ],
-    "start": "21:00",
-    "note": "Sign-up from 9pm"
-   }
-  ]
+  "source": "compiled from Foursquare OS Places + Overture Maps",
+  "status": "open",
+  "statusNote": "open — checked 2026-12-03",
+  "statusSource": "https://www.crowbarwilmington.com/",
+  "sample": false,
+  "m": 50
  },
  {
-  "id": "way/512075479",
-  "name": "The Post",
+  "id": "tsq/dunkin-donuts",
+  "name": "Dunkin' Donuts",
   "type": "restaurant",
-  "addr": "1715 Delaware Avenue",
-  "lat": 39.758634,
-  "lon": -75.562921,
-  "m": 411,
-  "note": "Eclectic barbecue in Forty Acres, beside Trolley Square. Dinner only, Tuesday to Sunday.",
-  "band": "$$",
-  "conf": "web",
-  "osmEdited": "2025-11-09",
-  "osmVersion": 2,
-  "source": "OpenStreetMap",
-  "osmAgeDays": 383,
-  "osmStale": false,
-  "instagram": "thepost",
-  "sample": true,
-  "untappd": "https://untappd.com/search?q=The+Post+Wilmington+DE&type=venue",
-  "patio": "yes",
-  "reservations": "books",
-  "reservationUrl": "https://resy.com/cities/wilmington-de?query=The+Post",
-  "events": [
-   {
-    "title": "Live music",
-    "days": [
-     "th"
-    ],
-    "start": "20:00"
-   },
-   {
-    "title": "Sunday sessions",
-    "days": [
-     "su"
-    ],
-    "start": "17:00"
-   }
-  ]
+  "phone": "+1 302-778-2168",
+  "lat": 39.75602,
+  "lon": -75.567123,
+  "source": "compiled from Foursquare OS Places + Overture Maps",
+  "status": "unknown",
+  "statusNote": "unknown — checked 2026-12-03",
+  "sample": false,
+  "m": 50
  },
  {
-  "id": "node/11519961669",
+  "id": "tsq/el-diablo-burritos-trolley-square",
   "name": "El Diablo Burritos Trolley Square",
   "type": "restaurant",
-  "cuisines": [
-   "tex-mex"
-  ],
-  "hours": "Su-Sa 11:00-21:00",
-  "addr": "13 Trolley Square",
-  "website": "https://www.eldiabloburritos.com/",
   "phone": "+1-302-220-7911",
   "lat": 39.757531,
   "lon": -75.561393,
-  "m": 417,
-  "happyHour": {
-   "days": [
-    "tu",
-    "we",
-    "th",
-    "fr"
-   ],
-   "start": "16:00",
-   "end": "18:00",
-   "deal": "Half-price wine by the glass"
-  },
-  "note": "Burrito shop, build-your-own.",
-  "band": "$",
-  "conf": "typ",
-  "brunch": {
-   "days": [
-    "sa",
-    "su"
-   ],
-   "start": "10:00",
-   "end": "14:00"
-  },
-  "osmEdited": "2024-02-06",
-  "osmVersion": 3,
-  "source": "OpenStreetMap",
-  "osmAgeDays": 1025,
-  "osmStale": true,
-  "instagram": "eldiabloburritostrolleys",
-  "sample": true,
-  "patio": "sidewalk",
-  "reservations": "walkin"
+  "source": "compiled from Foursquare OS Places + Overture Maps",
+  "status": "open",
+  "statusNote": "open — checked 2026-12-03",
+  "statusSource": "https://www.eldiabloburritos.com/visit",
+  "sample": false,
+  "m": 50
  },
  {
-  "id": "way/909373623",
-  "name": "Holden's Speakeasy",
+  "id": "tsq/gaudiello-s-italian-hoagies",
+  "name": "Gaudiello's Italian Hoagies",
+  "type": "fast_food",
+  "cuisines": [
+   "italian",
+   "sandwiches"
+  ],
+  "addr": "29A Trolley Square, Wilmington, DE 19806",
+  "website": "https://sandwichmob.com/",
+  "phone": "(302) 428-1060",
+  "lat": 39.7586637,
+  "lon": -75.5622846,
+  "source": "Source: https://sandwichmob.com/ . Address, phone, cuisine, and opening hours from the site's schema.org openingHoursSpecification (Mon-Sat 11:00-19:00; no Sunday entry).",
+  "status": "open",
+  "statusNote": "open — checked 2026-12-03",
+  "statusSource": "https://www.instagram.com/p/DaTwbezDRJc/",
+  "sample": false,
+  "note": "Hours (from the venue’s own site, not yet machine-converted): Monday-Saturday 11:00am-7:00pm; closed Sunday.",
+  "m": 88
+ },
+ {
+  "id": "tsq/gianni-s-pizza",
+  "name": "Gianni's Pizza",
   "type": "restaurant",
-  "addr": "1903 Delaware Avenue",
-  "lat": 39.759991,
-  "lon": -75.564191,
-  "m": 509,
-  "note": "No public menu or description found - not verified.",
-  "band": "$$",
-  "conf": "typ",
-  "brunch": {
-   "days": [
-    "sa",
-    "su"
-   ],
-   "start": "09:00",
-   "end": "13:00"
-  },
-  "osmEdited": "2023-06-30",
-  "osmVersion": 3,
-  "source": "OpenStreetMap",
-  "osmAgeDays": 1246,
-  "osmStale": true,
-  "instagram": "holdensspeakeasy",
-  "sample": true,
-  "patio": "yes",
-  "reservations": "books",
-  "reservationUrl": "https://resy.com/cities/wilmington-de?query=Holden%27s+Speakeasy"
+  "phone": "+1 302-654-5331",
+  "lat": 39.757188,
+  "lon": -75.561815,
+  "source": "compiled from Foursquare OS Places + Overture Maps",
+  "status": "open",
+  "statusNote": "open — checked 2026-12-03",
+  "statusSource": "https://giannispizzatrolleysquare.com/",
+  "sample": false,
+  "m": 50
  },
  {
-  "id": "way/235863913",
-  "name": "SouthEast Kitchen",
+  "id": "tsq/goobers-diner",
+  "name": "Goobers Diner",
+  "type": "cafe",
+  "cuisines": [
+   "diner",
+   "american"
+  ],
+  "addr": "1203 North Lincoln Street, Wilmington, DE 19806",
+  "website": "https://goobersdiner-de.com/",
+  "phone": "(302) 274-2692",
+  "lat": 39.7559025,
+  "lon": -75.5670911,
+  "source": "Source: https://goobersdiner-de.com/ (own site, SpotHopper-powered). Address/phone in site footer; hours shown in site HOURS section.",
+  "status": "open",
+  "statusNote": "open — checked 2026-12-03",
+  "statusSource": "https://10best.usatoday.com/awards/goobers-diner-and-garage-wilmington/",
+  "sample": false,
+  "note": "Hours (from the venue’s own site, not yet machine-converted): Sunday-Wednesday 7am-2:30pm; Thursday-Saturday 7am-8:30pm",
+  "m": 88
+ },
+ {
+  "id": "tsq/good-vibes-nutrition-wilmington-delaware",
+  "name": "Good Vibes Nutrition - Wilmington Delaware",
+  "type": "restaurant",
+  "phone": "(302) 888-4511",
+  "lat": 39.757919,
+  "lon": -75.561291,
+  "source": "No official website found. Only third-party listings/directories (Yelp, Instagram, Joe Coffee, MapQuest, Facebook) appear; per instructions these are not usable, so all fields left null.",
+  "status": "open",
+  "statusNote": "open — checked 2026-12-03",
+  "statusSource": "https://www.instagram.com/p/DaO9K0hKYBy/",
+  "sample": false,
+  "m": 50
+ },
+ {
+  "id": "tsq/grotto-pizza",
+  "name": "Grotto Pizza",
+  "type": "restaurant",
+  "phone": "+1 302-777-3278",
+  "lat": 39.755946,
+  "lon": -75.566491,
+  "source": "compiled from Foursquare OS Places + Overture Maps",
+  "status": "unknown",
+  "statusNote": "unknown — checked 2026-12-03",
+  "sample": false,
+  "m": 50
+ },
+ {
+  "id": "tsq/hayworth-finch-caf",
+  "name": "Hayworth & Finch Café",
+  "type": "cafe",
+  "phone": "(302) 510-6194",
+  "lat": 39.757607,
+  "lon": -75.56155,
+  "source": "compiled from Foursquare OS Places + Overture Maps",
+  "status": "unknown",
+  "statusNote": "unknown — checked 2026-12-03",
+  "sample": false,
+  "m": 50
+ },
+ {
+  "id": "tsq/hong-kong-chinese-food",
+  "name": "Hong Kong Chinese Food",
   "type": "restaurant",
   "cuisines": [
-   "thai"
+   "chinese"
   ],
-  "hours": "Mo-Sa 11:00-21:00; Su 11:00-20:00",
-  "addr": "1901 Delaware Avenue",
-  "website": "http://www.southeastkitchen.net",
+  "addr": "28A Trolley Square, Wilmington, DE 19806",
+  "website": "https://www.hongkongwilmington.com/",
+  "phone": "(302) 656-1018",
+  "lat": 39.758148,
+  "lon": -75.561329,
+  "source": "Source: https://www.hongkongwilmington.com/ . Store hours required JS rendering; captured from the rendered Location panel.",
+  "status": "open",
+  "statusNote": "open — checked 2026-12-03",
+  "statusSource": "https://www.doordash.com/store/hong-kong-wilmington-27724607/",
+  "sample": false,
+  "note": "Hours (from the venue’s own site, not yet machine-converted): Monday 11:00am-9:30pm; Tuesday closed; Wednesday 11:00am-9:30pm; Thursday 11:00am-9:30pm; Friday 11:00am-10:00pm; Saturday 11:00am-10:00pm; Sunday 12:00pm-9:30pm.",
+  "m": 88
+ },
+ {
+  "id": "tsq/hummingbird-to-mars",
+  "name": "Hummingbird to Mars",
+  "type": "restaurant",
+  "phone": "(302) 407-5971",
+  "source": "No official website on its own domain was found. A speakeasy operated by Catherine Rooney's and located above it at 1616 Delaware Ave, Trolley Square, Wilmington, DE 19806; it is only described on the",
+  "status": "open",
+  "statusNote": "open — checked 2026-12-03",
+  "statusSource": "https://catherinerooneys.com/hummingbird-to-mars/",
+  "sample": false,
+  "m": 25
+ },
+ {
+  "id": "tsq/kelly-s-logan-house",
+  "name": "Kelly's Logan House",
+  "type": "restaurant",
+  "phone": "+1 302-652-9493",
+  "lat": 39.758287,
+  "lon": -75.562388,
+  "source": "compiled from Foursquare OS Places + Overture Maps",
+  "status": "open",
+  "statusNote": "open — checked 2026-12-03",
+  "statusSource": "https://www.delawareonline.com/story/life/food/2026/10/14/delawares-oldest-restaurants-are-legendary-still-popular/92169687007/",
+  "sample": false,
+  "m": 50
+ },
+ {
+  "id": "tsq/kid-shelleen-s-charcoal-house-saloon",
+  "name": "Kid Shelleen's Charcoal House & Saloon",
+  "type": "bar",
+  "cuisines": [
+   "bar",
+   "american"
+  ],
+  "addr": "14th & Scott Streets, Wilmington, Delaware 19806 (Trolley Square location)",
+  "website": "https://www.harryshospitalitygroup.com/kid-shelleens/",
+  "phone": "(302) 658-4600",
+  "source": "Extracted from the restaurant's official page on its operator's site (Harry's Hospitality Group, which runs Kid Shelleen's): https://www.harryshospitalitygroup.com/kid-shelleens/ (Trolley Square locat",
+  "status": "open",
+  "statusNote": "open — checked 2026-12-03",
+  "statusSource": "https://www.harryshospitalitygroup.com/kid-shelleens/",
+  "sample": false,
+  "note": "Hours (from the venue’s own site, not yet machine-converted): Mon: 11:00 AM-12:00 AM; Tue: 11:00 AM-12:00 AM; Wed: 11:00 AM-12:00 AM; Thu: 11:00 AM-12:00 AM; Fri: 11:00 AM-12:00 AM; Sat: 10:00 AM-2:00 PM brunch, 2:00 PM-12:00 AM dinner; Sun: 10:00 AM-2:00 PM brunch, 2:00 PM-12:00 AM dinner",
+  "m": 62
+ },
+ {
+  "id": "tsq/opa-opa",
+  "name": "Opa! Opa",
+  "type": "restaurant",
+  "cuisines": [
+   "greek"
+  ],
+  "addr": "7a Trolley Square, Wilmington, DE 19806",
+  "website": "https://opaopagyros.com/",
+  "phone": "302-654-4500",
+  "lat": 39.7586637,
+  "lon": -75.5622846,
+  "source": "Source: https://opaopagyros.com/ . Trolley Square location (7a Trolley Square); the site also lists a separate Limestone Rd location.",
+  "status": "open",
+  "statusNote": "open — checked 2026-12-03",
+  "statusSource": "https://outandaboutnow.com/the-other-mediterranean/",
+  "sample": false,
+  "note": "Hours (from the venue’s own site, not yet machine-converted): Monday-Thursday 10:30am-9:00pm; Friday-Saturday 10:30am-9:30pm; Sunday 11:00am-9:00pm.",
+  "m": 88
+ },
+ {
+  "id": "tsq/piccolina-toscana",
+  "name": "Piccolina Toscana",
+  "type": "restaurant",
+  "cuisines": [
+   "italian"
+  ],
+  "addr": "1412 N Dupont St, Wilmington, DE 19806",
+  "website": "https://piccolinatoscana.com/",
+  "phone": "302.654.8001",
+  "lat": 39.756646,
+  "lon": -75.5633148,
+  "source": "Source: https://piccolinatoscana.com/ and https://piccolinatoscana.com/restaurant . Hours stated as \"Open for dinner Monday through Saturday beginning at 5pm until 9pm on weekdays and 10 on the weeken",
+  "status": "open",
+  "statusNote": "open — checked 2026-12-03",
+  "statusSource": "https://outandaboutnow.com/a-table-for-generations/",
+  "sample": false,
+  "note": "Hours (from the venue’s own site, not yet machine-converted): Dinner Monday through Saturday beginning at 5pm, until 9pm on weekdays and 10pm on weekends; closed Sunday.",
+  "m": 88
+ },
+ {
+  "id": "tsq/pinji-s-cafe-smoothies-sandwiches",
+  "name": "Pinji's Cafe - Smoothies & Sandwiches",
+  "type": "cafe",
+  "cuisines": [
+   "sandwiches",
+   "cafe",
+   "smoothies"
+  ],
+  "addr": "1428 N Clayton Street, Wilmington, DE 19806",
+  "website": "https://www.pinjicafe.net/",
+  "phone": "(302) 655-4959",
+  "lat": 39.7562779,
+  "lon": -75.5618993,
+  "source": "Source (own official site): https://www.pinjicafe.net/ . Address, phone and hours taken from the homepage contact block ('Open Daily: 7:00 am - 4:00 pm'). Serves breakfast all day.",
+  "status": "open",
+  "statusNote": "open — checked 2026-12-03",
+  "statusSource": "https://www.instagram.com/p/DdPev82tF9n/",
+  "sample": false,
+  "note": "Hours (from the venue’s own site, not yet machine-converted): Open daily 7:00am-4:00pm",
+  "m": 88
+ },
+ {
+  "id": "tsq/poke-bowl",
+  "name": "Poke Bowl",
+  "type": "fast_food",
+  "cuisines": [
+   "seafood",
+   "poke"
+  ],
+  "addr": "1606 Delaware Ave, Wilmington, DE 19806",
+  "website": "https://www.pokebowlonline.com/",
+  "phone": "(302) 888-0888",
+  "lat": 39.7571742,
+  "lon": -75.5617087,
+  "source": "Source: https://www.pokebowlonline.com/location.html (own site, multi-location). Wilmington location details confirmed on Location page.",
+  "status": "open",
+  "statusNote": "open — checked 2026-12-03",
+  "statusSource": "https://www.yelp.com/biz/poke-bowl-wilmington",
+  "sample": false,
+  "note": "Hours (from the venue’s own site, not yet machine-converted): Monday-Thursday 11am-9pm; Friday-Saturday 11am-9:30pm; Sunday 12noon-9pm",
+  "m": 88
+ },
+ {
+  "id": "tsq/santa-fe-mexican-grill",
+  "name": "Santa Fe Mexican Grill",
+  "type": "restaurant",
+  "cuisines": [
+   "mexican"
+  ],
+  "addr": "2000 Pennsylvania Ave, Wilmington, Delaware 19806",
+  "website": "https://www.santafemexicangrill.com/wilmington",
+  "phone": "302-482-1954",
+  "lat": 39.756323,
+  "lon": -75.568353,
+  "source": "Extracted from official site Wilmington page https://www.santafemexicangrill.com/wilmington. Wilmington location address and phone confirmed there. Note: the page's two hours blocks conflict slightly ",
+  "status": "open",
+  "statusNote": "open — checked 2026-12-03",
+  "statusSource": "https://www.santafemexicangrill.com/wilmington",
+  "sample": false,
+  "note": "Hours (from the venue’s own site, not yet machine-converted): Mon: 4:00 PM-9:00 PM; Tue: 4:00 PM-9:00 PM; Wed: 11:30 AM-9:00 PM; Thu: 11:30 AM-9:00 PM; Fri: 11:30 AM-10:00 PM; Sat: 11:00 AM-10:00 PM; Sun: 11:00 AM-9:00 PM. Weekend brunch Sat-Sun 11:00 AM-3:00 PM.",
+  "m": 88
+ },
+ {
+  "id": "tsq/scalessa-s-my-way-old-school-italian-kitchen",
+  "name": "Scalessa's \"My Way\" Old School Italian Kitchen",
+  "type": "restaurant",
+  "cuisines": [
+   "italian"
+  ],
+  "addr": "1836 N. Lincoln St, Wilmington, DE 19806",
+  "website": "https://www.scalessas.com/",
+  "phone": "(302) 656-1362",
+  "lat": 39.7605724,
+  "lon": -75.5629198,
+  "source": "Extracted from official site https://www.scalessas.com/ (Location & Hours section). Sunday hours not stated on the site.",
+  "status": "unknown",
+  "statusNote": "unknown — checked 2026-12-03",
+  "sample": false,
+  "note": "Hours (from the venue’s own site, not yet machine-converted): Mon: 11:00 AM-8:00 PM; Tue: 11:00 AM-8:00 PM; Wed: 11:00 AM-8:00 PM; Thu: 11:00 AM-8:00 PM; Fri: 11:00 AM-8:30 PM; Sat: 11:00 AM-8:30 PM; Sun: not listed (closed)",
+  "m": 88
+ },
+ {
+  "id": "tsq/skratch-bar-kitchen",
+  "name": "Skratch Bar + Kitchen",
+  "type": "bar",
+  "cuisines": [
+   "bar",
+   "american"
+  ],
+  "addr": "1709 Delaware Ave, Wilmington, DE 19806",
+  "website": "https://www.skratch1709.com/",
+  "phone": "(302) 365-0709",
+  "lat": 39.7584906,
+  "lon": -75.5626912,
+  "source": "Source: https://www.skratch1709.com/about (own site). Hours of Operations section; Happy Hour Mon-Fri 3pm-6pm.",
+  "status": "open",
+  "statusNote": "open — checked 2026-12-03",
+  "statusSource": "https://www.delawareonline.com/story/life/food/2026/01/16/skratch-launches/",
+  "sample": false,
+  "note": "Hours (from the venue’s own site, not yet machine-converted): Monday-Friday 11am-1am; Saturday 10am-1am; Sunday 10am-1am",
+  "m": 88
+ },
+ {
+  "id": "tsq/southeast-kitchen",
+  "name": "SouthEast Kitchen",
+  "type": "restaurant",
   "phone": "+1 302-691-7728",
   "lat": 39.760021,
   "lon": -75.56423,
-  "m": 511,
-  "note": "Thai and Vietnamese cooking, pad thai through to pho.",
-  "band": "$$",
-  "conf": "web",
-  "osmEdited": "2025-11-06",
-  "osmVersion": 6,
-  "source": "OpenStreetMap",
-  "osmAgeDays": 386,
-  "osmStale": false,
-  "instagram": "southeastkitchen",
-  "sample": true,
-  "reservations": "books",
-  "reservationUrl": "https://resy.com/cities/wilmington-de?query=SouthEast+Kitchen"
- },
- {
-  "id": "node/6382328486",
-  "name": "Gallucio's",
-  "type": "restaurant",
-  "hours": "Mo-Sa 11:00-01:00, Su 10:00-01:00",
-  "lat": 39.760663,
-  "lon": -75.560019,
-  "m": 739,
-  "happyHour": {
-   "days": [
-    "mo",
-    "tu",
-    "we",
-    "th",
-    "fr"
-   ],
-   "start": "17:00",
-   "end": "19:00",
-   "deal": "$1 off drafts"
-  },
-  "note": "Trolley Square Italian with billiards, karaoke, trivia and a back patio.",
-  "band": "$$",
-  "conf": "web",
-  "brunch": {
-   "days": [
-    "sa",
-    "su"
-   ],
-   "start": "10:00",
-   "end": "14:00"
-  },
-  "osmEdited": "2021-09-30",
-  "osmVersion": 2,
-  "source": "OpenStreetMap",
-  "osmAgeDays": 1885,
-  "osmStale": true,
-  "status": "closed",
-  "statusNote": "Closed 24 August 2025 after ~55 years; property under contract to be sold.",
-  "statusSource": "Delaware Online / The News Journal, Aug 2025",
-  "instagram": "gallucios",
-  "sample": true,
-  "untappd": "https://untappd.com/search?q=Gallucio%27s+Wilmington+DE&type=venue",
-  "patio": "yes",
-  "reservations": "books",
-  "reservationUrl": "https://resy.com/cities/wilmington-de?query=Gallucio%27s",
-  "events": [
-   {
-    "title": "Karaoke",
-    "days": [
-     "sa"
-    ],
-    "start": "21:00"
-   },
-   {
-    "title": "Pool league",
-    "days": [
-     "mo"
-    ],
-    "start": "19:00"
-   }
-  ]
- },
- {
-  "id": "node/8630229388",
-  "name": "Unique",
-  "type": "restaurant",
-  "website": "https://www.uniquechinesejapanese.com",
-  "lat": 39.747358,
-  "lon": -75.567958,
-  "m": 924,
-  "happyHour": {
-   "days": [
-    "mo",
-    "tu",
-    "we",
-    "th"
-   ],
-   "start": "15:00",
-   "end": "17:00",
-   "deal": "Half-price wine by the glass"
-  },
-  "note": "No public menu or description found - not verified.",
-  "band": "$$",
-  "conf": "typ",
-  "osmEdited": "2021-04-14",
-  "osmVersion": 1,
-  "source": "OpenStreetMap",
-  "osmAgeDays": 2053,
-  "osmStale": true,
-  "instagram": "unique",
-  "sample": true,
-  "patio": "sidewalk",
-  "reservations": "walkin"
- },
- {
-  "id": "node/11939389105",
-  "name": "Taco Bell",
-  "type": "fast_food",
-  "cuisines": [
-   "tex-mex"
-  ],
-  "hours": "10:30-24:00",
-  "addr": "1925 Lancaster Avenue",
-  "website": "https://locations.tacobell.com/de/wilmington/1925-lancaster-ave.html",
-  "phone": "+1 302-575-1566",
-  "lat": 39.746993,
-  "lon": -75.57421,
-  "m": 1200,
-  "note": "Chain Mexican, late hours.",
-  "band": "$",
-  "conf": "typ",
-  "osmEdited": "2026-02-02",
-  "osmVersion": 2,
-  "source": "OpenStreetMap",
-  "osmAgeDays": 299,
-  "osmStale": false,
-  "instagram": "tacobell",
-  "sample": true,
-  "patio": "no",
-  "reservations": "walkin"
- },
- {
-  "id": "node/11939389104",
-  "name": "KFC",
-  "type": "fast_food",
-  "cuisines": [
-   "chicken"
-  ],
-  "hours": "10:30-24:00",
-  "addr": "1925 Lancaster Avenue",
-  "website": "https://locations.kfc.com/de/wilmington/1925-lancaster-ave/",
-  "phone": "+1 302-575-1566",
-  "lat": 39.746959,
-  "lon": -75.574186,
-  "m": 1202,
-  "note": "Chain fried chicken.",
-  "band": "$",
-  "conf": "typ",
-  "osmEdited": "2026-02-02",
-  "osmVersion": 2,
-  "source": "OpenStreetMap",
-  "osmAgeDays": 299,
-  "osmStale": false,
-  "instagram": "kfc",
-  "sample": true,
-  "patio": "no",
-  "reservations": "walkin"
- },
- {
-  "id": "node/6366157750",
-  "name": "China House",
-  "type": "restaurant",
-  "cuisines": [
-   "chinese"
-  ],
-  "lat": 39.743632,
-  "lon": -75.567993,
-  "m": 1329,
-  "happyHour": {
-   "days": [
-    "mo",
-    "tu",
-    "we",
-    "th"
-   ],
-   "start": "15:00",
-   "end": "18:00",
-   "deal": "$1 off drafts"
-  },
-  "note": "Chinese kitchen doing mostly takeout.",
-  "band": "$",
-  "conf": "web",
-  "brunch": {
-   "days": [
-    "sa",
-    "su"
-   ],
-   "start": "10:00",
-   "end": "15:00"
-  },
-  "osmEdited": "2019-03-27",
-  "osmVersion": 1,
-  "source": "OpenStreetMap",
-  "osmAgeDays": 2802,
-  "osmStale": true,
-  "instagram": "chinahouse",
-  "sample": true,
-  "patio": "no",
-  "reservations": "walkin"
- },
- {
-  "id": "way/1149768971",
-  "name": "Snack Bar",
-  "type": "fast_food",
-  "lat": 39.755077,
-  "lon": -75.548346,
-  "m": 1469,
-  "note": "No public menu or description found - not verified.",
-  "band": "$",
-  "conf": "typ",
-  "osmEdited": "2023-02-28",
-  "osmVersion": 2,
-  "source": "OpenStreetMap",
-  "osmAgeDays": 1368,
-  "osmStale": true,
-  "instagram": "snackbar",
-  "sample": true,
-  "patio": "no",
-  "reservations": "walkin"
- },
- {
-  "id": "way/205413086",
-  "name": "McDonald's",
-  "type": "fast_food",
-  "cuisines": [
-   "burger"
-  ],
-  "hours": "Mo-Th 06:00-04:00, Fr-Su 00:00-24:00",
-  "addr": "700 West 4th Street",
-  "website": "https://www.mcdonalds.com/us/en-us/location/10019.html",
-  "phone": "+1 302-655-8077",
-  "lat": 39.742804,
-  "lon": -75.558161,
-  "m": 1538,
-  "note": "Chain burgers, open very late.",
-  "band": "$",
-  "conf": "typ",
-  "osmEdited": "2026-04-05",
-  "osmVersion": 9,
-  "source": "OpenStreetMap",
-  "osmAgeDays": 236,
-  "osmStale": false,
-  "instagram": "mcdonalds",
-  "sample": true,
-  "patio": "no",
-  "reservations": "walkin"
- },
- {
-  "id": "node/6564280764",
-  "name": "Dragon City Chinese Restaurant",
-  "type": "restaurant",
-  "cuisines": [
-   "chinese"
-  ],
-  "lat": 39.750206,
-  "lon": -75.583323,
-  "m": 1634,
-  "note": "Chinese takeout, dine-in or to go, described as affordable.",
-  "band": "$",
-  "conf": "web",
-  "brunch": {
-   "days": [
-    "sa",
-    "su"
-   ],
-   "start": "10:30",
-   "end": "14:30"
-  },
-  "osmEdited": "2019-06-22",
-  "osmVersion": 1,
-  "source": "OpenStreetMap",
-  "osmAgeDays": 2715,
-  "osmStale": true,
-  "instagram": "dragoncitychineserestaur",
-  "sample": true,
-  "patio": "no",
-  "reservations": "walkin"
- },
- {
-  "id": "way/699028666",
-  "name": "Dunkin'",
-  "type": "fast_food",
-  "cuisines": [
-   "donut",
-   "coffee_shop"
-  ],
-  "hours": "Mo-Fr 04:30-19:00; Sa,Su 05:00-19:00",
-  "addr": "3001 Lancaster Avenue",
-  "website": "https://locations.dunkindonuts.com/en/de/wilmington/3001-lancaster-ave/340232",
-  "phone": "+1 302-425-4020",
-  "lat": 39.751308,
-  "lon": -75.58488,
-  "m": 1722,
-  "note": "Coffee and donuts.",
-  "band": "$",
-  "conf": "typ",
-  "osmEdited": "2025-01-27",
-  "osmVersion": 6,
-  "source": "OpenStreetMap",
-  "osmAgeDays": 669,
-  "osmStale": false,
-  "instagram": "dunkin",
-  "sample": true,
-  "reservations": "walkin"
- },
- {
-  "id": "way/1082402087",
-  "name": "Faire Cafe",
-  "type": "cafe",
-  "hours": "Mo,Su off; Tu-Fr 07:00-18:00; Sa 08:00-15:00",
-  "addr": "216 West 9th Street",
-  "website": "https://www.fairecafe.com/",
-  "lat": 39.745283,
-  "lon": -75.550279,
-  "m": 1724,
-  "note": "Coffee, sandwiches and cocktails on West 9th.",
-  "band": "$$",
-  "conf": "web",
-  "brunch": {
-   "days": [
-    "su"
-   ],
-   "start": "10:00",
-   "end": "14:00"
-  },
-  "osmEdited": "2025-11-22",
-  "osmVersion": 4,
-  "source": "OpenStreetMap",
-  "osmAgeDays": 370,
-  "osmStale": false,
-  "instagram": "fairecafe",
-  "sample": true,
-  "patio": "sidewalk",
-  "reservations": "walkin"
- },
- {
-  "id": "node/2602381943",
-  "name": "Le Cavalier",
-  "type": "restaurant",
-  "cuisines": [
-   "french"
-  ],
-  "addr": "42 West 11th Street",
-  "website": "https://www.lecavalierde.com",
-  "phone": "+1 302-594-3154",
-  "lat": 39.746407,
-  "lon": -75.547536,
-  "m": 1837,
-  "note": "French brasserie in the Hotel du Pont. Mains $28-46; reviewers put a meal near $75 a head.",
-  "band": "$$$",
-  "conf": "menu",
-  "signature": {
-   "dish": "Filet au poivre",
-   "detail": "$46"
-  },
-  "brunch": {
-   "days": [
-    "su"
-   ],
-   "start": "10:00",
-   "end": "14:00"
-  },
-  "osmEdited": "2024-06-25",
-  "osmVersion": 3,
-  "source": "OpenStreetMap",
-  "osmAgeDays": 885,
-  "osmStale": true,
-  "instagram": "lecavalier",
-  "sample": true,
-  "patio": "yes",
-  "reservations": "books",
-  "reservationUrl": "https://resy.com/cities/wilmington-de?query=Le+Cavalier",
-  "events": [
-   {
-    "title": "Sunday brunch service",
-    "days": [
-     "su"
-    ],
-    "start": "10:30",
-    "end": "14:00"
-   }
-  ]
- },
- {
-  "id": "node/3412035893",
-  "name": "Chelsea Tavern",
-  "type": "bar",
-  "hours": "Mo-Fr 11:00-23:00;Sa-Su 10:00-14:00, 16:00-25:00",
-  "addr": "821 North Market Street",
-  "website": "https://chelseatavern.com",
-  "phone": "+1 302-482-3333",
-  "lat": 39.744082,
-  "lon": -75.548984,
-  "m": 1895,
-  "happyHour": {
-   "days": [
-    "we",
-    "th",
-    "fr"
-   ],
-   "start": "16:00",
-   "end": "19:00",
-   "deal": "$6 cocktails"
-  },
-  "note": "Downtown tavern. Sandwiches $16.50-18.",
-  "band": "$$",
-  "conf": "menu",
-  "signature": {
-   "dish": "Philly cheesesteak",
-   "detail": "$17.50"
-  },
-  "osmEdited": "2023-04-01",
-  "osmVersion": 3,
-  "source": "OpenStreetMap",
-  "osmAgeDays": 1337,
-  "osmStale": true,
-  "instagram": "chelseatavern",
-  "sample": true,
-  "untappd": "https://untappd.com/search?q=Chelsea+Tavern+Wilmington+DE&type=venue",
-  "patio": "yes",
-  "reservations": "books",
-  "reservationUrl": "https://resy.com/cities/wilmington-de?query=Chelsea+Tavern",
-  "events": [
-   {
-    "title": "Trivia",
-    "days": [
-     "tu"
-    ],
-    "start": "20:00"
-   },
-   {
-    "title": "Live music",
-    "days": [
-     "sa"
-    ],
-    "start": "21:30"
-   }
-  ]
- },
- {
-  "id": "node/6366134050",
-  "name": "Jimmy John's",
-  "type": "fast_food",
-  "cuisines": [
-   "sandwich"
-  ],
-  "hours": "Mo-Fr 10:30-17:00; Sa-Su off",
-  "addr": "824 North Market Street",
-  "website": "https://locations.jimmyjohns.com/de/wilmington/sandwiches-2005.html",
-  "phone": "+1 302-777-1300",
-  "lat": 39.744083,
-  "lon": -75.548627,
-  "m": 1918,
-  "note": "Chain sandwiches, weekday lunch only.",
-  "band": "$",
-  "conf": "typ",
-  "osmEdited": "2024-05-20",
-  "osmVersion": 4,
-  "source": "OpenStreetMap",
-  "osmAgeDays": 921,
-  "osmStale": true,
-  "instagram": "jimmyjohns",
-  "sample": true,
-  "patio": "no",
-  "reservations": "walkin"
- },
- {
-  "id": "way/688740964",
-  "name": "Evelyn’s Soul Food",
-  "type": "restaurant",
-  "addr": "6 East 15th Street",
-  "lat": 39.74928,
-  "lon": -75.544563,
-  "m": 1919,
-  "happyHour": {
-   "days": [
-    "mo",
-    "tu",
-    "we",
-    "th"
-   ],
-   "start": "15:00",
-   "end": "18:00",
-   "deal": "$6 cocktails"
-  },
-  "note": "Soul food on Maryland Avenue, open from 8am.",
-  "band": "$",
-  "conf": "web",
-  "brunch": {
-   "days": [
-    "sa",
-    "su"
-   ],
-   "start": "11:00",
-   "end": "15:00"
-  },
-  "osmEdited": "2026-03-20",
-  "osmVersion": 3,
-  "source": "OpenStreetMap",
-  "osmAgeDays": 252,
-  "osmStale": false,
-  "instagram": "evelynssoulfood",
-  "sample": true,
-  "reservations": "books",
-  "reservationUrl": "https://resy.com/cities/wilmington-de?query=Evelyn%E2%80%99s+Soul+Food"
- },
- {
-  "id": "way/368223193",
-  "name": "Cavanaugh's Restaurant",
-  "type": "restaurant",
-  "hours": "Mo-Th 11:00-15:00; Fr 11:00-14:00; Sa-Su off",
-  "addr": "703 North Market Street",
-  "website": "https://www.cavanaughswilmington.com",
-  "phone": "+1 302-656-4067",
-  "lat": 39.742908,
-  "lon": -75.549985,
-  "m": 1924,
-  "note": "Downtown lunch room, weekdays only.",
-  "band": "$$",
-  "conf": "web",
-  "osmEdited": "2023-04-01",
-  "osmVersion": 5,
-  "source": "OpenStreetMap",
-  "osmAgeDays": 1337,
-  "osmStale": true,
+  "source": "compiled from Foursquare OS Places + Overture Maps",
   "status": "open",
-  "statusNote": "Open, and OpenStreetMap has the hours right: it is a weekday lunch place (Mon-Thu 11am-3pm, Fri 11am-2pm, closed weekends), not a late-night spot.",
-  "statusSource": "cavanaughswilmington.com",
-  "instagram": "cavanaughsrestaurant",
-  "sample": true,
-  "patio": "yes",
-  "reservations": "books",
-  "reservationUrl": "https://resy.com/cities/wilmington-de?query=Cavanaugh%27s+Restaurant"
+  "statusNote": "open — checked 2026-12-03",
+  "statusSource": "https://www.facebook.com/SoutheastKitchen/",
+  "sample": false,
+  "m": 50
  },
  {
-  "id": "way/368223181",
-  "name": "Dunkin'",
-  "type": "fast_food",
-  "cuisines": [
-   "donut",
-   "coffee_shop"
-  ],
-  "hours": "Mo-Fr 04:30-19:00; Sa-Su 05:00-18:00",
-  "addr": "701 North Market Street",
-  "website": "https://locations.dunkindonuts.com/en/de/wilmington/701-n-market-st/357571",
-  "phone": "+1 302-481-6225",
-  "lat": 39.742855,
-  "lon": -75.550019,
-  "m": 1926,
-  "note": "Coffee and donuts.",
-  "band": "$",
-  "conf": "typ",
-  "osmEdited": "2025-11-22",
-  "osmVersion": 4,
-  "source": "OpenStreetMap",
-  "osmAgeDays": 370,
-  "osmStale": false,
-  "instagram": "dunkin",
-  "sample": true,
-  "reservations": "walkin"
- },
- {
-  "id": "node/5154194254",
-  "name": "Starbucks",
-  "type": "cafe",
-  "cuisines": [
-   "coffee_shop"
-  ],
-  "hours": "Mo-Sa 07:00-17:00; Su 08:00-14:00",
-  "addr": "627 Market Street",
-  "website": "https://www.starbucks.com/store-locator/store/1015974/n-market-st-w-7th-st-627-market-st-wilmington-de-19801-us",
-  "phone": "+1 302-295-8310",
-  "lat": 39.742621,
-  "lon": -75.55001,
-  "m": 1945,
-  "note": "Chain coffee.",
-  "band": "$",
-  "conf": "typ",
-  "brunch": {
-   "days": [
-    "sa",
-    "su"
-   ],
-   "start": "10:00",
-   "end": "15:00"
-  },
-  "osmEdited": "2024-05-10",
-  "osmVersion": 4,
-  "source": "OpenStreetMap",
-  "osmAgeDays": 931,
-  "osmStale": true,
-  "instagram": "starbucks",
-  "sample": true,
-  "patio": "sidewalk",
-  "reservations": "walkin"
- },
- {
-  "id": "node/13892108668",
-  "name": "Books Coffee",
-  "type": "cafe",
-  "cuisines": [
-   "coffee_shop"
-  ],
-  "lat": 39.742196,
-  "lon": -75.550631,
-  "m": 1945,
-  "note": "Coffee shop.",
-  "band": "$",
-  "conf": "typ",
-  "osmEdited": "2026-05-28",
-  "osmVersion": 1,
-  "source": "OpenStreetMap",
-  "osmAgeDays": 183,
-  "osmStale": false,
-  "instagram": "bookscoffee",
-  "sample": true,
-  "patio": "sidewalk",
-  "reservations": "walkin"
- },
- {
-  "id": "node/7298149886",
-  "name": "bardea food & drink",
+  "id": "tsq/the-post",
+  "name": "The Post",
   "type": "restaurant",
-  "cuisines": [
-   "italian",
-   "tapas"
-  ],
-  "hours": "Mo-Th 17:00-21:00; Fr-Sa 17:00-23:00; Su off",
-  "addr": "620 North Market Street",
-  "website": "https://bardeawilmington.com/",
-  "phone": "+1 302-426-2069",
-  "lat": 39.742502,
-  "lon": -75.549742,
-  "m": 1971,
-  "happyHour": {
-   "days": [
-    "tu",
-    "we",
-    "th",
-    "fr"
-   ],
-   "start": "15:00",
-   "end": "18:00",
-   "deal": "Half-price wine by the glass"
-  },
-  "note": "Italian small plates downtown. Appetisers $16-24.",
-  "band": "$$$",
-  "conf": "menu",
-  "signature": {
-   "dish": "Beef tartare",
-   "detail": "small plates from $16"
-  },
-  "brunch": {
-   "days": [
-    "su"
-   ],
-   "start": "09:00",
-   "end": "13:00"
-  },
-  "osmEdited": "2026-05-08",
-  "osmVersion": 3,
-  "source": "OpenStreetMap",
-  "osmAgeDays": 203,
-  "osmStale": false,
-  "instagram": "bardeafoodanddrink",
-  "sample": true,
-  "patio": "yes",
-  "reservations": "books",
-  "reservationUrl": "https://resy.com/cities/wilmington-de?query=bardea+food+%26+drink",
-  "events": [
-   {
-    "title": "Wine tasting",
-    "days": [
-     "we"
-    ],
-    "start": "18:00",
-    "end": "20:00"
-   }
-  ]
+  "lat": 39.758634,
+  "lon": -75.562921,
+  "source": "compiled from Foursquare OS Places + Overture Maps",
+  "status": "open",
+  "statusNote": "open — checked 2026-12-03",
+  "statusSource": "https://www.post1715.com/",
+  "sample": false,
+  "m": 38
  },
  {
-  "id": "node/11519944686",
-  "name": "The Quoin Restaurant",
-  "type": "restaurant",
+  "id": "tsq/trolley-square-oyster-house",
+  "name": "Trolley Square Oyster House",
+  "type": "bar",
   "cuisines": [
-   "italian",
-   "french"
+   "seafood",
+   "bar"
   ],
-  "hours": "Tu-Fr 11:30-14:00,17:00-21:30; Sa 17:00-21:30; Su 10:00-14:00,16:00-21:00",
-  "addr": "519 North Market Street",
-  "website": "https://www.thequoinhotel.com/",
-  "phone": "+1 302-446-5600",
-  "lat": 39.741891,
-  "lon": -75.550533,
-  "m": 1976,
-  "happyHour": {
-   "days": [
-    "tu",
-    "we",
-    "th",
-    "fr"
-   ],
-   "start": "15:00",
-   "end": "18:00",
-   "deal": "$6 cocktails"
-  },
-  "note": "Wood-fired Northern Italian in the Quoin Hotel. Lunch plates $14-18.",
-  "band": "$$$",
-  "conf": "menu",
-  "signature": {
-   "dish": "Burrata",
-   "detail": "lunch $18"
-  },
-  "brunch": {
-   "days": [
-    "su"
-   ],
-   "start": "09:00",
-   "end": "13:00"
-  },
-  "osmEdited": "2024-06-25",
-  "osmVersion": 4,
-  "source": "OpenStreetMap",
-  "osmAgeDays": 885,
-  "osmStale": true,
-  "instagram": "thequoinrestaurant",
-  "sample": true,
-  "patio": "yes",
-  "reservations": "books",
-  "reservationUrl": "https://resy.com/cities/wilmington-de?query=The+Quoin+Restaurant"
+  "addr": "1707 Delaware Ave, Wilmington, DE 19806",
+  "website": "https://trolleysquareoysterhouse.com/",
+  "phone": "302.384.7310",
+  "lat": 39.7584336,
+  "lon": -75.5628322,
+  "source": "Source: https://trolleysquareoysterhouse.com/contact-us-for-more-information/ (own site). Happy Hour Mon-Fri 4pm-6pm.",
+  "status": "open",
+  "statusNote": "open — checked 2026-12-03",
+  "statusSource": "https://www.instagram.com/trolleysquareoysterhouse/",
+  "sample": false,
+  "note": "Hours (from the venue’s own site, not yet machine-converted): Monday-Friday 4pm-1am; Saturday 12pm-1am; Sunday 12pm-10pm",
+  "m": 88
  },
  {
-  "id": "node/11519944687",
-  "name": "Bardea Steak",
-  "type": "restaurant",
+  "id": "tsq/trolley-tap-house",
+  "name": "Trolley Tap House",
+  "type": "bar",
   "cuisines": [
-   "american",
-   "steak_house"
+   "bar"
   ],
-  "hours": "Tu-Th 17:00-22:00; Fr-Sa 17:00-24:00",
-  "addr": "608 North Market Street",
-  "website": "https://www.bardeasteak.com/",
-  "phone": "+1-302-550-9600",
-  "lat": 39.742207,
-  "lon": -75.549883,
-  "m": 1986,
-  "happyHour": {
-   "days": [
-    "mo",
-    "tu",
-    "we",
-    "th"
-   ],
-   "start": "16:00",
-   "end": "18:00",
-   "deal": "Half-price drafts"
-  },
-  "note": "Named #49 best steakhouse in North America, 2025. Premium steaks.",
-  "band": "$$$$",
-  "conf": "web",
-  "signature": {
-   "dish": "Premium steaks",
-   "detail": "Top 50 in North America, 2025"
-  },
-  "osmEdited": "2024-06-25",
-  "osmVersion": 4,
-  "source": "OpenStreetMap",
-  "osmAgeDays": 885,
-  "osmStale": true,
-  "instagram": "bardeasteak",
-  "sample": true,
-  "patio": "yes",
-  "reservations": "books",
-  "reservationUrl": "https://resy.com/cities/wilmington-de?query=Bardea+Steak"
+  "addr": "1616 Delaware Ave, Wilmington, DE 19806",
+  "website": "https://trolleytaphouse.com/",
+  "phone": "302-652-2255",
+  "lat": 39.7572481,
+  "lon": -75.5617947,
+  "source": "Source: https://trolleytaphouse.com/ (address/phone confirmed on site footer).",
+  "status": "open",
+  "statusNote": "open — checked 2026-12-03",
+  "statusSource": "https://www.delawareonline.com/story/entertainment/2026/11/24/catherine-rooneys-trolley-tap-house-among-best-in-us-for-thanksgiving-eve-bars/92590183007/",
+  "sample": false,
+  "note": "Hours (from the venue’s own site, not yet machine-converted): Monday-Saturday 3:00pm-1:00am; Sunday 12:00pm-1:00am.",
+  "m": 88
  }
 ]
