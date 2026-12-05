@@ -21,3 +21,11 @@ tools/drafts/
 # Generated worksheets. Both are rebuilt by tools/*.py — they are not source, and on a
 # Pages repo a committed xlsx is a publicly downloadable xlsx.
 tsq-*.xlsx
+
+# Process core dumps. A headless-chromium crash dumped seven 28 MB memory images
+# into this directory and they were swept into a commit by `git add`. Core dumps are
+# raw process memory and can carry credentials and environment variables - these ones
+# leaked a live API key into a public repo. Never let them back in.
+core
+core.[0-9]*
+*.core
