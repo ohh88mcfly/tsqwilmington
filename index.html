@@ -391,7 +391,7 @@ a.rate:hover{text-decoration:underline; text-underline-offset:3px}
     <div class="act">
       <a id="sMaps" target="_blank" rel="noreferrer"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 14.3C8 14.3 3.7 9.6 3.7 6.7a4.3 4.3 0 1 1 8.6 0c0 2.9-4.3 7.6-4.3 7.6Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><circle cx="8" cy="6.7" r="1.6" stroke="currentColor" stroke-width="1.5"/></svg>Google Maps</a>
       <a id="sTap" class="tap" target="_blank" rel="noreferrer" hidden
-         aria-label="What&rsquo;s on tap, on Untappd"><span class="emj" aria-hidden="true">🍺</span>What&rsquo;s on tap</a>
+         aria-label="Untappd, this venue&rsquo;s page"><span class="emj" aria-hidden="true">🍺</span>Untappd</a>
     </div>
     <div class="minimap" id="mini"></div>
     <p class="lat" id="sLat"></p>
@@ -1059,7 +1059,7 @@ function openSheet(id){
   // Pre-fill the venue name so a correction arrives already identified.
   document.getElementById('sReport').href =
     mailto('Correction: ' + v.name, 'What is wrong or out of date?\n\n');
-  // "What's on tap" only exists for venues that actually keep an Untappd page.
+  // The Untappd link only exists for venues that actually keep an Untappd page.
   const tap = document.getElementById('sTap');
   if(v.untappd){ tap.hidden = false; tap.href = v.untappd; }
   else { tap.hidden = true; tap.removeAttribute('href'); }
@@ -1334,7 +1334,7 @@ document.getElementById('qClear').addEventListener('click', () => {
 });
 
 if(hashToView() === 'map') loadLeaflet();     // start the CDN trip in parallel
-fetch('venues.json?v=23').then(r => r.json()).then(data => {
+fetch('venues.json?v=24').then(r => r.json()).then(data => {
   // OpenStreetMap does not retire closed businesses, so a record existing is not
   // evidence a place is still trading. Anything confirmed closed is pulled out
   // rather than shown as if it were open.
