@@ -261,6 +261,26 @@
   "m": 25
  },
  {
+  "id": "tsq/karmas-korner",
+  "name": "KARMA's korner",
+  "type": "cafe",
+  "cuisines": [
+   "coffee",
+   "ice cream"
+  ],
+  "addr": "1836 Lovering Ave, Wilmington, DE 19806",
+  "phone": "(302) 274-2161",
+  "lat": 39.761564,
+  "lon": -75.561436,
+  "instagram": "karmas.korner",
+  "hours": "Mo-Th 06:00-20:00; Fr-Sa 08:00-21:00; Su 08:00-20:00",
+  "source": "Address, phone and hours as entered in tsq-venues-2026-12-03.xlsx. The 1836 Lovering Ave address is also what local press coverage and the shop's own Instagram bio give (retrieved 2026-12-09); the hours themselves were not re-checked against the shop, and one opening-period news piece listed Thursday-Sunday only, so the wide range is worth confirming. No website: karmas-korner.com resolves to a Wix \"ConnectYourDomain\" error page, i.e. the domain is registered but not attached to a site.",
+  "status": "open",
+  "statusNote": "open — as entered in the venue sheet 2026-12-03",
+  "sample": false,
+  "m": 88
+ },
+ {
   "id": "tsq/kelly-s-logan-house",
   "name": "Kelly's Logan House",
   "type": "restaurant",
@@ -294,6 +314,22 @@
   "sample": false,
   "note": "Hours (from the venue’s own site, not yet machine-converted): Mon: 11:00 AM-12:00 AM; Tue: 11:00 AM-12:00 AM; Wed: 11:00 AM-12:00 AM; Thu: 11:00 AM-12:00 AM; Fri: 11:00 AM-12:00 AM; Sat: 10:00 AM-2:00 PM brunch, 2:00 PM-12:00 AM dinner; Sun: 10:00 AM-2:00 PM brunch, 2:00 PM-12:00 AM dinner",
   "m": 62
+ },
+ {
+  "id": "tsq/moro-bistro",
+  "name": "Moro Bistro",
+  "type": "restaurant",
+  "cuisines": [
+   "american"
+  ],
+  "addr": "2000 Pennsylvania Ave, Wilmington, DE 19806",
+  "lat": 39.756336,
+  "lon": -75.569061,
+  "source": "Address as entered in tsq-venues-2026-12-03.xlsx; 2000 Pennsylvania Ave (the old Brandywine Brewing space) is corroborated by Yelp, Resy and local coverage of its reopening (retrieved 2026-12-09). No phone, website, hours or Instagram were entered in the sheet, so none are recorded here — Yelp lists (302) 476-8126 and Mon/Tue closed, but that is unverified aggregator data.",
+  "status": "open",
+  "statusNote": "open — as entered in the venue sheet 2026-12-03",
+  "sample": false,
+  "m": 88
  },
  {
   "id": "tsq/opa-opa",
