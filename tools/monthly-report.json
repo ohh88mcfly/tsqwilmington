@@ -1,0 +1,118 @@
+{
+ "date": "2026-12-09",
+ "geofence_corners": 5,
+ "venues_total": 29,
+ "open_checked": 25,
+ "findings": [],
+ "new_venues": [],
+ "new_suppressed_known_closed": 2,
+ "os_unavailable": false,
+ "browser": {
+  "attempted": 5,
+  "read": 4,
+  "note": "browser fallback re-tried 5 blocked venue(s), read 4"
+ },
+ "recheck": {
+  "tsq/anejo-mexican-grill-tequila-bar": {
+   "verdict": "unverified",
+   "reason": "Instagram shows a login wall to anonymous fetches"
+  },
+  "tsq/angelo-s-luncheonette": {
+   "verdict": "ok",
+   "reason": "page reachable, no closure signal"
+  },
+  "tsq/brew-ha-ha": {
+   "verdict": "ok",
+   "reason": "page reachable, no closure signal"
+  },
+  "tsq/catherine-rooney-s": {
+   "verdict": "ok",
+   "reason": "page reachable, no closure signal"
+  },
+  "tsq/columbus-inn": {
+   "verdict": "ok",
+   "reason": "page reachable, no closure signal"
+  },
+  "tsq/crow-bar": {
+   "verdict": "ok",
+   "reason": "page reachable, no closure signal"
+  },
+  "tsq/el-diablo-burritos-trolley-square": {
+   "verdict": "ok",
+   "reason": "page reachable, no closure signal"
+  },
+  "tsq/gaudiello-s-italian-hoagies": {
+   "verdict": "unverified",
+   "reason": "Instagram shows a login wall to anonymous fetches"
+  },
+  "tsq/gianni-s-pizza": {
+   "verdict": "ok",
+   "reason": "page reachable, no closure signal"
+  },
+  "tsq/goobers-diner": {
+   "verdict": "ok",
+   "reason": "page reachable, no closure signal"
+  },
+  "tsq/good-vibes-nutrition-wilmington-delaware": {
+   "verdict": "unverified",
+   "reason": "Instagram shows a login wall to anonymous fetches"
+  },
+  "tsq/hong-kong-chinese-food": {
+   "verdict": "ok",
+   "reason": "page reachable, no closure signal"
+  },
+  "tsq/hummingbird-to-mars": {
+   "verdict": "ok",
+   "reason": "page reachable, no closure signal"
+  },
+  "tsq/kelly-s-logan-house": {
+   "verdict": "ok",
+   "reason": "page reachable, no closure signal"
+  },
+  "tsq/kid-shelleen-s-charcoal-house-saloon": {
+   "verdict": "ok",
+   "reason": "page reachable, no closure signal"
+  },
+  "tsq/opa-opa": {
+   "verdict": "ok",
+   "reason": "page reachable, no closure signal"
+  },
+  "tsq/piccolina-toscana": {
+   "verdict": "ok",
+   "reason": "page reachable, no closure signal"
+  },
+  "tsq/pinji-s-cafe-smoothies-sandwiches": {
+   "verdict": "unverified",
+   "reason": "Instagram shows a login wall to anonymous fetches"
+  },
+  "tsq/poke-bowl": {
+   "verdict": "unverified",
+   "reason": "browser hit a challenge wall (no readable page text)"
+  },
+  "tsq/santa-fe-mexican-grill": {
+   "verdict": "ok",
+   "reason": "page reachable, no closure signal"
+  },
+  "tsq/skratch-bar-kitchen": {
+   "verdict": "ok",
+   "reason": "page reachable, no closure signal"
+  },
+  "tsq/southeast-kitchen": {
+   "verdict": "unverified",
+   "reason": "page too thin to judge (33 chars)"
+  },
+  "tsq/the-post": {
+   "verdict": "ok",
+   "reason": "page reachable, no closure signal"
+  },
+  "tsq/trolley-square-oyster-house": {
+   "verdict": "unverified",
+   "reason": "Instagram shows a login wall to anonymous fetches"
+  },
+  "tsq/trolley-tap-house": {
+   "verdict": "ok",
+   "reason": "page reachable, no closure signal"
+  }
+ },
+ "summary": "Trolley Square venue watch — 2026-12-09\n\nCLOSED / NEEDS ATTENTION (0)\nNo closures detected.\n\nPOSSIBLE NEW VENUES (0)\nNo new venues found.\n  (2 OSM hit(s) suppressed: already recorded closed)\n\nCOULD NOT VERIFY (7 — status left unchanged, no action)\n  • Instagram shows a login wall to anonymous fetches: Anejo Mexican Grill & Tequila Bar, Gaudiello's Italian Hoagies, Good Vibes Nutrition - Wilmington Delaware, Pinji's Cafe - Smoothies & Sandwiches, Trolley Square Oyster House\n  • browser hit a challenge wall (no readable page text): Poke Bowl\n  • page too thin to judge (33 chars): SouthEast Kitchen\n  (browser fallback re-tried 5 blocked venue(s), read 4)\n\nopen venues: 25 · re-verified: 18 · flagged: 0 · unverified: 7\n"
+}
