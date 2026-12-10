@@ -19,8 +19,12 @@ draft-*.json
 tools/drafts/
 
 # Generated worksheets. Both are rebuilt by tools/*.py — they are not source, and on a
-# Pages repo a committed xlsx is a publicly downloadable xlsx.
-tsq-*.xlsx
+# Pages repo a committed xlsx is a publicly downloadable xlsx. No spreadsheet belongs
+# in this repo at all; the working sheet lives on disk and is imported via
+# tools/venue-sheet.py. (tsq-venues-2026-12-03.xlsx was tracked before this rule and
+# stayed published until it was removed.)
+*.xlsx
+*.xls
 
 # Process core dumps. A headless-chromium crash dumped seven 28 MB memory images
 # into this directory and they were swept into a commit by `git add`. Core dumps are
