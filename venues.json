@@ -2,7 +2,7 @@
  {
   "id": "tsq/anejo-mexican-grill-tequila-bar",
   "name": "Anejo Mexican Grill & Tequila Bar",
-  "type": "bar",
+  "type": "restaurant",
   "phone": "(302) 655-5080",
   "lat": 39.75864,
   "lon": -75.563007,
@@ -11,7 +11,28 @@
   "statusNote": "open — checked 2026-12-03",
   "statusSource": "https://www.instagram.com/anejotequilabar/",
   "sample": false,
-  "m": 50
+  "m": 50,
+  "cuisines": [
+   "mexican",
+   "bar"
+  ],
+  "note": "100+ tequilas. Late night scene.",
+  "addr": "1717 Delaware Ave #1, Wilmington, DE 19806",
+  "website": "http://www.anejode.com/",
+  "instagram": "anejotequilabar",
+  "hours": "Mo-Fr 16:00-01:00; Sa-Su 12:00-01:00",
+  "happyHour": {
+   "days": [
+    "Mo",
+    "tu",
+    "we",
+    "th",
+    "fr"
+   ],
+   "start": "16:00",
+   "end": "19:00"
+  },
+  "untappd": "https://untappd.com/v/anejo-mexican-grill-and-tequila-bar/124717"
  },
  {
   "id": "tsq/angelo-s-luncheonette",
@@ -30,8 +51,9 @@
   "statusNote": "open — checked 2026-12-03",
   "statusSource": "https://www.zillow.com/homedetails/1722-N-Scott-St-Wilmington-DE-19806/464379304_zpid/",
   "sample": false,
-  "note": "Hours (from the venue’s own site, not yet machine-converted): Monday-Friday 7:00am-2:00pm; Saturday-Sunday closed",
-  "m": 88
+  "note": "Get it before it's gone =/ Fantasic old school breakfast spot. Pay in cash if you can.",
+  "m": 88,
+  "hours": "Mo-Fr 07:00-14:00"
  },
  {
   "id": "tsq/brew-ha-ha",
@@ -45,12 +67,19 @@
   "statusNote": "open — checked 2026-12-03",
   "statusSource": "https://www.brewhaha.com/brewlocations/",
   "sample": false,
-  "m": 50
+  "m": 50,
+  "cuisines": [
+   "coffee"
+  ],
+  "addr": "1400 N Dupont St, Wilmington, DE 19806",
+  "website": "https://www.brewhaha.com/",
+  "instagram": "brewhahacafe",
+  "hours": "Mo-Fr 06:30-17:00; Sa-Sun 07:00-17:00"
  },
  {
   "id": "tsq/catherine-rooney-s",
   "name": "Catherine Rooney's",
-  "type": "bar",
+  "type": "restaurant",
   "cuisines": [
    "bar",
    "irish"
@@ -65,15 +94,39 @@
   "statusNote": "open — checked 2026-12-03",
   "statusSource": "https://www.delawareonline.com/story/entertainment/2026/11/24/catherine-rooneys-trolley-tap-house-among-best-in-us-for-thanksgiving-eve-bars/92590183007/",
   "sample": false,
-  "note": "Hours (from the venue’s own site, not yet machine-converted): Monday-Friday 11am-1am; Saturday-Sunday 10am-1am",
-  "m": 88
+  "note": "Brick-walled Irish pub with traditional fare & regular live music as well as a patio.",
+  "m": 88,
+  "instagram": "catherinerooneys",
+  "hours": "Mo-Fr 11:00-01:00; Sa-Sun 10:00-01:00",
+  "happyHour": {
+   "days": [
+    "Mo",
+    "tu",
+    "we",
+    "th",
+    "fr"
+   ],
+   "start": "15:00",
+   "end": "18:00",
+   "deal": "Discounted drinks & apps"
+  },
+  "brunch": {
+   "days": [
+    "Sa",
+    "Su"
+   ],
+   "start": "10:00",
+   "end": "14:00"
+  },
+  "untappd": "https://untappd.com/v/catherine-rooney-s/38490"
  },
  {
   "id": "tsq/columbus-inn",
   "name": "Columbus Inn",
   "type": "restaurant",
   "cuisines": [
-   "american"
+   "american",
+   "bar"
   ],
   "addr": "2216 Pennsylvania Ave, Wilmington, DE 19806",
   "website": "https://columbusinn.net/",
@@ -85,13 +138,34 @@
   "statusNote": "open — checked 2026-12-03",
   "statusSource": "https://www.opentable.com/columbus-inn",
   "sample": false,
-  "note": "Hours (from the venue’s own site, not yet machine-converted): Mon: 4:30 PM-9:00 PM; Tue: 4:30 PM-9:00 PM; Wed: 4:30 PM-9:00 PM; Thu: 4:30 PM-9:00 PM; Fri: 4:30 PM-9:00 PM; Sat: 4:30 PM-9:00 PM; Sun: 10:00 AM-2:00 PM (Sunday Brunch). Happy hour and lunch menus referenced separately.",
-  "m": 88
+  "m": 88,
+  "instagram": "columbusinn",
+  "hours": "Mo-Sa 16:30-21:00; Su 10:00-14:00",
+  "happyHour": {
+   "days": [
+    "Mo",
+    "tu",
+    "we",
+    "th",
+    "fr",
+    "sa"
+   ],
+   "start": "16:30",
+   "end": "17:30"
+  },
+  "brunch": {
+   "days": [
+    "Su"
+   ],
+   "start": "10:00",
+   "end": "14:00"
+  },
+  "untappd": "https://untappd.com/v/columbus-inn/8140"
  },
  {
   "id": "tsq/crow-bar",
   "name": "Crow Bar",
-  "type": "bar",
+  "type": "restaurant",
   "phone": "+1 302-482-1241",
   "lat": 39.758552,
   "lon": -75.562808,
@@ -100,25 +174,50 @@
   "statusNote": "open — checked 2026-12-03",
   "statusSource": "https://www.crowbarwilmington.com/",
   "sample": false,
-  "m": 50
+  "m": 50,
+  "cuisines": [
+   "bar",
+   "american"
+  ],
+  "addr": "1711 Delaware Ave, Wilmington, DE 19806",
+  "website": "https://www.crowbarwilmington.com/",
+  "instagram": "crowbar_trolleysquare",
+  "hours": "We-Th 17:00-22:00; Fr-Sa 17:00-00:00",
+  "happyHour": {
+   "days": [
+    "we",
+    "th",
+    "fr"
+   ],
+   "start": "17:00",
+   "end": "19:00"
+  },
+  "untappd": "https://untappd.com/v/crow-bar/9610594"
  },
  {
   "id": "tsq/dunkin-donuts",
   "name": "Dunkin' Donuts",
-  "type": "restaurant",
+  "type": "fast_food",
   "phone": "+1 302-778-2168",
   "lat": 39.75602,
   "lon": -75.567123,
   "source": "compiled from Foursquare OS Places + Overture Maps",
-  "status": "unknown",
+  "status": "open",
   "statusNote": "unknown — checked 2026-12-03",
   "sample": false,
-  "m": 50
+  "m": 50,
+  "cuisines": [
+   "donuts"
+  ],
+  "addr": "1901 Pennsylvania Ave, Wilmington, DE 19806",
+  "website": "https://www.dunkindonuts.com/locations/",
+  "instagram": "dunkin",
+  "hours": "Mo-Su 05:00-20:00"
  },
  {
   "id": "tsq/el-diablo-burritos-trolley-square",
   "name": "El Diablo Burritos Trolley Square",
-  "type": "restaurant",
+  "type": "fast_food",
   "phone": "+1-302-220-7911",
   "lat": 39.757531,
   "lon": -75.561393,
@@ -127,7 +226,15 @@
   "statusNote": "open — checked 2026-12-03",
   "statusSource": "https://www.eldiabloburritos.com/visit",
   "sample": false,
-  "m": 50
+  "m": 50,
+  "cuisines": [
+   "mexican"
+  ],
+  "note": "Build your own bowls and burrittos. Better than the national chains.",
+  "addr": "13 Trolley Square, Wilmington, DE 19806",
+  "website": "http://eldiabloburritos.com/",
+  "instagram": "eldiabloburritos",
+  "hours": "Mo-Su 11:00-21:00"
  },
  {
   "id": "tsq/gaudiello-s-italian-hoagies",
@@ -147,8 +254,10 @@
   "statusNote": "open — checked 2026-12-03",
   "statusSource": "https://www.instagram.com/p/DaTwbezDRJc/",
   "sample": false,
-  "note": "Hours (from the venue’s own site, not yet machine-converted): Monday-Saturday 11:00am-7:00pm; closed Sunday.",
-  "m": 88
+  "note": "Best. Sandwchies. In. Trolley. Avoid the lunch rush and order early / after.",
+  "m": 88,
+  "instagram": "gaudiellostrolleysquare",
+  "hours": "Mo-Sa 11:00-19:00"
  },
  {
   "id": "tsq/gianni-s-pizza",
@@ -162,7 +271,18 @@
   "statusNote": "open — checked 2026-12-03",
   "statusSource": "https://giannispizzatrolleysquare.com/",
   "sample": false,
-  "m": 50
+  "m": 50,
+  "cuisines": [
+   "pizza",
+   "bar",
+   "italian"
+  ],
+  "note": "By the slice or by the pie. Solid selection. Order direct to avoid the app fees.",
+  "addr": "1600 Delaware Ave, Wilmington, DE 19806",
+  "website": "https://giannispizzatrolleysquare.com/",
+  "instagram": "giannis_pizza_trolleysq",
+  "hours": "Mo-Sa 10:00-22:00; Su 11:00-22:00",
+  "untappd": "https://untappd.com/v/gianni-s-pizza/1543856"
  },
  {
   "id": "tsq/goobers-diner",
@@ -179,16 +299,18 @@
   "lon": -75.5670911,
   "source": "Source: https://goobersdiner-de.com/ (own site, SpotHopper-powered). Address/phone in site footer; hours shown in site HOURS section.",
   "status": "open",
-  "statusNote": "open — checked 2026-12-09",
-  "statusSource": "https://goobersdiner-de.com/",
+  "statusNote": "open — checked 2026-12-03",
+  "statusSource": "https://10best.usatoday.com/awards/goobers-diner-and-garage-wilmington/",
   "sample": false,
-  "note": "Hours (from the venue’s own site, not yet machine-converted): Sunday-Wednesday 7am-2:30pm; Thursday-Saturday 7am-8:30pm",
-  "m": 88
+  "m": 88,
+  "instagram": "goobersdinerwilmington",
+  "hours": "Su-We 07:00-14:30; Th-Sa 07:00-20:30",
+  "untappd": "https://untappd.com/v/goobers-diner/10411870"
  },
  {
   "id": "tsq/good-vibes-nutrition-wilmington-delaware",
-  "name": "Good Vibes Nutrition - Wilmington Delaware",
-  "type": "restaurant",
+  "name": "Good Vibes Nutrition",
+  "type": "cafe",
   "phone": "(302) 888-4511",
   "lat": 39.757919,
   "lon": -75.561291,
@@ -197,7 +319,15 @@
   "statusNote": "open — checked 2026-12-03",
   "statusSource": "https://www.instagram.com/p/DaO9K0hKYBy/",
   "sample": false,
-  "m": 50
+  "m": 50,
+  "cuisines": [
+   "smoothies"
+  ],
+  "note": "Smoothie & Juice Bar",
+  "addr": "25a Trolley Square, Wilmington, DE 19806",
+  "website": "https://lindawalto.herbalife.com/en-us/u",
+  "instagram": "goodvibesnutrition24",
+  "hours": "Mo-Fr 07:00-15:00; Sa 09:00-14:00"
  },
  {
   "id": "tsq/grotto-pizza",
@@ -207,28 +337,57 @@
   "lat": 39.755946,
   "lon": -75.566491,
   "source": "compiled from Foursquare OS Places + Overture Maps",
-  "status": "unknown",
+  "status": "open",
   "statusNote": "unknown — checked 2026-12-03",
   "sample": false,
-  "m": 50
+  "m": 50,
+  "cuisines": [
+   "pizza",
+   "bar"
+  ],
+  "note": "Home of the big beer!",
+  "addr": "1819 Pennsylvania Ave, Wilmington, DE 19806",
+  "website": "https://www.grottopizza.com/locations/pennsylvania-avenue/",
+  "instagram": "grotto.pizza",
+  "hours": "Mo-Su 11:00-01:00",
+  "happyHour": {
+   "days": [
+    "Mo",
+    "tu",
+    "we",
+    "th",
+    "fr"
+   ],
+   "start": "16:00",
+   "end": "19:00",
+   "deal": "Discounted drinks and slices"
+  },
+  "untappd": "https://untappd.com/v/grotto-pizza/160274"
  },
  {
   "id": "tsq/hayworth-finch-caf",
-  "name": "Hayworth & Finch Café",
-  "type": "cafe",
+  "name": "Hayworth & Finch",
+  "type": "restaurant",
   "phone": "(302) 510-6194",
   "lat": 39.757607,
   "lon": -75.56155,
   "source": "compiled from Foursquare OS Places + Overture Maps",
-  "status": "unknown",
+  "status": "open",
   "statusNote": "unknown — checked 2026-12-03",
   "sample": false,
-  "m": 50
+  "m": 50,
+  "cuisines": [
+   "american"
+  ],
+  "addr": "11A Trolley Square, Wilmington, DE 19806",
+  "website": "https://www.hayworthandfinch.com/menu",
+  "instagram": "hayworth_and_finch",
+  "hours": "Mo-Su 11:00-21:00"
  },
  {
   "id": "tsq/hong-kong-chinese-food",
   "name": "Hong Kong Chinese Food",
-  "type": "restaurant",
+  "type": "fast_food",
   "cuisines": [
    "chinese"
   ],
@@ -242,23 +401,32 @@
   "statusNote": "open — checked 2026-12-03",
   "statusSource": "https://www.doordash.com/store/hong-kong-wilmington-27724607/",
   "sample": false,
-  "note": "Hours (from the venue’s own site, not yet machine-converted): Monday 11:00am-9:30pm; Tuesday closed; Wednesday 11:00am-9:30pm; Thursday 11:00am-9:30pm; Friday 11:00am-10:00pm; Saturday 11:00am-10:00pm; Sunday 12:00pm-9:30pm.",
-  "m": 88
+  "m": 88,
+  "hours": "Mo 11:00-21:30;We-Th 11:00-21:30; Fr-Sa 11:00-22:00; Su 12:00-21:30"
  },
  {
   "id": "tsq/hummingbird-to-mars",
   "name": "Hummingbird to Mars",
   "type": "restaurant",
-  "addr": "1616 Delaware Ave (upstairs, above Catherine Rooney's), Trolley Square, Wilmington, DE 19806",
+  "addr": "1616 Delaware Ave, Wilmington, DE 19806",
   "phone": "(302) 407-5971",
-  "lat": 39.7572855,
-  "lon": -75.5617931,
+  "lat": 39.757671,
+  "lon": -75.562408,
   "source": "No official website on its own domain was found. A speakeasy operated by Catherine Rooney's and located above it at 1616 Delaware Ave, Trolley Square, Wilmington, DE 19806; it is only described on the",
   "status": "open",
   "statusNote": "open — checked 2026-12-03",
   "statusSource": "https://catherinerooneys.com/hummingbird-to-mars/",
   "sample": false,
-  "m": 25
+  "m": 25,
+  "cuisines": [
+   "speakeasy",
+   "bar"
+  ],
+  "note": "Go to the back door with a gold hummingbird & ring the bell.",
+  "website": "https://catherinerooneys.com/hummingbird-to-mars/",
+  "instagram": "h2mars",
+  "hours": "Th-Sa 17:00-01:00",
+  "untappd": "https://untappd.com/v/hummingbird-to-mars/229482"
  },
  {
   "id": "tsq/karmas-korner",
@@ -266,19 +434,20 @@
   "type": "cafe",
   "cuisines": [
    "coffee",
-   "ice cream"
+   "ice cream",
+   "sandwiches"
   ],
   "addr": "1836 Lovering Ave, Wilmington, DE 19806",
-  "phone": "(302) 274-2161",
+  "phone": 13022742161,
   "lat": 39.761564,
   "lon": -75.561436,
   "instagram": "karmas.korner",
-  "hours": "Mo-Th 06:00-20:00; Fr-Sa 08:00-21:00; Su 08:00-20:00",
+  "hours": "Mo-Th 06:00-20:00; Fr 06:00-21:00; Sa 08:00-21:00; Su 08:00-20:00",
   "source": "Address, phone and hours as entered in tsq-venues-2026-12-03.xlsx. The 1836 Lovering Ave address is also what local press coverage and the shop's own Instagram bio give (retrieved 2026-12-09); the hours themselves were not re-checked against the shop, and one opening-period news piece listed Thursday-Sunday only, so the wide range is worth confirming. No website: karmas-korner.com resolves to a Wix \"ConnectYourDomain\" error page, i.e. the domain is registered but not attached to a site.",
   "status": "open",
-  "statusNote": "open — as entered in the venue sheet 2026-12-03",
   "sample": false,
-  "m": 88
+  "m": 88,
+  "website": "https://www.karmas-korner.com/"
  },
  {
   "id": "tsq/kelly-s-logan-house",
@@ -292,44 +461,106 @@
   "statusNote": "open — checked 2026-12-03",
   "statusSource": "https://www.delawareonline.com/story/life/food/2026/10/14/delawares-oldest-restaurants-are-legendary-still-popular/92169687007/",
   "sample": false,
-  "m": 50
+  "m": 50,
+  "cuisines": [
+   "bar",
+   "irish"
+  ],
+  "note": "Oldest Irish bar in Delaware.",
+  "addr": "1701 Delaware Ave #2329, Wilmington, DE 19806",
+  "website": "http://www.loganhouse.com/",
+  "instagram": "kellysloganhouse",
+  "hours": "Mo-Th 11:00-23:00; Fr-Sa 11:00-01:00; Su 11:00-23:00",
+  "happyHour": {
+   "days": [
+    "Mo",
+    "tu",
+    "we",
+    "th",
+    "fr"
+   ],
+   "start": "16:00",
+   "end": "19:00"
+  },
+  "brunch": {
+   "days": [
+    "Su"
+   ],
+   "start": "11:00",
+   "end": "14:00"
+  },
+  "untappd": "https://untappd.com/v/kelly-s-logan-house/18007"
  },
  {
   "id": "tsq/kid-shelleen-s-charcoal-house-saloon",
   "name": "Kid Shelleen's Charcoal House & Saloon",
-  "type": "bar",
+  "type": "restaurant",
   "cuisines": [
    "bar",
    "american"
   ],
-  "addr": "14th & Scott Streets, Wilmington, Delaware 19806 (Trolley Square location)",
+  "addr": "1801 W 14th St, Wilmington, DE 19806",
   "website": "https://www.harryshospitalitygroup.com/kid-shelleens/",
   "phone": "(302) 658-4600",
-  "lat": 39.757373,
-  "lon": -75.56535,
+  "lat": 39.757439,
+  "lon": -75.565483,
   "source": "Extracted from the restaurant's official page on its operator's site (Harry's Hospitality Group, which runs Kid Shelleen's): https://www.harryshospitalitygroup.com/kid-shelleens/ (Trolley Square locat",
   "status": "open",
   "statusNote": "open — checked 2026-12-03",
   "statusSource": "https://www.harryshospitalitygroup.com/kid-shelleens/",
   "sample": false,
-  "note": "Hours (from the venue’s own site, not yet machine-converted): Mon: 11:00 AM-12:00 AM; Tue: 11:00 AM-12:00 AM; Wed: 11:00 AM-12:00 AM; Thu: 11:00 AM-12:00 AM; Fri: 11:00 AM-12:00 AM; Sat: 10:00 AM-2:00 PM brunch, 2:00 PM-12:00 AM dinner; Sun: 10:00 AM-2:00 PM brunch, 2:00 PM-12:00 AM dinner",
-  "m": 62
+  "note": "Consistent burgers & brunch Best of Delaware winners",
+  "m": 62,
+  "instagram": "kidshelleenstrolleysquare",
+  "hours": "Mo-Fr 11:00-00:00; Sa-Su 10:00-00:00",
+  "happyHour": {
+   "days": [
+    "Mo",
+    "tu",
+    "we",
+    "th",
+    "fr"
+   ],
+   "start": "15:00",
+   "end": "18:00",
+   "deal": "Discounted drinks and bar snacks"
+  },
+  "brunch": {
+   "days": [
+    "Sa",
+    "Su"
+   ],
+   "start": "10:00",
+   "end": "14:00"
+  },
+  "untappd": "https://untappd.com/v/kid-shelleens-charcoal-house-and-saloon/186899"
  },
  {
   "id": "tsq/moro-bistro",
   "name": "Moro Bistro",
   "type": "restaurant",
   "cuisines": [
-   "american"
+   "american",
+   "bar"
   ],
   "addr": "2000 Pennsylvania Ave, Wilmington, DE 19806",
   "lat": 39.756336,
   "lon": -75.569061,
   "source": "Address as entered in tsq-venues-2026-12-03.xlsx; 2000 Pennsylvania Ave (the old Brandywine Brewing space) is corroborated by Yelp, Resy and local coverage of its reopening (retrieved 2026-12-09). No phone, website, hours or Instagram were entered in the sheet, so none are recorded here — Yelp lists (302) 476-8126 and Mon/Tue closed, but that is unverified aggregator data.",
   "status": "open",
-  "statusNote": "open — as entered in the venue sheet 2026-12-03",
   "sample": false,
-  "m": 88
+  "m": 88,
+  "phone": 13024768126,
+  "website": "https://morobistro.com/",
+  "instagram": "morobistro",
+  "hours": "We-Th 16:00-21:00; Fr 12:00-21:30; Sa 13:00-21:30, Su 10:00-20:00",
+  "brunch": {
+   "days": [
+    "Su"
+   ],
+   "start": "10:00",
+   "end": "15:00"
+  }
  },
  {
   "id": "tsq/opa-opa",
@@ -348,15 +579,18 @@
   "statusNote": "open — checked 2026-12-03",
   "statusSource": "https://outandaboutnow.com/the-other-mediterranean/",
   "sample": false,
-  "note": "Hours (from the venue’s own site, not yet machine-converted): Monday-Thursday 10:30am-9:00pm; Friday-Saturday 10:30am-9:30pm; Sunday 11:00am-9:00pm.",
-  "m": 88
+  "note": "And Dinos cheesesteaks! Great spot, some would say best fries in Trolley.",
+  "m": 88,
+  "instagram": "opaopagyros",
+  "hours": "Mo-Th 10:30-21:00; Fr-Sa 10:30-21:30; Su 11:00-21:00"
  },
  {
   "id": "tsq/piccolina-toscana",
   "name": "Piccolina Toscana",
   "type": "restaurant",
   "cuisines": [
-   "italian"
+   "italian",
+   "bar"
   ],
   "addr": "1412 N Dupont St, Wilmington, DE 19806",
   "website": "https://piccolinatoscana.com/",
@@ -368,30 +602,44 @@
   "statusNote": "open — checked 2026-12-03",
   "statusSource": "https://outandaboutnow.com/a-table-for-generations/",
   "sample": false,
-  "note": "Hours (from the venue’s own site, not yet machine-converted): Dinner Monday through Saturday beginning at 5pm, until 9pm on weekdays and 10pm on weekends; closed Sunday.",
-  "m": 88
+  "m": 88,
+  "instagram": "toscanawilmington",
+  "hours": "Mo-Th 17:00-20:00; Fr-Sa 17:00-21:00",
+  "happyHour": {
+   "days": [
+    "Mo",
+    "tu",
+    "we",
+    "th",
+    "fr"
+   ],
+   "start": "16:00",
+   "end": "18:00"
+  },
+  "untappd": "https://untappd.com/v/piccolina-toscana/58112"
  },
  {
   "id": "tsq/pinji-s-cafe-smoothies-sandwiches",
-  "name": "Pinji's Cafe - Smoothies & Sandwiches",
+  "name": "Pinji's Cafe",
   "type": "cafe",
   "cuisines": [
    "sandwiches",
-   "cafe",
    "smoothies"
   ],
   "addr": "1428 N Clayton Street, Wilmington, DE 19806",
   "website": "https://www.pinjicafe.net/",
   "phone": "(302) 655-4959",
-  "lat": 39.7562779,
-  "lon": -75.5618993,
+  "lat": 39.756687,
+  "lon": -75.561409,
   "source": "Source (own official site): https://www.pinjicafe.net/ . Address, phone and hours taken from the homepage contact block ('Open Daily: 7:00 am - 4:00 pm'). Serves breakfast all day.",
   "status": "open",
   "statusNote": "open — checked 2026-12-03",
   "statusSource": "https://www.instagram.com/p/DdPev82tF9n/",
   "sample": false,
-  "note": "Hours (from the venue’s own site, not yet machine-converted): Open daily 7:00am-4:00pm",
-  "m": 88
+  "note": "Order ahead if you can. At busiest times expect online orders to take 30-45min",
+  "m": 88,
+  "instagram": "pinjis_cafe",
+  "hours": "Mo-Su 07:00-16:00"
  },
  {
   "id": "tsq/poke-bowl",
@@ -411,15 +659,16 @@
   "statusNote": "open — checked 2026-12-03",
   "statusSource": "https://www.yelp.com/biz/poke-bowl-wilmington",
   "sample": false,
-  "note": "Hours (from the venue’s own site, not yet machine-converted): Monday-Thursday 11am-9pm; Friday-Saturday 11am-9:30pm; Sunday 12noon-9pm",
-  "m": 88
+  "m": 88,
+  "hours": "Mo-Th 11:00-21:00; Fr-Sa 11:00-21:30; Su 12:00-21:00"
  },
  {
   "id": "tsq/santa-fe-mexican-grill",
   "name": "Santa Fe Mexican Grill",
   "type": "restaurant",
   "cuisines": [
-   "mexican"
+   "mexican",
+   "bar"
   ],
   "addr": "2000 Pennsylvania Ave, Wilmington, Delaware 19806",
   "website": "https://www.santafemexicangrill.com/wilmington",
@@ -431,8 +680,30 @@
   "statusNote": "open — checked 2026-12-03",
   "statusSource": "https://www.santafemexicangrill.com/wilmington",
   "sample": false,
-  "note": "Hours (from the venue’s own site, not yet machine-converted): Mon: 4:00 PM-9:00 PM; Tue: 4:00 PM-9:00 PM; Wed: 11:30 AM-9:00 PM; Thu: 11:30 AM-9:00 PM; Fri: 11:30 AM-10:00 PM; Sat: 11:00 AM-10:00 PM; Sun: 11:00 AM-9:00 PM. Weekend brunch Sat-Sun 11:00 AM-3:00 PM.",
-  "m": 88
+  "m": 88,
+  "instagram": "santafemexicangrill",
+  "hours": "Mo-Tu 16:00-21:00; We-Th 11:30-21:00; Fr 11:30-22:00; Sa 11:00-22:00; Su 11:00-21:00",
+  "happyHour": {
+   "days": [
+    "Mo",
+    "tu",
+    "we",
+    "th",
+    "fr"
+   ],
+   "start": "16:00",
+   "end": "18:00",
+   "deal": "Discounted margs & apps"
+  },
+  "brunch": {
+   "days": [
+    "Sa",
+    "Su"
+   ],
+   "start": "11:00",
+   "end": "15:00"
+  },
+  "untappd": "https://untappd.com/v/santa-fe-mexican-grill/9901744"
  },
  {
   "id": "tsq/scalessa-s-my-way-old-school-italian-kitchen",
@@ -447,16 +718,17 @@
   "lat": 39.7605724,
   "lon": -75.5629198,
   "source": "Extracted from official site https://www.scalessas.com/ (Location & Hours section). Sunday hours not stated on the site.",
-  "status": "unknown",
+  "status": "open",
   "statusNote": "unknown — checked 2026-12-03",
   "sample": false,
-  "note": "Hours (from the venue’s own site, not yet machine-converted): Mon: 11:00 AM-8:00 PM; Tue: 11:00 AM-8:00 PM; Wed: 11:00 AM-8:00 PM; Thu: 11:00 AM-8:00 PM; Fri: 11:00 AM-8:30 PM; Sat: 11:00 AM-8:30 PM; Sun: not listed (closed)",
-  "m": 88
+  "m": 88,
+  "instagram": "scalessas_wilmington",
+  "hours": "Mo-Th 11:00-20:00; Fr-Sa 11:00-20:30"
  },
  {
   "id": "tsq/skratch-bar-kitchen",
-  "name": "Skratch Bar + Kitchen",
-  "type": "bar",
+  "name": "Skratch Bar & Kitchen",
+  "type": "restaurant",
   "cuisines": [
    "bar",
    "american"
@@ -468,11 +740,32 @@
   "lon": -75.5626912,
   "source": "Source: https://www.skratch1709.com/about (own site). Hours of Operations section; Happy Hour Mon-Fri 3pm-6pm.",
   "status": "open",
-  "statusNote": "open — checked 2026-12-09",
-  "statusSource": "https://www.skratch1709.com/about",
+  "statusNote": "open — checked 2026-12-03",
+  "statusSource": "https://www.delawareonline.com/story/life/food/2026/01/16/skratch-launches/",
   "sample": false,
-  "note": "Hours (from the venue’s own site, not yet machine-converted): Monday-Friday 11am-1am; Saturday 10am-1am; Sunday 10am-1am",
-  "m": 88
+  "m": 88,
+  "instagram": "skratch1709",
+  "hours": "Mo-Fr 11:00-01:00; Sa-Sun 10:00-01:00",
+  "happyHour": {
+   "days": [
+    "Mo",
+    "tu",
+    "we",
+    "th",
+    "fr"
+   ],
+   "start": "15:00",
+   "end": "18:00"
+  },
+  "brunch": {
+   "days": [
+    "Sa",
+    "Su"
+   ],
+   "start": "10:00",
+   "end": "16:00"
+  },
+  "untappd": "https://untappd.com/v/skratch-bar-kitchen/14043112"
  },
  {
   "id": "tsq/southeast-kitchen",
@@ -486,7 +779,15 @@
   "statusNote": "open — checked 2026-12-03",
   "statusSource": "https://www.facebook.com/SoutheastKitchen/",
   "sample": false,
-  "m": 50
+  "m": 50,
+  "cuisines": [
+   "thai"
+  ],
+  "note": "Takeout only. Order online. The spice levels are no joke - you've been warned.",
+  "addr": "1901 Delaware Ave, Wilmington, DE 19806",
+  "website": "https://www.southeastkitchen.net/",
+  "instagram": "southeast_kitchen",
+  "hours": "Tu-Sa 11:00-21:00; Su 11:00-20:00"
  },
  {
   "id": "tsq/the-post",
@@ -499,15 +800,45 @@
   "statusNote": "open — checked 2026-12-03",
   "statusSource": "https://www.post1715.com/",
   "sample": false,
-  "m": 38
+  "m": 38,
+  "cuisines": [
+   "american",
+   "bbq",
+   "bar"
+  ],
+  "addr": "1715 Delaware Ave, Wilmington, DE 19806",
+  "phone": "+13026551880",
+  "website": "https://www.post1715.com/",
+  "instagram": "thepost40acres",
+  "hours": "Tu-Th 16:00-22:00; Fr 16:00-00:00; Sa 11:00-00:00; Su 11:00-16:00",
+  "happyHour": {
+   "days": [
+    "tu",
+    "we",
+    "th",
+    "fr"
+   ],
+   "start": "16:00",
+   "end": "18:00"
+  },
+  "brunch": {
+   "days": [
+    "Sa",
+    "Su"
+   ],
+   "start": "11:00",
+   "end": "16:00"
+  },
+  "untappd": "https://untappd.com/v/the-post/13898037"
  },
  {
   "id": "tsq/trolley-square-oyster-house",
   "name": "Trolley Square Oyster House",
-  "type": "bar",
+  "type": "restaurant",
   "cuisines": [
    "seafood",
-   "bar"
+   "bar",
+   "american"
   ],
   "addr": "1707 Delaware Ave, Wilmington, DE 19806",
   "website": "https://trolleysquareoysterhouse.com/",
@@ -519,15 +850,37 @@
   "statusNote": "open — checked 2026-12-03",
   "statusSource": "https://www.instagram.com/trolleysquareoysterhouse/",
   "sample": false,
-  "note": "Hours (from the venue’s own site, not yet machine-converted): Monday-Friday 4pm-1am; Saturday 12pm-1am; Sunday 12pm-10pm",
-  "m": 88
+  "m": 88,
+  "instagram": "atlasrestaurantgroup",
+  "hours": "Mo-Fr 16:00-01:00; Sa 12:00-01:00; Su 12:00-22:00",
+  "happyHour": {
+   "days": [
+    "Mo",
+    "tu",
+    "we",
+    "th",
+    "fr"
+   ],
+   "start": "16:00",
+   "end": "18:00"
+  },
+  "brunch": {
+   "days": [
+    "Sa",
+    "Su"
+   ],
+   "start": "12:00",
+   "end": "15:00"
+  },
+  "untappd": "https://untappd.com/v/trolley-square-oyster-house/4568050"
  },
  {
   "id": "tsq/trolley-tap-house",
   "name": "Trolley Tap House",
-  "type": "bar",
+  "type": "restaurant",
   "cuisines": [
-   "bar"
+   "bar",
+   "american"
   ],
   "addr": "1616 Delaware Ave, Wilmington, DE 19806",
   "website": "https://trolleytaphouse.com/",
@@ -539,7 +892,22 @@
   "statusNote": "open — checked 2026-12-03",
   "statusSource": "https://www.delawareonline.com/story/entertainment/2026/11/24/catherine-rooneys-trolley-tap-house-among-best-in-us-for-thanksgiving-eve-bars/92590183007/",
   "sample": false,
-  "note": "Hours (from the venue’s own site, not yet machine-converted): Monday-Saturday 3:00pm-1:00am; Sunday 12:00pm-1:00am.",
-  "m": 88
+  "note": "Best craft beer selection in Trolley, pool tables and arcade games.",
+  "m": 88,
+  "instagram": "trolleytaphouse",
+  "hours": "Mo-Sa 15:00-01:00; Su 12:00-01:00",
+  "happyHour": {
+   "days": [
+    "Mo",
+    "tu",
+    "we",
+    "th",
+    "fr"
+   ],
+   "start": "15:00",
+   "end": "18:00",
+   "deal": "Discounted drinks & apps"
+  },
+  "untappd": "https://untappd.com/v/trolley-tap-house/2090064"
  }
 ]
