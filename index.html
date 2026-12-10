@@ -677,12 +677,22 @@ const CHIPS = [
   {k:'late',  label:'Open late'}
 ];
 const KIND_OF = {eat:'restaurant', drink:'bar', coffee:'cafe', quick:'fast_food'};
+// Type is a single value, but a place can be both a kitchen and a bar. The
+// sheet has no second type column, so a "bar" in cuisines counts as a bar too:
+// Crow Bar is type restaurant with cuisines ["bar","american"] and has to show
+// under both Eat and Drink. The "How to fill this in" sheet says the same.
+function inKind(v, k){
+  const want = KIND_OF[k];
+  if(!want) return false;
+  if(v.type === want) return true;
+  return k === 'drink' && (v.cuisines || []).some(c => String(c).toLowerCase().trim() === 'bar');
+}
 
 function buildChips(){
   const host = document.getElementById('chips');
   host.innerHTML = CHIPS.map(c => {
     const n = KIND_OF[c.k]
-      ? '<span class="n">' + ALL.filter(v => v.type === KIND_OF[c.k]).length + '</span>'
+      ? '<span class="n">' + ALL.filter(v => inKind(v, c.k)).length + '</span>'
       : c.k === 'happy'
         ? '<span class="n">' + ALL.filter(inHappyHour).length + '</span>'
       : c.k === 'events'
@@ -712,7 +722,7 @@ function syncChips(){
 
 /* ================================ filter + render ================================ */
 function matches(v, q){
-  if(kind && v.type !== KIND_OF[kind]) return false;
+  if(kind && !inKind(v, kind)) return false;
   // A search is a search: name a place or a dish and you want it, open or not.
   const st = statusOf(v.hours);
   // Unknown hours must NOT hide a venue — a gap in our data is not a fact about
