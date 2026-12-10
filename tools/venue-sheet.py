@@ -189,9 +189,9 @@ def export():
     gs = wb.create_sheet(GUIDE)
     guide = [
         ["Field", "What goes in it", "Format / allowed values"],
-        ["id", "The OpenStreetMap id. Do not change.", "node/123 or way/456"],
-        ["type", "What kind of place", "restaurant | bar | cafe | fast_food"],
-        ["cuisines", "Comma separated", "Pizza, Italian"],
+        ["id", "The venue's stable id. Do not change it, and do not invent one - import refuses rows whose id is not already in venues.json.", "tsq/<slug>"],
+        ["type", "What kind of place. One value only - for a place that is both, see cuisines", "restaurant | bar | cafe | fast_food"],
+        ["cuisines", "Comma separated. A 'bar' in this list also puts the venue under the Drink chip, which is how a bar-and-restaurant is recorded", "pizza, italian, bar"],
         ["tags", "Comma separated free labels", "dive bar, late night, date night"],
         ["price", "A representative spend, not a range midpoint", "$15-25, $40+ per person"],
         ["signature", "The one thing to order", "The lamb ragù"],
