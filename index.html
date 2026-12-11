@@ -1345,7 +1345,7 @@ document.getElementById('qClear').addEventListener('click', () => {
 });
 
 if(hashToView() === 'map') loadLeaflet();     // start the CDN trip in parallel
-fetch('venues.json?v=25').then(r => r.json()).then(data => {
+fetch('venues.json?v=26').then(r => r.json()).then(data => {
   // OpenStreetMap does not retire closed businesses, so a record existing is not
   // evidence a place is still trading. Anything confirmed closed is pulled out
   // rather than shown as if it were open.
