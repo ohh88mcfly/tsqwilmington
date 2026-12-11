@@ -228,8 +228,12 @@ body.mapview #mapwrap{display:block; flex:1; min-height:0; position:relative; z-
 .scrim{position:fixed; inset:0; z-index:1900; background:rgba(20,20,24,.38);
        opacity:0; pointer-events:none; transition:opacity .24s var(--ease)}
 .scrim.on{opacity:1; pointer-events:auto}
+/* 92vh is only the fallback: iOS Safari resolves vh against the LARGE viewport (toolbars
+   retracted), so a bottom-anchored sheet sized in vh overflows the visible top edge and
+   can push its own header — and close button — off-screen under the status bar. svh is
+   the small viewport (toolbars shown), i.e. what the user can actually see. */
 .sheet{position:fixed; left:0; right:0; bottom:0; z-index:2000; background:var(--surface);
-       border-radius:16px 16px 0 0; max-height:92vh; display:flex; flex-direction:column;
+       border-radius:16px 16px 0 0; max-height:92vh; max-height:92svh; display:flex; flex-direction:column;
        transform:translateY(101%); transition:transform .42s var(--ease);
        box-shadow:0 -1px 0 var(--line), 0 -18px 48px rgba(20,20,24,.18)}
 .sheet.on{transform:translateY(0)}
@@ -237,7 +241,10 @@ body.mapview #mapwrap{display:block; flex:1; min-height:0; position:relative; z-
 /* The sheet header is a navy banner: white on --brand is 11.65:1, where the old
    grey-on-white name and close were hard to read on a phone. The grip is the top
    of the same band, so it carries the sheet's corner radius. */
-.grip{flex:none; width:100%; height:26px; display:flex; align-items:center; justify-content:center;
+/* padding-top keeps the grip — and the header below it — clear of the status bar / notch
+   even if the sheet does end up flush with the top edge (the page is viewport-fit=cover). */
+.grip{flex:none; width:100%; height:26px; height:calc(26px + env(safe-area-inset-top));
+      padding-top:env(safe-area-inset-top); display:flex; align-items:center; justify-content:center;
       background:var(--brand); border-radius:16px 16px 0 0}
 .grip i{display:block; width:34px; height:4px; border-radius:2px; background:rgba(255,255,255,.45)}
 .sheettop{flex:none; display:flex; align-items:flex-start; gap:12px; padding:0 20px 15px;
