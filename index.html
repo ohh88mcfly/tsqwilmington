@@ -733,7 +733,11 @@ function buildChips(){
     if(k === 'open') onlyOpen = !onlyOpen;
     else if(k === 'late') lateOnly = !lateOnly;
     else if(k === 'happy') happyNow = !happyNow;
-    else if(k === 'brunch') brunchNow = !brunchNow;
+    // Brunch is a "today" question, not a "this minute" one, and Open now is on by
+    // default -- left on, it hides every brunch place that has not opened yet (all of
+    // them at 9am) while the chip's count still says they are there. So drop it, and
+    // let the chip visibly un-press rather than filter silently.
+    else if(k === 'brunch'){ brunchNow = !brunchNow; if(brunchNow) onlyOpen = false; }
     else if(k === 'events') eventsOnly = !eventsOnly;
     else kind = (kind === k) ? null : k;
     syncChips(); render();
@@ -795,7 +799,7 @@ function render(){
           '<button type="button" id="showAll">Show everything anyway</button>'
        : happyNow ? '<p>No happy hour is running right now.</p>' +
         '<button type="button" id="showAll">Show everything anyway</button>'
-       : brunchNow ? '<p>No brunch is being served right now.</p>' +
+       : brunchNow ? '<p>No place here serves brunch today.</p>' +
         '<button type="button" id="showAll">Show everything anyway</button>'
        : onlyOpen ? '<p>Nothing open under those filters at this hour.</p>' +
         '<button type="button" id="showAll">Show everything anyway</button>'
@@ -1222,8 +1226,8 @@ function eventTag(v){
   return '<span class="tag' + (b.dist === 0 ? ' now' : '') + '">' + esc(b.ev.title) + ' \u00b7 ' + when + '</span>';
 }
 const DOWCODE = ['su','mo','tu','we','th','fr','sa'];   // index by JS getDay()
-/* One predicate for every {days,start,end} slot we show as "running now" — happy
-   hour and brunch are the same shape, so they cannot drift apart. */
+/* "Running now": a {days,start,end} slot whose day is today and whose window
+   contains this minute. Happy hour is the only thing on the site that means this. */
 function slotRunning(o){
   if(!o || !o.days || !o.start || !o.end) return false;
   const n = zoneNow();
@@ -1239,7 +1243,18 @@ function inHappyHour(v){ return slotRunning(v.happyHour); }
    TZ (America/New_York), never the visitor's device. A phone in California at
    9:30pm Saturday is already Sunday in Wilmington, and Sunday is what brunch means. */
 function isBrunchDay(){ const n = zoneNow(); return n.dow === 0 || n.dow === 6; }   // 0 = Sun, 6 = Sat
-function inBrunch(v){ return slotRunning(v.brunch); }
+/* The chip answers "who serves brunch today", not "who is serving it this minute":
+   a place that does brunch 10-2 is still the right answer at 3pm, and the chip only
+   exists on a weekend anyway. So: a day match, no time window, and no start/end
+   needed — a day is enough to answer the question. */
+function inBrunch(v){
+  const br = v.brunch;
+  if(!br || !br.days) return false;
+  const n = zoneNow();
+  if(n.dow < 0) return false;
+  const code = DOWCODE[n.dow];
+  return br.days.some(d => String(d).toLowerCase().slice(0,2) === code);
+}
 const defRow = (k, val) => '<div><dt>' + k + '</dt><dd>' + esc(val) + '</dd></div>';
 const domainOf = u => {
   try { return new URL(u).hostname.replace(/^www\./,''); }
