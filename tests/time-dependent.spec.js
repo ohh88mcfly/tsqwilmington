@@ -251,6 +251,8 @@ test.describe('the chip dot reports availability, not the pressed state', () => 
     open:   () => ALL.some(v => statusOf(v.hours).open === true),
     happy:  () => ALL.some(inHappyHour),
     brunch: () => ALL.some(inBrunch),
+    events: () => ALL.some(hasEventsToday),
+    late:   () => ALL.some(v => statusOf(v.hours).latest >= 22 * 60),
   })[k](), k);
 
   const dots = page => page.evaluate(() => [...document.querySelectorAll('#chips .chip')]
@@ -297,6 +299,29 @@ test.describe('the chip dot reports availability, not the pressed state', () => 
       }
     });
   }
+
+  test('the dot sits on the time-sensitive chips and nowhere else', async ({ page }) => {
+    await gotoFrozen(page, '2026-12-12T17:00:00Z'); // Saturday, so the brunch chip is present
+    const row = await page.evaluate(() => [...document.querySelectorAll('#chips .chip')].map(c => ({
+      k: c.dataset.k,
+      n: c.querySelector('.n') ? c.querySelector('.n').textContent : null,
+      dot: !!c.querySelector('.led'),
+    })));
+    // The five whose count can honestly be zero today carry the light ...
+    expect(row.filter(c => c.dot).map(c => c.k).sort())
+      .toEqual(['brunch', 'events', 'happy', 'late', 'open']);
+    // ... and the four that can never be empty do not, because a light that can never go
+    // out is noise and would train the eye off the five that can.
+    for (const k of ['eat', 'drink', 'coffee', 'quick']) {
+      expect(row.find(c => c.k === k).dot, `${k} carries a dot it can never turn off`).toBe(false);
+    }
+    // Every chip but Open late shows a number, and it is a real number. Open late is
+    // exempt on purpose: its count over-reports what pressing it lists (see index.html).
+    for (const c of row) {
+      if (c.k === 'late') expect(c.n, 'Open late should carry no count').toBeNull();
+      else expect(c.n, `${c.k} shows no count`).toMatch(/^\d+$/);
+    }
+  });
 
   test('a pressed chip whose filter matches nothing keeps a grey dot', async ({ page }) => {
     await gotoFrozen(page, '2026-12-12T17:00:00Z'); // Saturday: no happy hour anywhere
