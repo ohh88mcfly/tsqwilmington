@@ -687,18 +687,28 @@ const AREAS = [
   {max:1300, label:'Just outside',   blurb:'a short drive, or a longer walk'},
   {max:1e9,  label:'Downtown',       blurb:'Market Street and around'}
 ];
+/* A chip carries a dot only where its count can honestly be zero today -- Open now,
+   Brunch, Happy hour, Events today and Open late. The four category chips (Eat, Drink,
+   Coffee, Quick bite) never are, and a light that can never go out is noise: it would
+   train the eye to stop reading the five that can. */
 const CHIPS = [
   {k:'open',  label:'Open now', led:true},
   // Brunch leads on a weekend: it is why anyone is looking on a Sat/Sun morning,
   // and on a weekday it drops out of this list entirely (see buildChips).
   {k:'brunch',label:'Brunch', led:true, weekend:true},
   {k:'happy', label:'Happy hour', led:true},
-  {k:'events',label:'Events today'},
+  {k:'events',label:'Events today', led:true},
   {k:'eat',   label:'Eat'},
   {k:'drink', label:'Drink'},
   {k:'coffee',label:'Coffee'},
   {k:'quick', label:'Quick bite'},
-  {k:'late',  label:'Open late'}
+  // No count on Open late, though the dot is right. A dot only claims "something is
+  // there", which stays true; a number claims "this many", and this one would lie --
+  // it counts 14 while pressing the chip lists 11, because the default Open now still
+  // narrows it. Eat, Drink and Coffee carry the same over-count today (Eat says 21 and
+  // lists 15); giving those a truthful number is a separate decision about whether
+  // pressing any filter should clear Open now.
+  {k:'late',  label:'Open late', led:true, noCount:true}
 ];
 const KIND_OF = {eat:'restaurant', drink:'bar', coffee:'cafe', quick:'fast_food'};
 // Type is a single value, but a place can be both a kitchen and a bar. The
@@ -737,10 +747,9 @@ function buildChips(){
   weekendShown = weekend;   // stamp the row with the day it was built for
   host.innerHTML = CHIPS.filter(c => !c.weekend || weekend).map(c => {
     const n = chipN(c.k);
-    const showsN = KIND_OF[c.k] || c.k === 'happy' || c.k === 'brunch' || c.k === 'events';
     return '<button class="chip" type="button" data-k="' + c.k + '" aria-pressed="false">' +
       (c.led ? '<span class="led' + (n > 0 ? ' on' : '') + '"></span>' : '') + c.label +
-      (showsN ? '<span class="n">' + n + '</span>' : '') + '</button>';
+      (c.noCount ? '' : '<span class="n">' + n + '</span>') + '</button>';
   }).join('');
   host.querySelectorAll('.chip').forEach(b => b.addEventListener('click', () => {
     const k = b.dataset.k;
