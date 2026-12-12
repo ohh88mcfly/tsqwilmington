@@ -66,3 +66,28 @@ jobs:
             --exclude '^mailto:'
             './**/*.md' './**/*.html'
           fail: true
+
+  tests:
+    name: Behaviour tests (frozen clock)
+    runs-on: ubuntu-latest
+    # The filter row is driven by the clock, and that is where both of this site's
+    # real bugs came from: a chip that survived a weekend->weekday rollover, and a
+    # chip whose count disagreed with the list it produced. Each is a named test in
+    # tests/time-dependent.spec.js. Expectations are computed from venues.json, so
+    # adding a venue does not fail the suite -- only changing the rule does.
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - name: Install the browser
+        run: npx playwright install --with-deps chromium
+      - run: npx playwright test
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: playwright-report
+          path: playwright-report/
+          retention-days: 7

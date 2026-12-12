@@ -33,3 +33,12 @@ tools/drafts/
 core
 core.[0-9]*
 *.core
+
+# Test tooling (dev-only). The site itself still ships with no build step and no
+# runtime dependencies -- this is the repo's only dev dependency, and it must never
+# be published. CI installs it; the browser binaries are NOT committed.
+node_modules/
+test-results/
+playwright-report/
+blob-report/
+.last-run.json

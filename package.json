@@ -1,0 +1,11 @@
+{
+  "name": "tsqwilmington-tests",
+  "private": true,
+  "description": "Behaviour tests for the Trolley Square guide. Dev-only: the site itself ships with no build step and no dependencies.",
+  "scripts": {
+    "test": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.1"
+  }
+}
