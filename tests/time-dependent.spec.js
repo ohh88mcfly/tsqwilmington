@@ -238,4 +238,115 @@ test.describe('the happy hour tag on a card is a "today" fact', () => {
     expect(checked.length).toBe(slots.length);
   });
 });
+// The dot on a chip is an availability light: green means there is something under
+// that filter NOW, grey means there is not. It is not a pressed indicator -- pressing
+// "Happy hour" on a Saturday, when no venue has one, must leave the dot grey while the
+// fill still shows the chip is pressed. The three instants below put the light in each
+// state it can take: everything available (Sat noon), nothing open at all (Sat 9am),
+// and a weekday happy hour running (Wed 6pm).
+test.describe('the chip dot reports availability, not the pressed state', () => {
+  // What the light should say, read from the app's OWN predicates -- the same ones the
+  // filter and the count use, so the test cannot drift away from the rule.
+  const available = (page, k) => page.evaluate(k => ({
+    open:   () => ALL.some(v => statusOf(v.hours).open === true),
+    happy:  () => ALL.some(inHappyHour),
+    brunch: () => ALL.some(inBrunch),
+  })[k](), k);
+
+  const dots = page => page.evaluate(() => [...document.querySelectorAll('#chips .chip')]
+    .filter(c => c.querySelector('.led'))
+    .map(c => {
+      const led = c.querySelector('.led'), n = c.querySelector('.n');
+      return { k: c.dataset.k,
+               on: led.classList.contains('on'),
+               bg: getComputedStyle(led).backgroundColor,
+               chipBg: getComputedStyle(c).backgroundColor,
+               pressed: c.getAttribute('aria-pressed') === 'true',
+               n: n ? Number(n.textContent) : null };
+    }));
+
+  const rgb = s => s.match(/\d+/g).slice(0, 3).map(Number);
+  const lum = ([r, g, b]) => {
+    const f = c => { c /= 255; return c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4); };
+    return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b);
+  };
+  const ratio = (a, b) => {
+    const [hi, lo] = [lum(a), lum(b)].sort((x, y) => y - x);
+    return (hi + 0.05) / (lo + 0.05);
+  };
+
+  const INSTANTS = [
+    { iso: '2026-12-12T17:00:00Z', why: 'Sat 12:00, happy hour exists nowhere' },
+    { iso: '2026-12-13T09:00:00Z', why: 'Sun 04:00, every venue is closed' },
+    { iso: '2026-12-16T23:00:00Z', why: 'Wed 18:00, a happy hour is running' },
+  ];
+
+  for (const t of INSTANTS) {
+    test(`every dotted chip agrees with its own filter (${t.why})`, async ({ page }) => {
+      await gotoFrozen(page, t.iso);
+      const seen = await dots(page);
+      expect(seen.length, 'no chip carries a dot any more').toBeGreaterThan(0);
+      for (const d of seen) {
+        const want = await available(page, d.k);
+        expect(d.on, `${t.why}: the ${d.k} dot is ${d.on ? 'green' : 'grey'}, availability is ${want}`)
+          .toBe(want);
+        // Where the chip also shows a number, light and number are the same question
+        // and must give the same answer.
+        if (d.n !== null) expect(d.on, `${t.why}: ${d.k} shows ${d.n} but its dot says ${d.on}`)
+          .toBe(d.n > 0);
+      }
+    });
+  }
+
+  test('a pressed chip whose filter matches nothing keeps a grey dot', async ({ page }) => {
+    await gotoFrozen(page, '2026-12-12T17:00:00Z'); // Saturday: no happy hour anywhere
+    await chip(page, 'happy').click();
+    const d = (await dots(page)).find(x => x.k === 'happy');
+    expect(d.pressed, 'the click did not press the chip').toBe(true);
+    expect(d.on, 'pressing the chip lit its dot -- the dot is following aria-pressed again').toBe(false);
+    expect(d.n).toBe(0);
+  });
+
+  test('Open now goes grey when nothing is open, though it stays pressed by default', async ({ page }) => {
+    await gotoFrozen(page, '2026-12-13T09:00:00Z'); // Sunday 04:00 ET: every venue is closed
+    const all = await dots(page);
+    const open = all.find(x => x.k === 'open');
+    expect(open.pressed, 'Open now is no longer the default filter').toBe(true);
+    expect(open.on, 'nothing is open, yet the Open now dot is green').toBe(false);
+    const brunch = all.find(x => x.k === 'brunch');
+    expect(brunch.on, 'brunch is served today, yet its dot is grey').toBe(true);
+    expect(brunch.n).toBeGreaterThan(0);
+  });
+
+  // The light has to be legible on the chip it sits on, and that background changes with
+  // the pressed state -- so the green is picked per background. A single #7BD9A5 measures
+  // 1.7:1 on the white chip: present in the DOM, invisible on screen.
+  test('the lit dot clears 3:1 against the chip it sits on, in both states', async ({ page }) => {
+    await gotoFrozen(page, '2026-12-12T17:00:00Z'); // Sat noon: Open now and Brunch are lit
+    const check = async label => {
+      const lit = (await dots(page)).filter(x => x.on);
+      expect(lit.length, `${label}: no chip is lit`).toBeGreaterThan(0);
+      for (const d of lit) {
+        const r = ratio(rgb(d.bg), rgb(d.chipBg));
+        expect(r, `${label}: the ${d.k} dot ${d.bg} on ${d.chipBg} is ${r.toFixed(2)}:1`)
+          .toBeGreaterThanOrEqual(3);
+      }
+      return lit.map(d => d.k);
+    };
+    // The chip transitions its background over .15s, so a reading taken mid-transition is
+    // the OLD fill paired with the NEW dot -- a ratio that measures nothing. Settle first.
+    const settled = want => expect.poll(async () =>
+      (await dots(page)).find(x => x.k === 'open').chipBg).toBe(want);
+    // Open now is pressed by default, so its lit dot sits on the brand fill.
+    await settled('rgb(27, 58, 91)');
+    expect(await check('pressed')).toContain('open');
+    // Unpress it: the same chip is white now, and Brunch was never pressed.
+    await chip(page, 'open').click();
+    await settled('rgb(255, 255, 255)');
+    const keys = await check('unpressed');
+    expect(keys).toContain('open');
+    expect(keys).toContain('brunch');
+  });
+});
+
 

@@ -119,7 +119,8 @@ a{color:var(--brand); text-underline-offset:3px; text-decoration-thickness:1px}
       transition:background .15s, color .15s}
 .chip .led{width:6px; height:6px; border-radius:50%; background:var(--ink-3); flex:none}
 .chip[aria-pressed="true"]{background:var(--brand); color:#fff}
-.chip[aria-pressed="true"] .led{background:#7BD9A5}
+.chip .led.on{background:#15803D}
+.chip[aria-pressed="true"] .led.on{background:#7BD9A5}
 .chip .n{opacity:.55; font-size:12.5px; font-weight:450}
 
 /* ---------- list: rows on hairlines, not a card grid ---------- */
@@ -711,22 +712,35 @@ function inKind(v, k){
   return k === 'drink' && (v.cuisines || []).some(c => String(c).toLowerCase().trim() === 'bar');
 }
 
+/* How many venues a chip would show right now -- the SAME predicate its filter uses,
+   so the number and the dot can never disagree. The dot is an availability light:
+   green means there is something under that filter now, grey means there is not.
+   Deliberately NOT tied to aria-pressed -- a pressed chip whose filter matches
+   nothing (Open now at 4am, Happy hour on a Saturday) must show grey, or the light
+   claims something the list denies. The two greens differ because the chip's own
+   background does: #15803D clears 5.0:1 on the white chip, while the light #7BD9A5
+   clears 6.8:1 on the brand fill but only 1.7:1 on white, where it is invisible. */
+function chipN(k){
+  if(KIND_OF[k])     return ALL.filter(v => inKind(v, k)).length;
+  if(k === 'happy')  return ALL.filter(inHappyHour).length;
+  if(k === 'brunch') return ALL.filter(inBrunch).length;
+  if(k === 'events') return ALL.filter(hasEventsToday).length;
+  if(k === 'open')   return ALL.filter(v => statusOf(v.hours).open === true).length;
+  if(k === 'late')   return ALL.filter(v => statusOf(v.hours).latest >= 22*60).length;
+  return 0;
+}
+
 function buildChips(){
   const host = document.getElementById('chips');
   // Brunch is a weekend meal: its chip exists only on Sat/Sun, in the venue's clock.
   const weekend = isBrunchDay();
   weekendShown = weekend;   // stamp the row with the day it was built for
   host.innerHTML = CHIPS.filter(c => !c.weekend || weekend).map(c => {
-    const n = KIND_OF[c.k]
-      ? '<span class="n">' + ALL.filter(v => inKind(v, c.k)).length + '</span>'
-      : c.k === 'happy'
-        ? '<span class="n">' + ALL.filter(inHappyHour).length + '</span>'
-      : c.k === 'brunch'
-        ? '<span class="n">' + ALL.filter(inBrunch).length + '</span>'
-      : c.k === 'events'
-        ? '<span class="n">' + ALL.filter(hasEventsToday).length + '</span>' : '';
+    const n = chipN(c.k);
+    const showsN = KIND_OF[c.k] || c.k === 'happy' || c.k === 'brunch' || c.k === 'events';
     return '<button class="chip" type="button" data-k="' + c.k + '" aria-pressed="false">' +
-      (c.led ? '<span class="led"></span>' : '') + c.label + n + '</button>';
+      (c.led ? '<span class="led' + (n > 0 ? ' on' : '') + '"></span>' : '') + c.label +
+      (showsN ? '<span class="n">' + n + '</span>' : '') + '</button>';
   }).join('');
   host.querySelectorAll('.chip').forEach(b => b.addEventListener('click', () => {
     const k = b.dataset.k;
