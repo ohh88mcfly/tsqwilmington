@@ -1,0 +1,1381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="description" content="What's open right now in Trolley Square, Wilmington, Delaware — browse restaurants, bars and cafés on a list or a map, with hours and what to order." />
+<meta name="theme-color" content="#FBFBFA" />
+<title>TSQ - Eat &amp; Drink</title>
+<link rel="preconnect" href="https://server.arcgisonline.com">
+<link rel="dns-prefetch" href="https://server.arcgisonline.com">
+<link rel="preload" href="vendor/fonts/instrumentsans-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<link rel="stylesheet" href="vendor/fonts/fonts.css">
+<style>
+/* ============================================================
+   Trolley Square, Wilmington — quiet modern product
+   Instrument Sans. Near-monochrome, one green for "open".
+   No gradients, no glass, no card grid, no eyebrow labels.
+   ============================================================ */
+
+:root{
+  --bg:#FBFBFA;
+  --surface:#FFFFFF;
+  --ink:#141418;      /* 17.7:1 on bg */
+  --ink-2:#585862;    /* 6.8:1  — secondary text */
+  --ink-3:#9A9AA3;    /* 2.7:1  — DECORATION ONLY (icons, dots), never text */
+  --line:#E9E9EC;
+  --zebra:#F5F5F7;   /* alternating row tint, EVENTS VIEW ONLY — the list rows are
+                        too tall for striping to help; see DESIGN-BRIEF batch 19 */
+  --line-2:#F3F3F5;
+  --open:#176E43;     /* 6.1:1 */
+  --open-soft:#EDF6F1;
+  --warm:#7A4E1E;     /* 6.9:1 — the one warm note, used tiny */
+  --brand:#1B3A5B;    /* navy — logo, active view, buttons, links */
+  --brand-2:#2A5480;  /* the gradient's light stop (7.8:1 for white) */
+  --sans:'Instrument Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+  --r:10px;
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%; caret-color:var(--brand)}
+body{margin:0; background:var(--bg); color:var(--ink); font-family:var(--sans);
+     font-size:16px; line-height:1.5; -webkit-font-smoothing:antialiased;
+     text-rendering:optimizeLegibility}
+button,input{font:inherit; color:inherit}
+button{background:none; border:0; padding:0; cursor:pointer; text-align:left}
+a{color:var(--brand); text-underline-offset:3px; text-decoration-thickness:1px}
+.sr{position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden;
+    clip:rect(0 0 0 0); white-space:nowrap; border:0}
+
+/* --- browser surfaces: the cheapest signal a page was built, not assembled --- */
+::selection{background:var(--brand); color:#fff}
+*{scrollbar-width:thin; scrollbar-color:#CFCFD5 transparent}
+*::-webkit-scrollbar{width:9px; height:9px}
+*::-webkit-scrollbar-thumb{background:#D5D5DB; border-radius:9px; border:2px solid var(--bg)}
+*::-webkit-scrollbar-track{background:transparent}
+:focus-visible{outline:2px solid var(--brand); outline-offset:2px; border-radius:6px}
+.when,.cmeta,.pill,.cl b,.defs dd,.cnote,.chip .n{font-variant-numeric:tabular-nums}
+
+.wrap{max-width:640px; margin:0 auto; background:var(--bg); min-height:100vh}
+@media (min-width:680px){
+  .wrap{border-left:1px solid var(--line); border-right:1px solid var(--line)}
+}
+
+/* ---------- header ---------- */
+.bar{position:sticky; top:0; z-index:20; background:var(--bg);
+     border-bottom:1px solid var(--line); padding-top:env(safe-area-inset-top)}
+.brand{display:inline-flex; align-items:center; gap:9px; flex:none; color:var(--ink);
+       text-decoration:none; border-radius:8px}
+.brand-badge{position:relative; display:inline-flex; align-items:center; justify-content:center;
+       width:34px; height:34px; border-radius:10px; color:#fff;
+       background:linear-gradient(150deg,var(--brand-2),#16304A);
+       box-shadow:0 2px 6px rgba(20,20,24,.28), inset 0 1px 0 rgba(255,255,255,.22);
+       font-size:10.9px; font-weight:700; letter-spacing:-.03em; flex:none}
+.brand-badge::before{content:''; position:absolute; inset:2.8px; z-index:0; pointer-events:none;
+       border:1.2px solid rgba(255,255,255,.88); border-radius:5px}
+.brand-badge .bb-t{position:relative; z-index:1}
+.brand .word{font-size:14px; font-weight:600; letter-spacing:-.01em; white-space:nowrap}
+@media (max-width:430px){ .brand .word{display:none} }
+.barhead{display:flex; align-items:center; gap:12px; padding:14px 18px 0}
+.seg{display:inline-flex; gap:2px; padding:3px; border-radius:10px; background:var(--line-2); flex:none}
+.seg button{min-height:34px; padding:0 11px; border-radius:7px; font-size:13.5px; font-weight:600;
+            color:var(--ink-2); display:inline-flex; align-items:center; gap:6px;
+            transition:background .15s, color .15s}
+.seg button:hover{color:var(--ink)}
+.seg button[aria-pressed="true"]{background:var(--brand); color:#fff}
+.seg svg{width:13px; height:13px}
+.when{margin-left:auto; font-size:13px; color:var(--ink-2); white-space:nowrap; font-weight:450}
+
+.field{position:relative; margin:12px 18px 0}
+.field svg.ic{position:absolute; left:12px; top:50%; transform:translateY(-50%);
+              width:16px; height:16px; color:var(--ink-3); pointer-events:none}
+.field input{width:100%; height:42px; padding:0 40px 0 36px; border:1px solid var(--line);
+             border-radius:var(--r); background:var(--surface); font-size:16px;
+             appearance:none; -webkit-appearance:none; transition:border-color .15s, box-shadow .15s}
+.field input::placeholder{color:var(--ink-2)}
+.field input:focus{outline:none; border-color:var(--brand); box-shadow:0 0 0 3px rgba(27,58,91,.12)}
+.field .clr{position:absolute; right:4px; top:3px; width:36px; height:36px; border-radius:8px;
+            color:var(--ink-2); display:flex; align-items:center; justify-content:center;
+            transition:color .15s}
+.field .clr svg{width:15px; height:15px}
+.field .clr:hover{color:var(--ink)}
+
+.chipwrap{position:relative}
+.chipwrap::after{content:''; position:absolute; top:0; right:0; bottom:1px; width:26px;
+                 pointer-events:none;
+                 background:linear-gradient(90deg,rgba(251,251,250,0),rgba(251,251,250,.95))}
+.chips{display:flex; gap:7px; overflow-x:auto; padding:12px 18px 14px;
+       scrollbar-width:none; -webkit-overflow-scrolling:touch}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto; height:34px; padding:0 12px; border-radius:8px; border:1px solid transparent;
+      background:var(--line-2); color:var(--ink-2); font-size:13.5px; font-weight:500;
+      display:inline-flex; align-items:center; gap:7px; white-space:nowrap;
+      transition:background .15s, color .15s}
+.chip .led{width:6px; height:6px; border-radius:50%; background:var(--ink-3); flex:none}
+.chip[aria-pressed="true"]{background:var(--brand); color:#fff}
+.chip[aria-pressed="true"] .led{background:#7BD9A5}
+.chip .n{opacity:.55; font-size:12.5px; font-weight:450}
+
+/* ---------- list: rows on hairlines, not a card grid ---------- */
+#list{padding:0}
+.group{padding:20px 18px 8px}
+.group h2{margin:0; font-size:14.5px; font-weight:600; letter-spacing:-.01em; color:var(--ink)}
+.group p{margin:2px 0 0; font-size:13px; color:var(--ink-2)}
+
+.card{position:relative; padding:14px 18px; border-bottom:1px solid var(--line);
+      transition:background .12s}
+.cardhit{position:absolute; inset:0; z-index:0; border:0; background:transparent;
+         padding:0; cursor:pointer; border-radius:0}
+.cardhit:active{background:var(--line-2)}
+.card > :not(.cardhit){position:relative; z-index:1; pointer-events:none}
+.card .rate{pointer-events:auto}
+.card.sel{background:var(--line-2)}
+/* EXPERIMENT — zebra striping */
+#events .evrow.alt{background:var(--zebra)}
+.cardtop{display:flex; align-items:baseline; gap:10px}
+.cname{flex:1; min-width:0; font-size:16.5px; font-weight:600; letter-spacing:-.012em;
+       line-height:1.25; color:var(--ink)}
+.pill{flex:none; display:inline-flex; align-items:center; gap:6px; font-size:12.5px;
+      font-weight:500; color:var(--ink-2); white-space:nowrap}
+.pill::before{content:''; width:6px; height:6px; border-radius:50%; background:var(--ink-3); flex:none}
+.pill.ok{color:var(--open)}
+.pill.ok::before{background:var(--open)}
+.cmeta{margin:4px 0 0; font-size:13.5px; color:var(--ink-2)}
+.cmeta .dot{color:var(--ink-3); margin:0 5px}
+.ctags{margin:7px 0 0; display:flex; flex-wrap:wrap; gap:6px}
+.tag{font-size:11.5px; font-weight:550; padding:3px 8px; border-radius:6px;
+     background:var(--line-2); color:var(--ink-2); white-space:nowrap}
+.tag.now{background:var(--open-soft); color:var(--open)}
+.cnote{margin:6px 0 0; font-size:13.5px; line-height:1.5; color:var(--ink-2);
+       display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden}
+
+/* Shown only if the tile provider actually fails, so a blank pane is never
+   left unexplained. Hidden again on the first good tile. */
+.mapmsg{position:absolute; left:50%; top:14px; transform:translateX(-50%); z-index:500;
+        background:rgba(20,20,24,.86); color:#fff; font-size:13px; line-height:1.4;
+        padding:8px 13px; border-radius:8px; max-width:calc(100% - 28px); text-align:center}
+.mapmsg[hidden]{display:none}
+.empty{padding:72px 28px; text-align:center; color:var(--ink-2)}
+.empty b{display:block; font-size:16px; font-weight:600; color:var(--ink); margin-bottom:6px}
+.empty p{margin:0 0 16px; font-size:14px}
+.empty button{display:inline-flex; align-items:center; min-height:44px; padding:0 16px;
+              border-radius:var(--r); background:var(--brand); color:#fff; font-weight:550; font-size:14.5px}
+
+/* Quiet by design: it sits in the footer with the other asides rather than as a
+   floating install nudge, and stays hidden until the platform can act on it. */
+/* Footer links were passing WCAG target-size on spacing alone (a 15px-tall link with
+   room around it). Adding the install row removed that room, so give the links a real
+   24px+ tap area instead of relying on their neighbours. */
+#foot a, .install button{display:inline-block; min-height:24px; padding:5px 0; box-sizing:border-box}
+.install{display:flex; align-items:center; gap:7px;
+         color:var(--ink-2); font-size:13.5px; margin:0 0 12px}
+.install[hidden]{display:none}
+.install svg{width:15px; height:15px; flex:none}
+.install button{font:inherit; font-size:13.5px; font-weight:550; color:var(--brand);
+                background:none; border:0; padding:0; cursor:pointer;
+                text-decoration:underline; text-underline-offset:2px}
+.foot{max-width:640px; margin:0 auto;   /* the footer sits outside .wrap, so on
+       desktop it was flush-left while the content was centred. Match the column. */
+      padding:24px 18px calc(32px + env(safe-area-inset-bottom)); border-top:1px solid var(--line);
+      font-size:12.5px; line-height:1.65; color:var(--ink-2)}
+.foot a{color:var(--ink-2)}
+
+/* ---------- map ---------- */
+#mapwrap{display:none}
+body.mapview .wrap{height:100vh; display:flex; flex-direction:column; overflow:hidden}
+body.mapview #list, body.mapview .foot{display:none}
+body.mapview #mapwrap{display:block; flex:1; min-height:0; position:relative; z-index:1}
+#map{position:absolute; inset:0; background:var(--line-2)}
+.leaflet-container{font-family:var(--sans)}
+.leaflet-control-attribution{background:rgba(255,255,255,.85); font-size:10px; color:var(--ink-2)}
+.leaflet-bar{border:0; box-shadow:0 1px 3px rgba(20,20,24,.14); border-radius:8px; overflow:hidden}
+.leaflet-bar a{background:#fff; color:var(--ink); border-bottom:1px solid var(--line);
+               width:32px; height:32px; line-height:32px; font-size:17px}
+
+/* quiet dots, not teardrop pins */
+.mk{background:none; border:0}
+.mk i{position:absolute; left:4px; top:4px; width:18px; height:18px; border-radius:50%;
+      background:var(--brand); border:2.5px solid #fff; box-shadow:0 1px 3px rgba(20,20,24,.35);
+      transition:transform .15s, background .15s}
+.mk.shut i{background:var(--ink-3)}
+.mk.on i{background:var(--open); transform:scale(1.3)}
+.mk.on{z-index:1200!important}
+#map .leaflet-tile, #mini .leaflet-tile{filter:saturate(.12) contrast(1.06) brightness(1.0)}
+#map .leaflet-tooltip{background:#fff; border:1px solid var(--line); border-radius:8px;
+      box-shadow:0 1px 3px rgba(20,20,24,.14); color:var(--ink); font-size:12.5px; font-weight:550;
+      padding:5px 9px; white-space:nowrap}
+#map .leaflet-tooltip::before{display:none}
+
+.cl{background:none!important; border:0!important}
+.cl b{display:flex; align-items:center; justify-content:center; width:38px; height:38px;
+      border-radius:50%; background:var(--brand); color:#fff; font-size:14px; font-weight:600;
+      border:3px solid #fff; box-shadow:0 1px 4px rgba(20,20,24,.34); font-variant-numeric:tabular-nums}
+.cl.shut b{background:var(--ink-3)}
+.cl:hover b{transform:scale(1.06)}
+
+.fitbtn{position:absolute; top:10px; right:10px; z-index:610; min-height:34px; padding:0 12px;
+        border-radius:8px; background:var(--surface); color:var(--ink); font-size:13px; font-weight:550;
+        display:inline-flex; align-items:center; gap:7px; box-shadow:0 1px 3px rgba(20,20,24,.16)}
+.fitbtn svg{width:14px; height:14px; color:var(--ink-2)}
+
+/* ---------- detail sheet ---------- */
+.scrim{position:fixed; inset:0; z-index:1900; background:rgba(20,20,24,.38);
+       opacity:0; pointer-events:none; transition:opacity .24s var(--ease)}
+.scrim.on{opacity:1; pointer-events:auto}
+/* 92vh is only the fallback: iOS Safari resolves vh against the LARGE viewport (toolbars
+   retracted), so a bottom-anchored sheet sized in vh overflows the visible top edge and
+   can push its own header — and close button — off-screen under the status bar. svh is
+   the small viewport (toolbars shown), i.e. what the user can actually see. */
+.sheet{position:fixed; left:0; right:0; bottom:0; z-index:2000; background:var(--surface);
+       border-radius:16px 16px 0 0; max-height:92vh; max-height:92svh; display:flex; flex-direction:column;
+       transform:translateY(101%); transition:transform .42s var(--ease);
+       box-shadow:0 -1px 0 var(--line), 0 -18px 48px rgba(20,20,24,.18)}
+.sheet.on{transform:translateY(0)}
+@media (min-width:640px){ .sheet{max-width:640px; margin:0 auto} }
+/* The sheet header is a navy banner: white on --brand is 11.65:1, where the old
+   grey-on-white name and close were hard to read on a phone. The grip is the top
+   of the same band, so it carries the sheet's corner radius. */
+/* padding-top keeps the grip — and the header below it — clear of the status bar / notch
+   even if the sheet does end up flush with the top edge (the page is viewport-fit=cover). */
+.grip{flex:none; width:100%; height:26px; height:calc(26px + env(safe-area-inset-top));
+      padding-top:env(safe-area-inset-top); display:flex; align-items:center; justify-content:center;
+      background:var(--brand); border-radius:16px 16px 0 0}
+.grip i{display:block; width:34px; height:4px; border-radius:2px; background:rgba(255,255,255,.45)}
+.sheettop{flex:none; display:flex; align-items:flex-start; gap:12px; padding:0 20px 15px;
+          background:var(--brand)}
+.sheettop h2{margin:0; font-size:24px; font-weight:600; letter-spacing:-.02em; line-height:1.15;
+             color:#fff}
+.sheettop .sub{margin:5px 0 0; font-size:14px; color:rgba(255,255,255,.75)}
+.close{flex:none; width:36px; height:36px; border-radius:9px; background:rgba(255,255,255,.18);
+       color:#fff; display:flex; align-items:center; justify-content:center;
+       transition:background .15s, color .15s}
+.close svg{width:16px; height:16px}
+.close:hover{background:rgba(255,255,255,.3); color:#fff}
+.sheetbody{overflow:auto; padding:14px 20px calc(26px + env(safe-area-inset-bottom));
+           -webkit-overflow-scrolling:touch}
+.status{display:flex; align-items:center; gap:9px; padding:11px 13px; border-radius:var(--r);
+        background:var(--line-2); font-size:15px; font-weight:550; margin:0 0 14px}
+.status .led{width:8px; height:8px; border-radius:50%; background:var(--ink-3); flex:none}
+.status.ok{background:var(--open-soft); color:var(--open)}
+.status.ok .led{background:var(--open)}
+.status.shut{color:var(--ink-2)}
+.note{margin:0 0 14px; font-size:15px; line-height:1.55}
+.defs{margin:0 0 16px; border-top:1px solid var(--line)}
+.defs > div{display:flex; gap:14px; padding:11px 0; border-bottom:1px solid var(--line-2); font-size:14.5px}
+.defs dt{flex:none; width:74px; color:var(--ink-2); font-size:13.5px}
+.events{margin:18px 0 0}
+.events h3{margin:0 0 2px; font-size:14.5px; font-weight:600; letter-spacing:-.01em}
+.ev{display:flex; flex-direction:column; gap:1px; padding:10px 0; border-top:1px solid var(--line-2)}
+.events h3 + .ev{border-top:0}
+.ev-t{font-size:15px; font-weight:600}
+.ev-w{font-size:13px; color:var(--ink-2)}
+.ev-n{font-size:13px; color:var(--ink-2)}
+.ev.today .ev-t{color:var(--open)}
+/* ---------- events view ---------- */
+#events{display:none}
+body.eventsview #events{display:block}
+body.eventsview #list{display:none}
+body.mapview #events{display:none}
+body.eventsview .field, body.eventsview .chipwrap{display:none}
+.evrow{display:flex; gap:14px; width:100%; padding:14px 18px; border-bottom:1px solid var(--line);
+       background:transparent; text-align:left; transition:background .12s}
+.evrow:active{background:var(--line-2)}
+.evtime{flex:none; width:54px; font-size:13.5px; color:var(--ink-2);
+        font-variant-numeric:tabular-nums; padding-top:1px}
+.evbody{min-width:0; display:flex; flex-direction:column; gap:2px}
+.evtitle{font-size:15.5px; font-weight:600; letter-spacing:-.01em}
+.evwhere{font-size:13px; color:var(--ink-2)}
+.evrow.today .evtitle{color:var(--open)}
+.rate{display:inline-flex; align-items:center; gap:4px; color:var(--ink); font-weight:600;
+      text-decoration:none}
+a.rate{color:var(--brand)}          /* a real link goes navy, star included */
+a.rate svg{color:currentColor}
+a.rate:hover{text-decoration:underline; text-underline-offset:3px}
+.rate svg{width:12px; height:12px; color:var(--warm); flex:none}
+.defs dd{margin:0; min-width:0; word-break:break-word}
+.act{display:flex; gap:10px; margin:0 0 16px}
+.act a{flex:1; min-height:46px; border-radius:var(--r); display:flex; align-items:center;
+       justify-content:center; gap:8px; font-size:14.5px; font-weight:550; text-decoration:none;
+       background:var(--brand); color:#fff}
+.act a.tap{background:#B45309; color:#fff}   /* amber: 5.02:1 vs the sheet, and for white text */
+.act a.tap .emj{font-size:16px; line-height:1}
+.act a svg{width:15px; height:15px; flex:none}
+.promo{margin:0 0 10px; font-size:13px; color:var(--ink-2)}
+.foot .promo a{color:var(--brand); text-underline-offset:2px}
+.foot .meta p, .foot .meta{margin:0}
+.report{margin:16px 0 0; font-size:13.5px}
+.report a{color:var(--ink-2); text-underline-offset:2px}
+.minimap{height:180px; border-radius:var(--r); overflow:hidden; border:1px solid var(--line);
+         background:var(--line-2)}
+.mapfallback{display:flex; align-items:center; justify-content:center; height:180px;
+             border-radius:var(--r); background:var(--line-2); color:var(--ink-2);
+             font-size:14px; text-align:center; padding:0 22px}
+.lat{color:var(--ink-2); font-size:12.5px; margin:10px 0 0}
+.soon{margin:16px 0 0; padding-top:14px; border-top:1px solid var(--line)}
+.soon b{display:block; font-size:10.5px; font-weight:600; letter-spacing:.08em;
+        text-transform:uppercase; color:var(--ink-2); margin-bottom:6px}
+.soon p{margin:0; font-size:13.5px; color:var(--ink-2); line-height:1.5}
+
+@media (prefers-reduced-motion: reduce){
+  *{transition-duration:.001ms!important; animation-duration:.001ms!important}
+}
+/* events disclaimer — muted, sits above the day groups */
+.disc{margin:0 0 12px;font-size:12.5px;line-height:1.45;color:var(--ink-2);max-width:60ch}
+</style>
+</head>
+<body>
+
+<h1 class="sr">Trolley Square, Wilmington — where to eat and drink</h1>
+
+<div class="wrap">
+
+
+
+  <header class="bar">
+    <div class="barhead">
+      <a class="brand" href="./" aria-label="TSQ — Trolley Square, Wilmington"><span class="brand-badge" aria-hidden="true"><span class="bb-t">TSQ</span></span><span class="word">Trolley Square</span></a>
+      <div class="seg" id="seg" role="group" aria-label="List, map or events">
+        <button type="button" data-v="list" aria-pressed="true">
+          <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          List</button>
+        <button type="button" data-v="map" aria-pressed="false">
+          <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 14.3C8 14.3 3.7 9.6 3.7 6.7a4.3 4.3 0 1 1 8.6 0c0 2.9-4.3 7.6-4.3 7.6Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><circle cx="8" cy="6.7" r="1.6" stroke="currentColor" stroke-width="1.5"/></svg>
+          Map</button>
+        <button type="button" data-v="events" aria-pressed="false">
+          <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="2.3" y="3.3" width="11.4" height="10.4" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M2.3 6.7h11.4M5.5 2.3v2M10.5 2.3v2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          Events</button>
+      </div>
+      <span class="when" id="when"></span>
+    </div>
+    <div class="field">
+      <svg class="ic" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="9" cy="9" r="6" stroke="currentColor" stroke-width="1.9"/><path d="M13.5 13.5 17 17" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+      <input id="q" type="search" placeholder="Search for a place" autocomplete="off"
+             aria-label="Search for a place" />
+      <button class="clr" id="qClear" type="button" aria-label="Clear search" hidden><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.2 4.2l7.6 7.6M11.8 4.2l-7.6 7.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
+    </div>
+    <div class="chipwrap"><div class="chips" id="chips" role="group" aria-label="Filters"></div></div>
+  </header>
+
+  <main id="list"></main>
+
+  <main id="events" role="main" aria-label="What's on"></main>
+
+  <main id="mapwrap" role="main" aria-label="Map of nearby places">
+    <div id="map"></div>
+    <p class="mapmsg" id="mapmsg" hidden>Map tiles aren’t loading — the list still works.</p>
+    <button class="fitbtn" id="fitbtn" type="button" hidden><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 6V2h4M14 6V2h-4M2 10v4h4M14 10v4h-4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>Everything</button>
+  </div>
+
+  <div class="foot" id="foot" hidden>
+    <p class="promo"><a href="https://www.instagram.com/trolleysquarecommunity/" target="_blank" rel="noreferrer">Join the TSQ Community</a></p>
+    <p class="meta install" id="install" hidden></p>
+    <p class="meta"><a id="footMail" href="#">Contact Us</a><br>
+    Place data &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">OpenStreetMap</a>
+    contributors (ODbL).</p>
+  </div>
+</div>
+
+<div class="scrim" id="scrim"></div>
+
+<section class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sName" hidden>
+  <button class="grip" id="grip" type="button" aria-label="Close"><i></i></button>
+  <div class="sheettop">
+    <div style="flex:1;min-width:0">
+      <h2 id="sName"></h2>
+      <p class="sub" id="sSub"></p>
+    </div>
+    <button class="close" id="sClose" type="button" aria-label="Close"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.2 4.2l7.6 7.6M11.8 4.2l-7.6 7.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
+  </div>
+  <div class="sheetbody">
+    <div class="status" id="sStatus"><span class="led"></span><span id="sStatusText"></span></div>
+    <p class="note" id="sNote"></p>
+    <dl class="defs" id="sDefs"></dl>
+    <div class="act">
+      <a id="sMaps" target="_blank" rel="noreferrer"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 14.3C8 14.3 3.7 9.6 3.7 6.7a4.3 4.3 0 1 1 8.6 0c0 2.9-4.3 7.6-4.3 7.6Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><circle cx="8" cy="6.7" r="1.6" stroke="currentColor" stroke-width="1.5"/></svg>Google Maps</a>
+      <a id="sTap" class="tap" target="_blank" rel="noreferrer" hidden
+         aria-label="Untappd, this venue&rsquo;s page"><span class="emj" aria-hidden="true">🍺</span>Untappd</a>
+    </div>
+    <div class="minimap" id="mini"></div>
+    <p class="lat" id="sLat"></p>
+    <div class="events" id="sEvents" hidden></div>
+    <div class="soon" id="sSoon" hidden><b>Not yet</b><p id="sSoonText"></p></div>
+    <p class="report"><a id="sReport" href="#">Something wrong? Tell us</a></p>
+  </div>
+</section>
+
+<script>
+/* ================================ data ================================ */
+const DOW = ['Su','Mo','Tu','We','Th','Fr','Sa'];
+const TZ  = 'America/New_York';                 // Delaware places, Delaware clock
+const TYPE = {restaurant:'Restaurant', bar:'Bar', cafe:'Cafe', fast_food:'Quick bite'};
+
+let ALL = [], CLOSED = [], shown = [], openId = null, miniMap = null, lmap = null;
+let markers = {}, fitKey = '', fitZoom = null, leafletP = null, view = 'list';
+// Catherine Rooney's, 1616 Delaware Ave — the centre of the Trolley Square cluster.
+// ---------------------------------------------------------------------------
+// Corrections & contact. CHANGE THIS ADDRESS — it must exist and be monitored,
+// or corrections go nowhere. It is the ONLY place the address is written.
+// ---------------------------------------------------------------------------
+// ---------------------------------------------------------------------------
+// Add to home screen. Wherever the browser supports install - Android Chrome and
+// desktop Chrome both do - beforeinstallprompt fires and we can offer a real button
+// that opens the native prompt. iOS Safari has NO such API, so all we can honestly do
+// there is say where the control is. Browsers that support neither (Firefox, Safari
+// on desktop) fire nothing and show nothing, which is correct.
+// Hidden when already installed: display-mode:standalone, plus the iOS-only
+// navigator.standalone.
+// ---------------------------------------------------------------------------
+function wireInstall(){
+  const el = document.getElementById('install');
+  if(!el) return;
+  if(matchMedia('(display-mode: standalone)').matches || navigator.standalone === true) return;
+  const ua = navigator.userAgent;
+  const ios = /iPad|iPhone|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  const SHARE = '<svg viewBox="0 0 16 16" fill="none" aria-hidden="true">' +
+    '<path d="M8 10.6V2.4M8 2.4 5.4 5M8 2.4l2.6 2.6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>' +
+    '<path d="M4.3 7.7h-.9A1.4 1.4 0 0 0 2 9.1v3.5A1.4 1.4 0 0 0 3.4 14h9.2a1.4 1.4 0 0 0 1.4-1.4V9.1a1.4 1.4 0 0 0-1.4-1.4h-.9" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>';
+  let deferred = null;
+  const paint = () => {
+    if(deferred){
+      el.innerHTML = '<button type="button" id="installBtn">Add to home screen</button>';
+      el.querySelector('#installBtn').addEventListener('click', async () => {
+        deferred.prompt();
+        await deferred.userChoice;
+        deferred = null; el.hidden = true; el.innerHTML = '';
+      });
+      el.hidden = false;
+    } else if(ios){
+      el.innerHTML = SHARE + '<span>Keep it handy \u2014 tap <b>Share</b>, then <b>Add to Home Screen</b></span>';
+      el.hidden = false;
+    }
+  };
+  addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferred = e; paint(); });
+  if(ios) paint();
+}
+
+const CONTACT_EMAIL = 'contact@tsqwilmington.com';
+const mailto = (subject, body) => 'mailto:' + CONTACT_EMAIL +
+  '?subject=' + encodeURIComponent(subject) + (body ? '&body=' + encodeURIComponent(body) : '');
+
+// Zoom opens one step below the basemap's ceiling (World_Street_Map serves to z19),
+// so the square is legible on arrival without a zoom-in to be useful.
+const MAP_HOME = [39.75725, -75.56179], MAP_HOME_ZOOM = 17;
+// The map auto-fits whenever the shown set changes, which would immediately throw
+// away the default view. This lets the FIRST paint keep it, while later filter
+// changes still fit as before.
+let mapSettled = false;
+let kind = null, onlyOpen = true, lateOnly = false, happyNow = false, eventsOnly = false;
+
+/* ================================ hours ================================ */
+function splitDayGroups(spec){
+  const out = [];
+  for(const seg of String(spec).split(';')){
+    let buf = '';
+    for(const piece of seg.split(',')){
+      if(buf && /\d{1,2}:\d{2}/.test(buf) && /^\s*(Mo|Tu|We|Th|Fr|Sa|Su|PH)\b/i.test(piece)){
+        out.push(buf); buf = piece;
+      } else buf = buf ? buf + ',' + piece : piece;
+    }
+    if(buf.trim()) out.push(buf);
+  }
+  return out;
+}
+function parseHours(spec){
+  if(!spec) return null;
+  const rules = [];
+  for(const raw of splitDayGroups(spec)){
+    const rule = raw.trim(); if(!rule) continue;
+    const m = rule.match(/^([A-Za-z,\-\s]+?)\s+(.+)$/);
+    let dayPart, timePart;
+    if(m){ dayPart = m[1].trim(); timePart = m[2].trim(); }
+    else { dayPart = 'Mo-Su'; timePart = rule; }
+    const dows = new Set();
+    for(const chunk of dayPart.split(',')){
+      const c = chunk.trim().replace(/\[.*?\]/g,'');
+      const s = c.split('-').map(x => x.trim().slice(0,2));
+      if(s.length === 2){
+        const i = DOW.indexOf(s[0]), j = DOW.indexOf(s[1]);
+        if(i < 0 || j < 0) continue;
+        for(let k=0;k<7;k++){ const d=(i+k)%7; dows.add(d); if(d===j) break; }
+      } else if(s.length === 1 && DOW.indexOf(s[0]) >= 0) dows.add(DOW.indexOf(s[0]));
+    }
+    if(/off/i.test(timePart)){ if(dows.size) rules.push({dows, ranges:[]}); continue; }
+    const ranges = [];
+    for(const tr of timePart.split(',')){
+      const t = tr.match(/(\d{1,2}):(\d{2})\s*-\s*(\d{1,2}):(\d{2})/);
+      if(t) ranges.push([(+t[1])*60 + (+t[2]), (+t[3])*60 + (+t[4])]);
+    }
+    if(dows.size && ranges.length) rules.push({dows, ranges});
+  }
+  return rules.length ? rules : null;
+}
+const zoneNow = (() => {
+  let f = null;
+  try { f = new Intl.DateTimeFormat('en-US', {timeZone:TZ, weekday:'short',
+                                              hour:'2-digit', minute:'2-digit', hour12:false}); } catch(e){}
+  return () => {
+    if(!f){ const d = new Date(); return {dow:d.getDay(), mins:d.getHours()*60+d.getMinutes()}; }
+    const p = f.formatToParts(new Date());
+    const wd = (p.find(x => x.type==='weekday') || {}).value || '';
+    const hh = +(p.find(x => x.type==='hour') || {}).value || 0;
+    const mi = +(p.find(x => x.type==='minute') || {}).value || 0;
+    return {dow: DOW.indexOf(wd.slice(0,2)), mins:(hh%24)*60 + mi};
+  };
+})();
+const clock = m => {
+  if(m == null) return '';
+  const h = Math.floor(m/60)%24, mi = m%60;
+  const ap = h < 12 ? 'am' : 'pm', h12 = (h%12) || 12;
+  return mi ? h12 + ':' + String(mi).padStart(2,'0') + ap : h12 + ap;
+};
+/* The header clock is the one place that always shows minutes, so its colon can be
+   wrapped and blinked. Everywhere else keeps the compact "9pm" form. */
+const clockHtml = m => {
+  const h = Math.floor(m/60)%24, mi = m%60;
+  const ap = h < 12 ? 'am' : 'pm', h12 = (h%12) || 12;
+  return h12 + '<span class="cln">:</span>' + String(mi).padStart(2,'0') + ap;
+};
+const stillMotion = matchMedia('(prefers-reduced-motion: reduce)');
+let colonOn = true;
+/* Ticks once a second: rolls the minute over, and blinks the colon. The blink is
+   skipped entirely under prefers-reduced-motion — WCAG 2.2.2 wants anything that
+   blinks for more than five seconds to be stoppable, and a pulsing clock is the
+   textbook case that setting is meant to silence. */
+function tickClock(){
+  const n = zoneNow();
+  const el = document.getElementById('when');
+  el.innerHTML = DAYSHORT[n.dow] + ' ' + clockHtml(n.mins);
+  if(stillMotion.matches){ el.querySelector('.cln').style.opacity = '1'; return; }
+  colonOn = !colonOn;
+  el.querySelector('.cln').style.opacity = colonOn ? '1' : '0';
+}
+setInterval(tickClock, 1000);
+const DAYNAME  = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+const DAYSHORT = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+
+/* OSM's raw tag is for machines; group the week and say it in words */
+function formatHours(spec){
+  const rules = parseHours(spec);
+  if(!rules) return '';
+  const perDay = DOW.map(() => []);
+  rules.forEach(r => r.dows.forEach(d => { perDay[d] = r.ranges.slice(); }));
+  const sig = a => a.map(x => x[0] + '-' + x[1]).join('|');
+  const parts = [];
+  let i = 0;
+  while(i < 7){
+    let j = i;
+    const s = sig(perDay[i]);
+    while(j + 1 < 7 && sig(perDay[j+1]) === s) j++;
+    const span = i === j ? DAYSHORT[i] : DAYSHORT[i] + '\u2013' + DAYSHORT[j];
+    parts.push(perDay[i].length
+      ? span + ' ' + perDay[i].map(ab =>
+          (ab[0] === 0 && ab[1] === 1440) ? '24 hours' : clock(ab[0]) + '\u2013' + clock(ab[1])
+        ).join(', ')
+      : span + ' closed');
+    i = j + 1;
+  }
+  return parts.join('; ');
+}
+function statusOf(spec){
+  const rules = parseHours(spec);
+  if(!rules) return {open:null, close:null, latest:0};
+  const {dow, mins} = zoneNow();
+  if(dow < 0) return {open:null, close:null, latest:0};
+  let open = false, close = null, latest = 0;
+  for(const r of rules){
+    for(const ab of r.ranges){
+      const a = ab[0], b = ab[1], end = b > a ? b : b + 1440;
+      if(end > latest) latest = end;
+      if(r.dows.has(dow) && mins >= a && mins < end){
+        open = true;
+        const c = end > 1440 ? end - 1440 : end;
+        if(close === null || c < close) close = c;
+      }
+      if(b <= a && r.dows.has((dow+6)%7) && mins < b){
+        open = true;
+        if(close === null || b < close) close = b;
+      }
+    }
+  }
+  return {open, close, latest};
+}
+function nextOpen(spec){
+  const rules = parseHours(spec);
+  if(!rules) return null;
+  const {dow, mins} = zoneNow();
+  for(const r of rules){
+    if(!r.dows.has(dow)) continue;
+    for(const ab of r.ranges) if(ab[0] > mins) return {mins:ab[0], day:0};
+  }
+  for(let d=1; d<=7; d++){
+    const dd = (dow + d) % 7;
+    let best = null;
+    for(const r of rules){
+      if(!r.dows.has(dd)) continue;
+      for(const ab of r.ranges) if(best === null || ab[0] < best) best = ab[0];
+    }
+    if(best !== null) return {mins:best, day:d};
+  }
+  return null;
+}
+function todayOf(spec){
+  const rules = parseHours(spec);
+  if(!rules) return '';
+  const {dow} = zoneNow();
+  const bits = []; let saw = false;
+  for(const r of rules){
+    if(!r.dows.has(dow)) continue;
+    saw = true;
+    for(const ab of r.ranges) bits.push(clock(ab[0]) + '\u2013' + clock(ab[1]));
+  }
+  if(bits.length) return bits.join(', ');
+  return saw ? 'Closed today' : '';
+}
+/* one line that answers "is it open" or "when does it open" */
+function statusLine(v){
+  if(v._open === true)
+    return {txt:'Open' + (v._close != null ? ' till ' + clock(v._close) : ''), cls:'ok'};
+  if(v._open === false){
+    const n = nextOpen(v.hours);
+    const t = n ? (n.day === 0 ? 'Opens ' + clock(n.mins)
+              : n.day === 1 ? 'Opens tomorrow'
+              : 'Opens ' + DAYSHORT[(zoneNow().dow + n.day) % 7]) : 'Closed';
+    return {txt:t, cls:'shut'};
+  }
+  return {txt:'Hours unknown', cls:'shut'};
+}
+
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c =>
+  ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const cuis = c => String(c||'').replace(/_/g,' ').replace(/\b\w/g, ch => ch.toUpperCase());
+/* distance only earns its place when it actually separates two options; the
+   group heading already says "Trolley Square", so "under 0.1 mi" is noise */
+const farEnough = m => m > 500;
+// Every distance on the site is yards. No metres, no miles.
+const yards = m => Math.round(m * 1.09361) + ' yd';
+
+/* ================================ map links ================================ */
+function gmapsUrl(v){
+  if(v.addr) return 'https://www.google.com/maps/search/?api=1&query=' +
+    encodeURIComponent(v.name + ', ' + v.addr + ', Wilmington, DE');
+  return 'https://www.google.com/maps/search/' + encodeURIComponent(v.name).replace(/%20/g,'+') +
+         '/@' + v.lat.toFixed(5) + ',' + v.lon.toFixed(5) + ',17z';
+}
+
+/* ================================ areas + chips ================================ */
+const AREAS = [
+  {max:600,  label:'Trolley Square', blurb:'the square and the streets off it'},
+  {max:1300, label:'Just outside',   blurb:'a short drive, or a longer walk'},
+  {max:1e9,  label:'Downtown',       blurb:'Market Street and around'}
+];
+const CHIPS = [
+  {k:'open',  label:'Open now', led:true},
+  {k:'happy', label:'Happy hour', led:true},
+  {k:'events',label:'Events today'},
+  {k:'eat',   label:'Eat'},
+  {k:'drink', label:'Drink'},
+  {k:'coffee',label:'Coffee'},
+  {k:'quick', label:'Quick bite'},
+  {k:'late',  label:'Open late'}
+];
+const KIND_OF = {eat:'restaurant', drink:'bar', coffee:'cafe', quick:'fast_food'};
+// Type is a single value, but a place can be both a kitchen and a bar. The
+// sheet has no second type column, so a "bar" in cuisines counts as a bar too:
+// Crow Bar is type restaurant with cuisines ["bar","american"] and has to show
+// under both Eat and Drink. The "How to fill this in" sheet says the same.
+function inKind(v, k){
+  const want = KIND_OF[k];
+  if(!want) return false;
+  if(v.type === want) return true;
+  return k === 'drink' && (v.cuisines || []).some(c => String(c).toLowerCase().trim() === 'bar');
+}
+
+function buildChips(){
+  const host = document.getElementById('chips');
+  host.innerHTML = CHIPS.map(c => {
+    const n = KIND_OF[c.k]
+      ? '<span class="n">' + ALL.filter(v => inKind(v, c.k)).length + '</span>'
+      : c.k === 'happy'
+        ? '<span class="n">' + ALL.filter(inHappyHour).length + '</span>'
+      : c.k === 'events'
+        ? '<span class="n">' + ALL.filter(hasEventsToday).length + '</span>' : '';
+    return '<button class="chip" type="button" data-k="' + c.k + '" aria-pressed="false">' +
+      (c.led ? '<span class="led"></span>' : '') + c.label + n + '</button>';
+  }).join('');
+  host.querySelectorAll('.chip').forEach(b => b.addEventListener('click', () => {
+    const k = b.dataset.k;
+    if(k === 'open') onlyOpen = !onlyOpen;
+    else if(k === 'late') lateOnly = !lateOnly;
+    else if(k === 'happy') happyNow = !happyNow;
+    else if(k === 'events') eventsOnly = !eventsOnly;
+    else kind = (kind === k) ? null : k;
+    syncChips(); render();
+  }));
+  syncChips();
+}
+function syncChips(){
+  document.querySelectorAll('#chips .chip').forEach(b => {
+    const k = b.dataset.k;
+    b.setAttribute('aria-pressed', String(
+      k === 'open' ? onlyOpen : k === 'late' ? lateOnly :
+      k === 'happy' ? happyNow : k === 'events' ? eventsOnly : kind === k));
+  });
+}
+
+/* ================================ filter + render ================================ */
+function matches(v, q){
+  if(kind && !inKind(v, kind)) return false;
+  // A search is a search: name a place or a dish and you want it, open or not.
+  const st = statusOf(v.hours);
+  // Unknown hours must NOT hide a venue — a gap in our data is not a fact about
+  // the place. Only an explicitly closed venue is filtered out.
+  if(onlyOpen && !q && st.open === false) return false;
+  if(lateOnly && !q && st.latest < 22*60) return false;
+  if(happyNow && !q && !inHappyHour(v)) return false;
+  if(eventsOnly && !q && !hasEventsToday(v)) return false;
+  if(q){
+    const hay = (v.name + ' ' + (v.cuisines||[]).join(' ') + ' ' + TYPE[v.type] + ' ' +
+                 (v.addr||'') + ' ' + (v.note||'') + ' ' +
+                 (v.signature ? v.signature.dish : '')).toLowerCase();
+    if(!hay.includes(q)) return false;
+  }
+  return true;
+}
+function render(){
+  const q = document.getElementById('q').value.trim().toLowerCase();
+  shown = ALL.filter(v => matches(v, q)).map(v => {
+    const st = statusOf(v.hours);
+    return Object.assign({}, v, {_open:st.open, _close:st.close, _latest:st.latest});
+  }).sort((a,b) => {
+    const rank = v => v._open === true ? 0 : v._open === false ? 1 : 2;
+    const ra = rank(a), rb = rank(b);
+    return ra - rb || a.m - b.m || a.name.localeCompare(b.name);
+  });
+
+  document.getElementById('when').innerHTML =
+    DAYSHORT[zoneNow().dow] + ' ' + clockHtml(zoneNow().mins);
+
+  const list = document.getElementById('list');
+  if(!shown.length){
+    list.innerHTML = '<div class="empty"><b>Nothing matches</b>' +
+      ((document.getElementById('q').value || '').trim()
+        ? '<p>No place here matches \u201c' +
+          esc(document.getElementById('q').value.trim()) + '\u201d.</p>' +
+          '<button type="button" id="showAll">Show everything anyway</button>'
+       : happyNow ? '<p>No happy hour is running right now.</p>' +
+        '<button type="button" id="showAll">Show everything anyway</button>'
+       : onlyOpen ? '<p>Nothing open under those filters at this hour.</p>' +
+        '<button type="button" id="showAll">Show everything anyway</button>'
+       : '<p>Try clearing a filter or searching differently.</p>') + '</div>';
+    const b = document.getElementById('showAll');
+    if(b) b.addEventListener('click', () => {
+      onlyOpen = lateOnly = happyNow = eventsOnly = false; kind = null;
+      syncChips(); render();
+    });
+    renderMap();
+    return;
+  }
+
+  let html = '', i = 0;
+  for(const a of AREAS){
+    const lo = i ? AREAS[i-1].max : -1; i++;
+    const inArea = shown.filter(v => v.m > lo && v.m <= a.max);
+    if(!inArea.length) continue;
+    // The first group IS Trolley Square - the page title already says so, so it gets
+    // no heading. The later groups earn theirs: they mark places OUTSIDE the square.
+    if(i > 1){
+      const opens = inArea.filter(v => v._open === true).length;
+      const unknown = inArea.filter(v => v._open === null).length;
+      html += '<div class="group"><h2>' + a.label + '</h2><p>' +
+      (opens ? opens + ' open' : unknown ? 'hours unknown' : 'nothing open') + ' · ' + a.blurb + '</p></div>';
+    }
+    html += inArea.map(cardHtml).join('');
+  }
+  list.innerHTML = html;
+  list.querySelectorAll('.cardhit').forEach(b => {
+    b.addEventListener('click', () => openSheet(b.closest('.card').dataset.id));
+  });
+  list.querySelectorAll('.card').forEach(c => {
+    if(c.dataset.id === openId) c.classList.add('sel');
+  });
+  renderMap();
+}
+
+function cardHtml(v){
+  const s = statusLine(v);
+  const what = TYPE[v.type] + ((v.cuisines||[]).length ? ' \u00b7 ' + cuis(v.cuisines[0]) : '');
+  return '<div class="card" data-id="' + esc(v.id) + '">' +
+    '<button class="cardhit" type="button" aria-label="Details for ' + esc(v.name) + '"></button>' +
+    '<span class="cardtop">' +
+      '<span class="cname">' + esc(v.name) + '</span>' +
+      '<span class="pill ' + s.cls + '">' + s.txt + '</span>' +
+    '</span>' +
+    '<span class="cmeta">' +
+      esc(what) +
+    '</span>' +
+    (v.happyHour || v.brunch || (v.events && v.events.length)
+      ? '<span class="ctags">' +
+          (v.happyHour ? (inHappyHour(v)
+              ? '<span class="tag now">Happy hour now</span>'
+              : '<span class="tag">Happy hour ' + esc(slotLabel(v.happyHour)) + '</span>') : '') +
+          (v.brunch ? '<span class="tag">Brunch' +
+              (dayRangeLabel(v.brunch.days) ? ' ' + esc(dayRangeLabel(v.brunch.days)) : '') +
+              (slotLabel(v.brunch) ? ' ' + esc(slotLabel(v.brunch)) : '') + '</span>' : '') +
+          eventTag(v) +
+        '</span>' : '') +
+    (v.note ? '<span class="cnote">' + esc(v.note) + '</span>' : '') +
+  '</div>';
+}
+
+/* ================================ the map ================================ */
+function loadLeaflet(){
+  if(window.L) return Promise.resolve(true);
+  if(leafletP) return leafletP;
+  leafletP = new Promise(res => {
+    const css = document.createElement('link');
+    css.rel = 'stylesheet'; css.href = 'vendor/leaflet.css';
+    document.head.appendChild(css);
+    const js = document.createElement('script');
+    js.src = 'vendor/leaflet.js';
+    js.async = true; js.onload = () => res(!!window.L); js.onerror = () => res(false);
+    document.head.appendChild(js);
+  });
+  return leafletP;
+}
+function ensureMap(){
+  if(lmap) return Promise.resolve(true);
+  return loadLeaflet().then(ok => {
+    if(!ok) return false;
+    // Default view: Catherine Rooney's, 1616 Delaware Ave — the middle of the
+    // Trolley Square cluster (Gianni's is 7 m away, Kelly's Logan House 126 m), so
+    // the square opens framed rather than fitted to the whole dataset.
+    lmap = L.map('map', {zoomControl:true, attributionControl:true, zoomSnap:1})
+            .setView(MAP_HOME, MAP_HOME_ZOOM);
+    // Esri's light gray canvas is the quieter basemap, but it STOPS DEAD AT z16 —
+    // past that it returns 200 with a ~2.5 KB blank placeholder, so 16 was a hard
+    // ceiling. Trolley Square packs a dozen venues into a few hundred metres and
+    // z16 cannot separate them, so we trade the canvas for World_Street_Map, which
+    // serves real tiles to z19 from the same service and the same attribution.
+    // It carries its own labels, so the separate reference layer is gone.
+    // Desaturated in CSS (see #map .leaflet-tile) so it still reads quiet.
+    // Note Esri's tile order is {z}/{y}/{x}.
+    const ESRI = 'https://server.arcgisonline.com/ArcGIS/rest/services/';
+    const mapmsg = document.getElementById('mapmsg');
+    let tileErrs = 0;
+    const base = L.tileLayer(ESRI + 'World_Street_Map/MapServer/tile/{z}/{y}/{x}', {
+      maxZoom: 19, keepBuffer: 0,
+      attribution: 'Tiles &copy; <a href="https://www.esri.com/">Esri</a> &mdash; Esri, HERE, Garmin, &copy; OpenStreetMap contributors'
+    });
+    base.addTo(lmap);
+    // A failed provider leaves a blank grey pane that reads as "the map is broken".
+    // Wait for several failures so one slow tile does not trip it, and clear the
+    // notice as soon as a tile arrives.
+    base.on('tileerror', () => {
+      if(mapmsg && ++tileErrs >= 4) mapmsg.hidden = false;
+    });
+    base.on('tileload', () => {
+      tileErrs = 0;
+      if(mapmsg && !mapmsg.hidden) mapmsg.hidden = true;
+    });
+    lmap.on('zoomend', () => { applyClusters(); syncFitBtn(); });
+    return true;
+  });
+}
+function renderMap(){
+  if(!lmap) return;
+  const keep = new Set();
+  shown.forEach(v => {
+    keep.add(v.id);
+    if(markers[v.id]){ markers[v.id].__v = v; updateMarker(v); return; }
+    const shut = v._open !== true;
+    const icon = L.divIcon({className:'mk' + (shut ? ' shut' : ''), html:'<i></i>',
+                            iconSize:[26,26], iconAnchor:[13,13]});
+    const m = L.marker([v.lat, v.lon], {icon, title:v.name, keyboard:true,
+                                        riseOnHover:true, zIndexOffset:900});
+    m.bindTooltip(esc(v.name), {direction:'top', offset:[0,-12]});
+    m.on('click', () => openSheet(v.id));
+    m.__v = v;
+    m.addTo(lmap);
+    markers[v.id] = m;
+  });
+  Object.keys(markers).forEach(id => {
+    if(!keep.has(id)){ lmap.removeLayer(markers[id]); delete markers[id]; }
+  });
+  const key = shown.map(v => v.id).sort().join('|');
+  if(key !== fitKey){
+    if(!mapSettled){
+      mapSettled = true;
+      fitKey = key;
+      // Record the fit level WITHOUT moving, so the "Everything" button knows its
+      // state and appears when the user is zoomed in past it.
+      const z = lmap.getBoundsZoom(L.latLngBounds(shown.map(v => [v.lat, v.lon])),
+                                   false, L.point(26, 26));
+      fitZoom = isFinite(z) ? z : null;
+    } else fitAll(false);
+  }
+  applyClusters();
+  // The map now opens deeper than the fit level, so the way back to "everything"
+  // must be offered from the very first paint — not only after a zoomend fires.
+  syncFitBtn();
+}
+/* Trolley Square packs a dozen places into a few hundred metres. At any zoom that
+   shows the whole set they land on top of each other, so group whatever is within
+   a finger's width into one badge and let a tap open it up. */
+let clusterLayer = [];
+// Clusters must hold until the pins genuinely separate. With the old z16 ceiling,
+// breaking at 15 was right; now that we can reach z19, a dozen venues inside a few
+// hundred metres are still ~60px apart at z15 and would overlap with nothing to
+// group them. 18 is where they clear each other.
+const CLUSTER_R = 46, CLUSTER_MAX_ZOOM = 18;
+function applyClusters(){
+  if(!lmap) return;
+  clusterLayer.forEach(m => { if(lmap.hasLayer(m)) lmap.removeLayer(m); });
+  clusterLayer = [];
+  const z = lmap.getZoom();
+  const pts = shown.map(v => ({id:v.id, m:markers[v.id]}))
+                   .filter(o => o.m)
+                   .map(o => ({id:o.id, m:o.m, p:lmap.latLngToLayerPoint(o.m.getLatLng())}));
+  const used = new Set(), groups = [];
+  for(const a of pts){
+    if(used.has(a.id)) continue;
+    const g = [a]; used.add(a.id);
+    for(const b of pts){
+      if(!used.has(b.id) && a.p.distanceTo(b.p) <= CLUSTER_R){ g.push(b); used.add(b.id); }
+    }
+    groups.push(g);
+  }
+  const grouped = new Set();
+  if(z < CLUSTER_MAX_ZOOM){
+    groups.forEach(g => {
+      if(g.length < 2) return;
+      g.forEach(x => grouped.add(x.id));
+      const lat = g.reduce((s,x) => s + x.m.getLatLng().lat, 0) / g.length;
+      const lon = g.reduce((s,x) => s + x.m.getLatLng().lng, 0) / g.length;
+      const openN = g.filter(x => (x.m.__v || {})._open === true).length;
+      const cm = L.marker([lat, lon], {
+        icon: L.divIcon({className:'cl' + (openN ? '' : ' shut'),
+                         html:'<b>' + g.length + '</b>', iconSize:[38,38], iconAnchor:[19,19]}),
+        title: g.length + ' places here — tap to open', keyboard:true,
+        riseOnHover:true, zIndexOffset:1500});
+      cm.on('click', () => lmap.setView([lat, lon], Math.min(z + 2, 17), {animate:true}));
+      cm.addTo(lmap);
+      clusterLayer.push(cm);
+    });
+  }
+  Object.keys(markers).forEach(id => {
+    const m = markers[id], hide = grouped.has(id), on = lmap.hasLayer(m);
+    if(hide && on) lmap.removeLayer(m);
+    else if(!hide && !on && shown.some(v => v.id === id)) m.addTo(lmap);
+  });
+  paintSelection();
+}
+
+function updateMarker(v){
+  const m = markers[v.id]; if(!m) return;
+  const el = m.getElement(); if(!el) return;
+  el.classList.toggle('shut', v._open !== true);
+}
+function fitAll(animate){
+  if(!lmap || !shown.length) return;
+  lmap.fitBounds(L.latLngBounds(shown.map(v => [v.lat, v.lon])),
+                 {padding:[26,26], maxZoom:19, animate:animate !== false});
+  fitKey = shown.map(v => v.id).sort().join('|');
+  fitZoom = lmap.getZoom();
+  document.getElementById('fitbtn').hidden = true;
+}
+/* the way back to everything should appear whenever you have zoomed past it,
+   whether you got there by tapping a pin or by opening a cluster */
+function syncFitBtn(){
+  if(!lmap) return;
+  document.getElementById('fitbtn').hidden =
+    fitZoom === null || !shown.length || lmap.getZoom() <= fitZoom;
+}
+function paintSelection(){
+  Object.keys(markers).forEach(id => {
+    const el = markers[id].getElement();
+    if(el) el.classList.toggle('on', id === openId);
+  });
+}
+function rebuildMarkers(){
+  // Leaflet bakes positions and z-indices from the box it was built in; if that
+  // box was hidden, they are wrong for good. Lay them down again once it is real.
+  if(!lmap) return;
+  Object.keys(markers).forEach(id => { lmap.removeLayer(markers[id]); delete markers[id]; });
+  fitKey = '';
+  mapSettled = false;
+  renderMap();
+}
+
+/* the card that rises when a pin is tapped */
+/* give a raw record the same open/closed fields render() computed for the list,
+   so every entry point agrees about what is open */
+function decorate(raw){
+  if(!raw) return null;
+  const st = statusOf(raw.hours);
+  return Object.assign({}, raw, {_open:st.open, _close:st.close, _latest:st.latest});
+}
+document.getElementById('fitbtn').addEventListener('click', () => fitAll(true));
+
+/* ================================ detail sheet ================================ */
+function openSheet(id){
+  const v = decorate(ALL.find(x => x.id === id)); if(!v) return;
+  openId = id;
+  document.querySelectorAll('.card').forEach(c =>
+    c.classList.toggle('sel', c.dataset.id === id));
+  paintSelection();
+
+  const st = statusOf(v.hours);
+  document.getElementById('sName').textContent = v.name;
+  document.getElementById('sSub').textContent =
+    [TYPE[v.type], ((v.cuisines||[]).length ? (v.cuisines||[]).map(cuis).join(', ') : ''), (farEnough(v.m) ? yards(v.m) : '')].filter(Boolean).join(' \u00b7 ');
+
+  const s = document.getElementById('sStatus');
+  s.className = 'status ' + (st.open === true ? 'ok' : st.open === false ? 'shut' : '');
+  document.getElementById('sStatusText').textContent =
+    st.open === true ? 'Open now' + (st.close != null ? ' \u00b7 closes ' + clock(st.close) : '')
+    : st.open === false ? 'Closed right now' : 'Hours unknown';
+
+  document.getElementById('sNote').textContent = v.note || '';
+
+  document.getElementById('sDefs').innerHTML =
+    // No hours at all? Say it once, in the status pill above, and drop these two
+    // rows rather than printing the same sentence three times.
+    (v.hours ? defRow('Today', todayOf(v.hours) || 'Closed today') : '') +
+    (v.hours ? defRow('Hours', formatHours(v.hours) || 'Hours unknown') : '') +
+    (v.happyHour ? defRow('Happy hour', happyHourLine(v.happyHour)) : '') +
+    (v.brunch ? defRow('Brunch', brunchLine(v.brunch)) : '') +
+    '<div><dt>Ratings</dt><dd><a class="rate" href="' + esc(gmapsUrl(v)) +
+      '" target="_blank" rel="noreferrer">View ratings on Google</a></dd></div>' +
+    defRow('Address', v.addr || 'not recorded') +
+    defRow('Phone', v.phone || 'not recorded') +
+    (v.website ? '<div><dt>Web</dt><dd><a href="' + esc(v.website) + '" target="_blank" rel="noreferrer">' +
+      esc(domainOf(v.website)) + '</a></dd></div>' : '') +
+    (v.instagram ? '<div><dt>Instagram</dt><dd><a href="' + esc(igUrl(v)) + '" target="_blank" rel="noreferrer">' +
+      esc(igHandle(v)) + '</a></dd></div>' : '');
+
+  const evWrap = document.getElementById('sEvents');
+  const evs = v.events || [];
+  if(evs.length){
+    const nd = zoneNow().dow;
+    evWrap.hidden = false;
+    evWrap.innerHTML = '<h3>Events</h3>' + evs.map(ev => {
+      const today = eventOnDay(ev, nd);
+      return '<div class="ev' + (today ? ' today' : '') + '">' +
+        '<span class="ev-t">' + esc(ev.title) + (today ? ' \u00b7 today' : '') + '</span>' +
+        '<span class="ev-w">' + esc(evWhen(ev)) + '</span>' +
+        (ev.note ? '<span class="ev-n">' + esc(ev.note) + '</span>' : '') + '</div>';
+    }).join('');
+  } else evWrap.hidden = true;
+
+  document.getElementById('sMaps').href = gmapsUrl(v);
+  // Pre-fill the venue name so a correction arrives already identified.
+  document.getElementById('sReport').href =
+    mailto('Correction: ' + v.name, 'What is wrong or out of date?\n\n');
+  // The Untappd link only exists for venues that actually keep an Untappd page.
+  const tap = document.getElementById('sTap');
+  if(v.untappd){ tap.hidden = false; tap.href = v.untappd; }
+  else { tap.hidden = true; tap.removeAttribute('href'); }
+  document.getElementById('sLat').textContent =
+    v.lat.toFixed(4) + ', ' + v.lon.toFixed(4);
+
+  const soon = document.getElementById('sSoon');
+  if(st.open === false){
+    const n = nextOpen(v.hours);
+    if(n){
+      soon.hidden = false;
+      document.getElementById('sSoonText').textContent =
+        n.day === 0 ? 'Opens today at ' + clock(n.mins) + '.'
+        : n.day === 1 ? 'Opens tomorrow at ' + clock(n.mins) + '.'
+        : 'Opens ' + DAYNAME[(zoneNow().dow + n.day) % 7] + ' at ' + clock(n.mins) + '.';
+    } else soon.hidden = true;
+  } else soon.hidden = true;
+
+  const sh = document.getElementById('sheet');
+  sh.hidden = false;
+  requestAnimationFrame(() => {
+    sh.classList.add('on');
+    document.getElementById('scrim').classList.add('on');
+  });
+  document.body.style.overflow = 'hidden';
+  document.getElementById('sClose').focus({preventScroll:true});
+  drawMini(v);
+}
+const monthYear = iso => {
+  if(!iso) return 'unknown';
+  const [y,m] = iso.split('-');
+  return ['January','February','March','April','May','June','July','August',
+          'September','October','November','December'][(+m)-1] + ' ' + y;
+};
+/* Happy hour / brunch render off the same day+time shape as the hours tag. */
+const DOWKEY = {mo:0,tu:1,we:2,th:3,fr:4,sa:5,su:6};  // Monday-first, so a weekend reads Sat–Sun
+const DAYSHORT_M = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+function dayRangeLabel(days){
+  if(!Array.isArray(days) || !days.length) return '';
+  const idx = days.map(d => DOWKEY[String(d).toLowerCase().slice(0,2)])
+                   .filter(n => n != null).sort((a,b) => a - b);
+  if(!idx.length) return '';
+  if(idx.length === 7) return 'Every day';
+  const parts = []; let i = 0;
+  while(i < idx.length){
+    let j = i;
+    while(j + 1 < idx.length && idx[j+1] === idx[j] + 1) j++;
+    parts.push(idx[i] === idx[j] ? DAYSHORT_M[idx[i]]
+                                 : DAYSHORT_M[idx[i]] + '\u2013' + DAYSHORT_M[idx[j]]);
+    i = j + 1;
+  }
+  return parts.join(', ');
+}
+function hmToMin(s){
+  const m = /^(\d{1,2}):(\d{2})$/.exec(String(s == null ? '' : s).trim());
+  if(!m) return null;
+  return (+m[1] === 24 && +m[2] === 0) ? 1440 : (+m[1]) * 60 + (+m[2]);
+}
+function slotLabel(o){
+  if(!o) return '';
+  const a = hmToMin(o.start), b = hmToMin(o.end);
+  return (a == null || b == null) ? '' : clock(a) + '\u2013' + clock(b);
+}
+function happyHourLine(hh){
+  if(!hh) return '';
+  return [dayRangeLabel(hh.days), slotLabel(hh)].filter(Boolean).join(' ') +
+         (hh.deal ? ' \u00b7 ' + hh.deal : '');
+}
+function brunchLine(br){
+  if(!br) return '';
+  return [dayRangeLabel(br.days), slotLabel(br)].filter(Boolean).join(' ');
+}
+function igUrl(v){
+  const s = String(v.instagram == null ? '' : v.instagram).trim();
+  if(!s) return '';
+  return /^https?:\/\//i.test(s) ? s : 'https://instagram.com/' + s.replace(/^@/, '');
+}
+function igHandle(v){
+  const s = String(v.instagram == null ? '' : v.instagram).trim();
+  if(/^https?:\/\//i.test(s)) return '@' + s.replace(/\/+$/, '').split('/').pop();
+  return s ? '@' + s.replace(/^@/, '') : '';
+}
+function eventOnDay(ev, dow){
+  return Array.isArray(ev.days) && ev.days.some(d => DOWCODE.indexOf(String(d).toLowerCase().slice(0,2)) === dow);
+}
+function evWhen(ev){
+  const d = dayRangeLabel(ev.days);
+  const a = hmToMin(ev.start), b = hmToMin(ev.end);
+  const t = a == null ? '' : (b != null ? clock(a) + '\u2013' + clock(b) : clock(a));
+  return [d, t].filter(Boolean).join(' ');
+}
+function nextEvent(v){
+  const evs = v.events || [];
+  if(!evs.length) return null;
+  const n = zoneNow(); if(n.dow < 0) return null;
+  let best = null;
+  for(const ev of evs){
+    for(const d of (ev.days || [])){
+      const idx = DOWCODE.indexOf(String(d).toLowerCase().slice(0,2));
+      if(idx < 0) continue;
+      const dist = (idx - n.dow + 7) % 7;
+      if(!best || dist < best.dist) best = {ev, dist, dow: idx};
+    }
+  }
+  return best;
+}
+function hasEventsToday(v){
+  const n = zoneNow();
+  return (v.events || []).some(ev => eventOnDay(ev, n.dow));
+}
+function eventTag(v){
+  const b = nextEvent(v);
+  if(!b) return '';
+  const when = b.dist === 0 ? 'today' : DAYSHORT[b.dow];
+  return '<span class="tag' + (b.dist === 0 ? ' now' : '') + '">' + esc(b.ev.title) + ' \u00b7 ' + when + '</span>';
+}
+const DOWCODE = ['su','mo','tu','we','th','fr','sa'];   // index by JS getDay()
+function inHappyHour(v){
+  const hh = v.happyHour;
+  if(!hh || !hh.days || !hh.start || !hh.end) return false;
+  const n = zoneNow();
+  if(n.dow < 0) return false;
+  const code = DOWCODE[n.dow];
+  if(!hh.days.some(d => String(d).toLowerCase().slice(0,2) === code)) return false;
+  const a = hmToMin(hh.start), b = hmToMin(hh.end);
+  if(a == null || b == null) return false;
+  return b >= a ? (n.mins >= a && n.mins < b) : (n.mins >= a || n.mins < b);  // past-midnight ok
+}
+const defRow = (k, val) => '<div><dt>' + k + '</dt><dd>' + esc(val) + '</dd></div>';
+const domainOf = u => {
+  try { return new URL(u).hostname.replace(/^www\./,''); }
+  catch(e){ return String(u).replace(/^https?:\/\//,'').replace(/^www\./,'').split('/')[0]; }
+};
+function closeSheet(){
+  const sh = document.getElementById('sheet');
+  sh.classList.remove('on');
+  document.getElementById('scrim').classList.remove('on');
+  document.body.style.overflow = '';
+  if(miniMap){ miniMap.remove(); miniMap = null; }
+  document.getElementById('mini').innerHTML = '';
+  setTimeout(() => { sh.hidden = true; }, 320);
+}
+document.getElementById('sClose').addEventListener('click', closeSheet);
+document.getElementById('grip').addEventListener('click', closeSheet);
+document.getElementById('scrim').addEventListener('click', closeSheet);
+window.addEventListener('hashchange', () => setView(hashToView(), true));
+document.addEventListener('keydown', e => {
+  if(e.key !== 'Escape') return;
+  if(!document.getElementById('sheet').hidden) closeSheet();
+});
+
+function drawMini(v){
+  const host = document.getElementById('mini');
+  loadLeaflet().then(ok => {
+    if(!ok){
+      host.className = 'mapfallback';
+      host.textContent = 'Map unavailable \u2014 use Google Maps above.';
+      return;
+    }
+    host.className = 'minimap';
+    host.innerHTML = '';
+    if(miniMap){ miniMap.remove(); miniMap = null; }
+    // built fresh each open so Leaflet always measures a container with real size
+    miniMap = L.map(host, {zoomControl:false, attributionControl:false, dragging:false,
+                           scrollWheelZoom:false, doubleClickZoom:false, boxZoom:false,
+                           keyboard:false, tap:false}).setView([v.lat, v.lon], 16);
+    L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}',
+                {maxZoom:19}).addTo(miniMap);
+    const shut = statusOf(v.hours).open !== true;
+    L.marker([v.lat, v.lon], {
+      zIndexOffset: 1000,
+      icon: L.divIcon({className:'mk' + (shut ? ' shut' : ''), html:'<i></i>',
+                       iconSize:[26,26], iconAnchor:[13,13]})
+    }).addTo(miniMap);
+    setTimeout(() => { if(miniMap) miniMap.invalidateSize(); }, 130);
+  });
+}
+
+/* ================================ list / map switch ================================ */
+/* ================================ events view ================================ */
+function evMin(ev){ const m = hmToMin(ev.start); return m == null ? 9999 : m; }
+function eventOccurrences(){
+  const n = zoneNow(); if(n.dow < 0) return [];
+  const out = [];
+  for(const v of ALL){
+    for(const ev of (v.events || [])){
+      for(const d of (ev.days || [])){
+        const idx = DOWCODE.indexOf(String(d).toLowerCase().slice(0,2));
+        if(idx < 0) continue;
+        out.push({v, ev, dow: idx, dist: (idx - n.dow + 7) % 7});
+      }
+    }
+  }
+  out.sort((a,b) => a.dist - b.dist || evMin(a.ev) - evMin(b.ev) || a.ev.title.localeCompare(b.ev.title));
+  return out;
+}
+const EV_NOTICE = '<p class="disc">Weekly events may shift or change based on holidays etc.<br>Check with the venue for the most up to date schedule.</p>';
+function renderEvents(){
+  const host = document.getElementById('events');
+  const occ = eventOccurrences();
+  if(!occ.length){
+    host.innerHTML = '<div class="empty"><b>No events listed</b>' +
+      '<p>Nothing on the calendar yet.</p></div>';
+    return;
+  }
+  let html = EV_NOTICE, last = -1;
+  for(const o of occ){
+    if(o.dist !== last){
+      last = o.dist;
+      html += '<div class="group"><h2>' +
+        (o.dist === 0 ? 'Today' : o.dist === 1 ? 'Tomorrow' : DAYNAME[o.dow]) + '</h2></div>';
+    }
+    html += '<button class="evrow' + (o.dist === 0 ? ' today' : '') + '" type="button" data-id="' +
+      esc(o.v.id) + '"><span class="evtime">' +
+      (o.ev.start ? esc(clock(hmToMin(o.ev.start))) : 'All day') + '</span>' +
+      '<span class="evbody"><span class="evtitle">' + esc(o.ev.title) + '</span>' +
+      '<span class="evwhere">' + esc(o.v.name) +
+      (o.ev.note ? ' \u00b7 ' + esc(o.ev.note) : '') + '</span></span></button>';
+  }
+  host.innerHTML = html;
+  // EXPERIMENT — zebra striping. Delete this block to remove it.
+  host.querySelectorAll('.evrow').forEach((r, i) => r.classList.toggle('alt', i % 2 === 1));
+  host.querySelectorAll('.evrow').forEach(b =>
+    b.addEventListener('click', () => openSheet(b.dataset.id)));
+}
+function hashToView(){
+  const h = location.hash;
+  return h === '#map' ? 'map' : (h === '#events' ? 'events' : 'list');
+}
+function setView(v, silent){
+  view = v;
+  document.body.classList.toggle('mapview', v === 'map');
+  document.body.classList.toggle('eventsview', v === 'events');
+  document.querySelectorAll('#seg button').forEach(b =>
+    b.setAttribute('aria-pressed', String(b.dataset.v === v)));
+  if(!silent){
+    const want = v === 'map' ? '#map' : (v === 'events' ? '#events' : '');
+    if((location.hash || '') !== want) history.replaceState(null, '', want || location.pathname + location.search);
+  }
+  if(v === 'map'){
+    ensureMap().then(ok => {
+      if(!ok) return;
+      setTimeout(() => { lmap.invalidateSize(); rebuildMarkers(); }, 60);
+    });
+  }
+  if(v === 'events') renderEvents();
+}
+document.querySelectorAll('#seg button').forEach(b =>
+  b.addEventListener('click', () => setView(b.dataset.v)));
+// The brand doubles as the route to the list view (href="#list"), but as a real
+// anchor the browser ALSO scrolls #list to the top of the viewport. The sticky bar
+// is 169px tall, so the first entry slides up behind it and the list looks like it
+// jumped down a row. Suppress the default scroll and drive the view ourselves.
+document.querySelector('.brand').addEventListener('click', e => {
+  e.preventDefault();
+  // setView already syncs the URL through history.replaceState (which does NOT scroll).
+  // Assigning location.hash here would re-introduce the fragment scroll we are
+  // preventing, and "#list" is not even this app's list route — the list is the
+  // empty hash; only #map and #events are named.
+  setView('list');
+});
+setView(hashToView(), true);
+
+/* ================================ wiring ================================ */
+const qEl = document.getElementById('q');
+qEl.addEventListener('input', () => {
+  document.getElementById('qClear').hidden = !qEl.value;
+  render();
+});
+document.getElementById('qClear').addEventListener('click', () => {
+  qEl.value = ''; document.getElementById('qClear').hidden = true; qEl.focus(); render();
+});
+
+if(hashToView() === 'map') loadLeaflet();     // start the CDN trip in parallel
+fetch('venues.json?v=26').then(r => r.json()).then(data => {
+  // OpenStreetMap does not retire closed businesses, so a record existing is not
+  // evidence a place is still trading. Anything confirmed closed is pulled out
+  // rather than shown as if it were open.
+  ALL = data.filter(v => v.status !== 'closed');
+  buildChips();
+  render();
+  document.getElementById('footMail').href = mailto('Trolley Square guide');
+  wireInstall();
+  document.getElementById('foot').hidden = false;
+  if(view === 'events') renderEvents();
+  // NB: do NOT call setView('map') here — the initial setView already initialised
+  // Leaflet, and calling ensureMap twice throws "Map container is already initialized".
+}).catch(e => {
+  // Log the real error. This catch also covers render(), so a bug in the UI used to
+  // surface as "venues.json could not load" - a network message for a code fault,
+  // which sends you looking in the wrong place entirely.
+  console.error('venues.json load or render failed:', e);
+  document.getElementById('list').innerHTML =
+    '<div class="empty"><b>Couldn\u2019t load the places</b>' +
+    '<p>The list didn\u2019t download. Check your connection and reload the page. ' +
+    'If it keeps happening, tell us \u2014 the details are in the footer.</p>' +
+    '<button type="button" onclick="location.reload()">Try again</button></div>';
+});
+</script>
+</body>
+</html>
