@@ -182,3 +182,46 @@ test.describe('happy hour is untouched by all of the above', () => {
     await expect(page.locator('#list .card')).toHaveCount(n);
   });
 });
+
+test.describe('the happy hour tag on a card is a "today" fact', () => {
+  // A venue whose happy hour is Mo-Fr must not print "Happy hour 4pm-7pm" on a
+  // Saturday. The tag carries only a time range and never days, so on a day with no
+  // happy hour it reads as "available now" -- Grotto Pizza (Mo-Fr) was showing exactly
+  // that on a weekend. The full days belong to the detail sheet, not the day's view.
+  for (const c of [
+    { iso: '2026-12-12T17:00:00Z', dow: 6, why: 'Sat 12:00' },
+    { iso: '2026-12-13T17:00:00Z', dow: 0, why: 'Sun 12:00' },
+    { iso: '2026-12-09T17:00:00Z', dow: 3, why: 'Wed 12:00' },
+  ]) {
+    test(`${c.why}: tagged on exactly the venues that do happy hour that day`, async ({ page }) => {
+      await gotoFrozen(page, c.iso);
+      await chip(page, 'open').click(); // drop the default filter so every card renders
+      await expect(page.locator('#list .card')).toHaveCount(VENUES.length);
+
+      const tagged = await page.locator('#list .card').evaluateAll(cards =>
+        cards
+          .filter(card => [...card.querySelectorAll('.ctags .tag')]
+            .some(t => t.textContent.includes('Happy hour')))
+          .map(card => card.dataset.id)
+          .sort());
+
+      const expected = VENUES.filter(v => dayMatch(v.happyHour, c.dow)).map(v => v.id).sort();
+      expect(tagged).toEqual(expected);
+    });
+  }
+
+  test('the detail sheet still carries the full days on a day with no happy hour', async ({ page }) => {
+    await gotoFrozen(page, '2026-12-12T17:00:00Z'); // Saturday
+    const v = VENUES.find(x => x.happyHour && !dayMatch(x.happyHour, 6));
+    expect(v, 'no venue has a weekend-free happy hour, so this test proves nothing').toBeTruthy();
+
+    await chip(page, 'open').click(); // ensure the chosen venue is in the list
+    await page.locator(`#list .card[data-id="${v.id}"] .cardhit`).click();
+
+    // The sheet is the record rather than the day's view, so the days stay here.
+    const txt = await page.locator('#sheet').evaluate(el => el.textContent);
+    expect(txt).toContain('Happy hour');
+    expect(txt).toMatch(/\b(Mo|Tu|We|Th|Fr|Sa|Su)/);
+  });
+});
+
