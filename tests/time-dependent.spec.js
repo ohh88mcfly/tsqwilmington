@@ -210,18 +210,32 @@ test.describe('the happy hour tag on a card is a "today" fact', () => {
     });
   }
 
-  test('the detail sheet still carries the full days on a day with no happy hour', async ({ page }) => {
+  test('every happy hour and brunch row in the sheet names its days', async ({ page }) => {
     await gotoFrozen(page, '2026-12-12T17:00:00Z'); // Saturday
-    const v = VENUES.find(x => x.happyHour && !dayMatch(x.happyHour, 6));
-    expect(v, 'no venue has a weekend-free happy hour, so this test proves nothing').toBeTruthy();
+    await chip(page, 'open').click();               // so every card is in the list
 
-    await chip(page, 'open').click(); // ensure the chosen venue is in the list
-    await page.locator(`#list .card[data-id="${v.id}"] .cardhit`).click();
+    const slots = VENUES.flatMap(v => [
+      v.happyHour ? { id: v.id, label: 'Happy hour', days: v.happyHour.days } : null,
+      v.brunch    ? { id: v.id, label: 'Brunch',     days: v.brunch.days    } : null,
+    ].filter(Boolean));
+    expect(slots.length, 'venues.json carries no happy hour or brunch at all').toBeGreaterThan(0);
 
-    // The sheet is the record rather than the day's view, so the days stay here.
-    const txt = await page.locator('#sheet').evaluate(el => el.textContent);
-    expect(txt).toContain('Happy hour');
-    expect(txt).toMatch(/\b(Mo|Tu|We|Th|Fr|Sa|Su)/);
+    // A row that shows only a clock -- "Happy hour 4pm-7pm" with no days -- reads as if
+    // it ran every day. That is the detail-view half of the bug the card had.
+    const DAYNAME = /\b(Mon|Tue|Wed|Thu|Fri|Sat|Sun|Every day)\b/;
+    const checked = [];
+    for (const s of slots) {
+      await page.evaluate(id => openSheet(id), s.id); // the app's own entry point
+      const rows = await page.locator('#sDefs > div').evaluateAll(divs =>
+        divs.map(d => [d.querySelector('dt') ? d.querySelector('dt').textContent : '',
+                       d.querySelector('dd') ? d.querySelector('dd').textContent : '']));
+      const row = rows.find(([dt]) => dt === s.label);
+      expect(row, `${s.id}: the sheet has no ${s.label} row`).toBeTruthy();
+      expect(row[1], `${s.id} ${s.label} is "${row[1]}", which names no day, though venues.json says ${JSON.stringify(s.days)}`)
+        .toMatch(DAYNAME);
+      checked.push(`${s.id} ${s.label}`);
+    }
+    expect(checked.length).toBe(slots.length);
   });
 });
 
