@@ -840,6 +840,20 @@ function render(){
 
 function cardHtml(v){
   const s = statusLine(v);
+  // Happy hour is a "today" fact on the card, so a day that has none must show none.
+  // The tag carries only a time range and never days, so printing it for a Mo-Fr happy
+  // hour on a Saturday reads as "available now". The full days live in the detail
+  // sheet, which is the whole record rather than the day's view.
+  const hhTag = (v.happyHour && slotOnDay(v.happyHour))
+    ? (inHappyHour(v)
+        ? '<span class="tag now">Happy hour now</span>'
+        : '<span class="tag">Happy hour ' + esc(slotLabel(v.happyHour)) + '</span>')
+    : '';
+  const tags = hhTag +
+    (v.brunch ? '<span class="tag">Brunch' +
+        (dayRangeLabel(v.brunch.days) ? ' ' + esc(dayRangeLabel(v.brunch.days)) : '') +
+        (slotLabel(v.brunch) ? ' ' + esc(slotLabel(v.brunch)) : '') + '</span>' : '') +
+    eventTag(v);
   const what = TYPE[v.type] + ((v.cuisines||[]).length ? ' \u00b7 ' + cuis(v.cuisines[0]) : '');
   return '<div class="card" data-id="' + esc(v.id) + '">' +
     '<button class="cardhit" type="button" aria-label="Details for ' + esc(v.name) + '"></button>' +
@@ -850,16 +864,7 @@ function cardHtml(v){
     '<span class="cmeta">' +
       esc(what) +
     '</span>' +
-    (v.happyHour || v.brunch || (v.events && v.events.length)
-      ? '<span class="ctags">' +
-          (v.happyHour ? (inHappyHour(v)
-              ? '<span class="tag now">Happy hour now</span>'
-              : '<span class="tag">Happy hour ' + esc(slotLabel(v.happyHour)) + '</span>') : '') +
-          (v.brunch ? '<span class="tag">Brunch' +
-              (dayRangeLabel(v.brunch.days) ? ' ' + esc(dayRangeLabel(v.brunch.days)) : '') +
-              (slotLabel(v.brunch) ? ' ' + esc(slotLabel(v.brunch)) : '') + '</span>' : '') +
-          eventTag(v) +
-        '</span>' : '') +
+    (tags ? '<span class="ctags">' + tags + '</span>' : '') +
     (v.note ? '<span class="cnote">' + esc(v.note) + '</span>' : '') +
   '</div>';
 }
@@ -1228,6 +1233,16 @@ function eventTag(v){
 const DOWCODE = ['su','mo','tu','we','th','fr','sa'];   // index by JS getDay()
 /* "Running now": a {days,start,end} slot whose day is today and whose window
    contains this minute. Happy hour is the only thing on the site that means this. */
+/* Day only, no clock: "does this place do this on today's date at all". The card tag
+   needs this before it prints a time range -- a Mo-Fr happy hour printed on a Saturday
+   as "Happy hour 4-7pm" carries no days, so it reads as available now when it is not. */
+function slotOnDay(o){
+  if(!o || !o.days) return false;
+  const n = zoneNow();
+  if(n.dow < 0) return false;
+  const code = DOWCODE[n.dow];
+  return o.days.some(d => String(d).toLowerCase().slice(0,2) === code);
+}
 function slotRunning(o){
   if(!o || !o.days || !o.start || !o.end) return false;
   const n = zoneNow();
