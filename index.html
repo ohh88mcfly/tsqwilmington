@@ -688,8 +688,10 @@ const AREAS = [
 ];
 const CHIPS = [
   {k:'open',  label:'Open now', led:true},
-  {k:'happy', label:'Happy hour', led:true},
+  // Brunch leads on a weekend: it is why anyone is looking on a Sat/Sun morning,
+  // and on a weekday it drops out of this list entirely (see buildChips).
   {k:'brunch',label:'Brunch', led:true, weekend:true},
+  {k:'happy', label:'Happy hour', led:true},
   {k:'events',label:'Events today'},
   {k:'eat',   label:'Eat'},
   {k:'drink', label:'Drink'},
