@@ -49,6 +49,11 @@ jobs:
   links:
     name: Broken links
     runs-on: ubuntu-latest
+    # variants/ holds alternative design concepts kept for rollback. Each one is a
+    # drop-in replacement for index.html, so its asset paths are relative to the REPO
+    # ROOT by design and resolve to nothing from inside variants/. Checking them here
+    # produced six permanent errors that drowned out real ones -- this job has been red
+    # on every run since variants/ was committed, which makes it worthless as a signal.
     steps:
       - uses: actions/checkout@v4
       - name: Check links
@@ -62,6 +67,7 @@ jobs:
             --exclude-path node_modules
             --exclude-path tools/drafts
             --exclude-path outline.html
+            --exclude-path variants
             --exclude localhost
             --exclude '^mailto:'
             './**/*.md' './**/*.html'
