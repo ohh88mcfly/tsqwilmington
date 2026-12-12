@@ -471,7 +471,7 @@ const MAP_HOME = [39.75725, -75.56179], MAP_HOME_ZOOM = 17;
 // away the default view. This lets the FIRST paint keep it, while later filter
 // changes still fit as before.
 let mapSettled = false;
-let kind = null, onlyOpen = true, lateOnly = false, happyNow = false, eventsOnly = false;
+let kind = null, onlyOpen = true, lateOnly = false, happyNow = false, brunchNow = false, eventsOnly = false;
 
 /* ================================ hours ================================ */
 function splitDayGroups(spec){
@@ -548,10 +548,21 @@ let colonOn = true;
    skipped entirely under prefers-reduced-motion — WCAG 2.2.2 wants anything that
    blinks for more than five seconds to be stoppable, and a pulsing clock is the
    textbook case that setting is meant to silence. */
+let weekendShown = null;   // the weekend-ness the chip row was built for; null = not built yet
 function tickClock(){
   const n = zoneNow();
   const el = document.getElementById('when');
   el.innerHTML = DAYSHORT[n.dow] + ' ' + clockHtml(n.mins);
+  // A page left open across midnight has to grow or drop the brunch chip, and drop
+  // the filter with it, or the chip vanishes while still hiding places. Compare
+  // against the day the row was built for, stamped by buildChips -- if the tick
+  // stamped it itself, a rollover landing before the first tick would be swallowed
+  // and the chip would linger on a weekday.
+  const wknd = n.dow === 0 || n.dow === 6;
+  if(weekendShown !== null && weekendShown !== wknd){
+    if(!wknd) brunchNow = false;
+    buildChips(); render();
+  }
   if(stillMotion.matches){ el.querySelector('.cln').style.opacity = '1'; return; }
   colonOn = !colonOn;
   el.querySelector('.cln').style.opacity = colonOn ? '1' : '0';
@@ -678,6 +689,7 @@ const AREAS = [
 const CHIPS = [
   {k:'open',  label:'Open now', led:true},
   {k:'happy', label:'Happy hour', led:true},
+  {k:'brunch',label:'Brunch', led:true, weekend:true},
   {k:'events',label:'Events today'},
   {k:'eat',   label:'Eat'},
   {k:'drink', label:'Drink'},
@@ -699,11 +711,16 @@ function inKind(v, k){
 
 function buildChips(){
   const host = document.getElementById('chips');
-  host.innerHTML = CHIPS.map(c => {
+  // Brunch is a weekend meal: its chip exists only on Sat/Sun, in the venue's clock.
+  const weekend = isBrunchDay();
+  weekendShown = weekend;   // stamp the row with the day it was built for
+  host.innerHTML = CHIPS.filter(c => !c.weekend || weekend).map(c => {
     const n = KIND_OF[c.k]
       ? '<span class="n">' + ALL.filter(v => inKind(v, c.k)).length + '</span>'
       : c.k === 'happy'
         ? '<span class="n">' + ALL.filter(inHappyHour).length + '</span>'
+      : c.k === 'brunch'
+        ? '<span class="n">' + ALL.filter(inBrunch).length + '</span>'
       : c.k === 'events'
         ? '<span class="n">' + ALL.filter(hasEventsToday).length + '</span>' : '';
     return '<button class="chip" type="button" data-k="' + c.k + '" aria-pressed="false">' +
@@ -714,6 +731,7 @@ function buildChips(){
     if(k === 'open') onlyOpen = !onlyOpen;
     else if(k === 'late') lateOnly = !lateOnly;
     else if(k === 'happy') happyNow = !happyNow;
+    else if(k === 'brunch') brunchNow = !brunchNow;
     else if(k === 'events') eventsOnly = !eventsOnly;
     else kind = (kind === k) ? null : k;
     syncChips(); render();
@@ -725,7 +743,8 @@ function syncChips(){
     const k = b.dataset.k;
     b.setAttribute('aria-pressed', String(
       k === 'open' ? onlyOpen : k === 'late' ? lateOnly :
-      k === 'happy' ? happyNow : k === 'events' ? eventsOnly : kind === k));
+      k === 'happy' ? happyNow : k === 'brunch' ? brunchNow :
+      k === 'events' ? eventsOnly : kind === k));
   });
 }
 
@@ -739,6 +758,9 @@ function matches(v, q){
   if(onlyOpen && !q && st.open === false) return false;
   if(lateOnly && !q && st.latest < 22*60) return false;
   if(happyNow && !q && !inHappyHour(v)) return false;
+  // Also gated on the day: if the page is left open into a weekday the chip goes
+  // away, and the filter must not keep hiding places behind a control nobody can see.
+  if(brunchNow && isBrunchDay() && !q && !inBrunch(v)) return false;
   if(eventsOnly && !q && !hasEventsToday(v)) return false;
   if(q){
     const hay = (v.name + ' ' + (v.cuisines||[]).join(' ') + ' ' + TYPE[v.type] + ' ' +
@@ -771,12 +793,14 @@ function render(){
           '<button type="button" id="showAll">Show everything anyway</button>'
        : happyNow ? '<p>No happy hour is running right now.</p>' +
         '<button type="button" id="showAll">Show everything anyway</button>'
+       : brunchNow ? '<p>No brunch is being served right now.</p>' +
+        '<button type="button" id="showAll">Show everything anyway</button>'
        : onlyOpen ? '<p>Nothing open under those filters at this hour.</p>' +
         '<button type="button" id="showAll">Show everything anyway</button>'
        : '<p>Try clearing a filter or searching differently.</p>') + '</div>';
     const b = document.getElementById('showAll');
     if(b) b.addEventListener('click', () => {
-      onlyOpen = lateOnly = happyNow = eventsOnly = false; kind = null;
+      onlyOpen = lateOnly = happyNow = brunchNow = eventsOnly = false; kind = null;
       syncChips(); render();
     });
     renderMap();
@@ -1196,17 +1220,24 @@ function eventTag(v){
   return '<span class="tag' + (b.dist === 0 ? ' now' : '') + '">' + esc(b.ev.title) + ' \u00b7 ' + when + '</span>';
 }
 const DOWCODE = ['su','mo','tu','we','th','fr','sa'];   // index by JS getDay()
-function inHappyHour(v){
-  const hh = v.happyHour;
-  if(!hh || !hh.days || !hh.start || !hh.end) return false;
+/* One predicate for every {days,start,end} slot we show as "running now" — happy
+   hour and brunch are the same shape, so they cannot drift apart. */
+function slotRunning(o){
+  if(!o || !o.days || !o.start || !o.end) return false;
   const n = zoneNow();
   if(n.dow < 0) return false;
   const code = DOWCODE[n.dow];
-  if(!hh.days.some(d => String(d).toLowerCase().slice(0,2) === code)) return false;
-  const a = hmToMin(hh.start), b = hmToMin(hh.end);
+  if(!o.days.some(d => String(d).toLowerCase().slice(0,2) === code)) return false;
+  const a = hmToMin(o.start), b = hmToMin(o.end);
   if(a == null || b == null) return false;
   return b >= a ? (n.mins >= a && n.mins < b) : (n.mins >= a || n.mins < b);  // past-midnight ok
 }
+function inHappyHour(v){ return slotRunning(v.happyHour); }
+/* Brunch is a weekend meal, and "weekend" is the venue's weekend: zoneNow() reads
+   TZ (America/New_York), never the visitor's device. A phone in California at
+   9:30pm Saturday is already Sunday in Wilmington, and Sunday is what brunch means. */
+function isBrunchDay(){ const n = zoneNow(); return n.dow === 0 || n.dow === 6; }   // 0 = Sun, 6 = Sat
+function inBrunch(v){ return slotRunning(v.brunch); }
 const defRow = (k, val) => '<div><dt>' + k + '</dt><dd>' + esc(val) + '</dd></div>';
 const domainOf = u => {
   try { return new URL(u).hostname.replace(/^www\./,''); }
