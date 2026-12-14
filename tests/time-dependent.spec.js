@@ -250,7 +250,7 @@ test.describe('the chip dot reports availability, not the pressed state', () => 
   const available = (page, k) => page.evaluate(k => ({
     open:   () => ALL.some(v => statusOf(v.hours).open === true),
     happy:  () => ALL.some(inHappyHour),
-    brunch: () => ALL.some(inBrunch),
+    brunch: () => ALL.some(v => slotRunning(v.brunch)),
     events: () => ALL.some(hasEventsToday),
     late:   () => ALL.some(v => statusOf(v.hours).latest >= 22 * 60),
   })[k](), k);
@@ -292,10 +292,13 @@ test.describe('the chip dot reports availability, not the pressed state', () => 
         const want = await available(page, d.k);
         expect(d.on, `${t.why}: the ${d.k} dot is ${d.on ? 'green' : 'grey'}, availability is ${want}`)
           .toBe(want);
-        // Where the chip also shows a number, light and number are the same question
-        // and must give the same answer.
-        if (d.n !== null) expect(d.on, `${t.why}: ${d.k} shows ${d.n} but its dot says ${d.on}`)
-          .toBe(d.n > 0);
+        // Where the chip also shows a number, the light and the number normally answer
+        // the same question. Brunch is the deliberate exception: its number counts who
+        // serves brunch today -- the list pressing it produces -- while its dot asks
+        // whether any of them is serving right now, so the two can differ after the
+        // kitchens shut while the day is still a brunch day.
+        if (d.n !== null && d.k !== 'brunch')
+          expect(d.on, `${t.why}: ${d.k} shows ${d.n} but its dot says ${d.on}`).toBe(d.n > 0);
       }
     });
   }
@@ -338,9 +341,49 @@ test.describe('the chip dot reports availability, not the pressed state', () => 
     const open = all.find(x => x.k === 'open');
     expect(open.pressed, 'Open now is no longer the default filter').toBe(true);
     expect(open.on, 'nothing is open, yet the Open now dot is green').toBe(false);
+    // Brunch is the one chip whose number and dot answer different questions: nine
+    // places do brunch today, but at 4am none of them is serving it, so the light is out.
     const brunch = all.find(x => x.k === 'brunch');
-    expect(brunch.on, 'brunch is served today, yet its dot is grey').toBe(true);
-    expect(brunch.n).toBeGreaterThan(0);
+    expect(brunch.n, 'the count no longer lists who serves brunch today').toBeGreaterThan(0);
+    expect(brunch.on, 'brunch is not being served at 4am, yet its dot is green').toBe(false);
+  });
+
+  test('the brunch dot tracks who is serving now, not who serves today', async ({ page }) => {
+    const at = async iso => {
+      await gotoFrozen(page, iso);
+      return (await dots(page)).find(x => x.k === 'brunch');
+    };
+    // Sunday 09:00 ET: every one of them does brunch today, but the kitchens open at 10.
+    const before = await at('2026-12-13T14:00:00Z');
+    expect(before.on, 'nothing is serving brunch at 9am, yet the dot is green').toBe(false);
+    expect(before.n, 'the count is the size of the list, so it stays up').toBeGreaterThan(0);
+    // Sunday 11:30 ET: service is on, so the light is.
+    const during = await at('2026-12-13T16:30:00Z');
+    expect(during.on, 'brunch is being served at 11:30 and the dot is out').toBe(true);
+    expect(during.n, 'the count changed with the clock -- it should not').toBe(before.n);
+  });
+
+  test('an events-view heading names the date, not only the weekday', async ({ page }) => {
+    await gotoFrozen(page, '2026-12-19T18:00:00Z');   // Sat 19 Dec, 13:00 ET -- a match today
+    await page.evaluate(() => setView('events'));
+    await page.waitForSelector('#events .group h2');
+    const heads = await page.locator('#events .group h2').allTextContents();
+    expect(heads.length, 'the events view has no headings').toBeGreaterThan(0);
+    const DATED = /\b(Mon|Tue|Wed|Thu|Fri|Sat|Sun) \d{1,2} (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\b/;
+    for (const h of heads)
+      expect(h, `the heading "${h}" names no date`).toMatch(DATED);
+    // Today and Tomorrow are kept, but only alongside the date.
+    expect(heads[0], 'the nearest group is not labelled Today').toContain('Today');
+    expect(heads[0]).toMatch(DATED);
+  });
+
+  test('a weekly event row shows the date of its next occurrence', async ({ page }) => {
+    await gotoFrozen(page, '2026-12-13T14:00:00Z');   // Sun 13 Dec
+    const single = await page.evaluate(() => evWhen({days: ['tu'], start: '19:00', end: '22:00'}));
+    expect(single, 'a one-day event lost its weekday or its date').toMatch(/^Tue 15 Dec, 7pm\u201310pm$/);
+    const range = await page.evaluate(() => evWhen({days: ['sa', 'su'], start: '10:00', end: '14:00'}));
+    expect(range, 'a multi-day event lost its day range or its date')
+      .toMatch(/^Sat\u2013Sun \u00b7 Sun 13 Dec, 10am\u20132pm$/);
   });
 
   // The light has to be legible on the chip it sits on, and that background changes with
