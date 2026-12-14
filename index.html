@@ -1479,7 +1479,7 @@ function eventOccurrences(){
                     evTitle(a).localeCompare(evTitle(b)));
   return out;
 }
-const EV_NOTICE = '<p class="disc">All times Eastern. Weekly events may shift or change based on holidays etc.<br>Check with the venue for the most up to date schedule.</p>';
+const EV_NOTICE = '<p class="disc">Weekly events may shift or change based on holidays etc.<br>Check with the venue for the most up to date schedule.</p>';
 function renderEvents(){
   const host = document.getElementById('events');
   const occ = eventOccurrences();
