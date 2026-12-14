@@ -25,13 +25,14 @@ KNOWN = {
     "lat", "lon", "m", "price", "happyHour", "note", "conf",
     "signature", "brunch", "tags", "osmEdited", "osmVersion", "source",
     "osmAgeDays", "osmStale", "status", "statusNote", "statusSource",
-    "instagram", "sample", "events",
+    "instagram", "sample", "events", "fixtures", "fixturesSource", "fixturesChecked",
     "patio", "reservations", "reservationUrl", "untappd",
 }
 # Trolley Square and 2 km around it. Catches a swapped or mistyped coordinate.
 LAT_RANGE = (39.70, 39.81)
 LON_RANGE = (-75.62, -75.51)
 TIME_RE = re.compile(r"^([01]?\d|2[0-4]):([0-5]\d)$")
+DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 
 errors: list[str] = []
 warnings: list[str] = []
@@ -174,6 +175,29 @@ def main(path: str) -> int:
                         check_slot(where, e, el, end_required=False)
                     elif e.get("end") is not None:
                         err(where, f"{el} has an end but no start")
+
+        # Fixtures are dated one-offs (a Liverpool match), not weekly events: they
+        # carry a date instead of days. A `days` entry here would repeat every week.
+        fx = v.get("fixtures")
+        if fx is not None:
+            if not isinstance(fx, list):
+                err(where, "fixtures must be a list")
+            else:
+                for j, f in enumerate(fx):
+                    fl = f"fixtures[{j}]"
+                    if not isinstance(f, dict):
+                        err(where, f"{fl} is not an object")
+                        continue
+                    if not str(f.get("opponent") or "").strip():
+                        err(where, f"{fl} has no opponent")
+                    if not DATE_RE.match(str(f.get("date") or "")):
+                        err(where, f"{fl}.date must be YYYY-MM-DD, got {f.get('date')!r}")
+                    if f.get("time") is not None and minutes(f.get("time")) is None:
+                        err(where, f"{fl}.time must be HH:MM, got {f.get('time')!r}")
+                    if not isinstance(f.get("home"), bool):
+                        err(where, f"{fl}.home must be true (at home) or false (away)")
+                    if not str(f.get("league") or "").strip():
+                        err(where, f"{fl} has no league")
 
         rt = v.get("rating")
         if rt is not None:

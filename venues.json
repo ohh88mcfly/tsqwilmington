@@ -118,7 +118,62 @@
    "start": "10:00",
    "end": "14:00"
   },
-  "untappd": "https://untappd.com/v/catherine-rooney-s/38490"
+  "untappd": "https://untappd.com/v/catherine-rooney-s/38490",
+  "fixtures": [
+   {
+    "date": "2026-12-16",
+    "time": "15:00",
+    "opponent": "AFC Bournemouth",
+    "home": true,
+    "league": "Carabao Cup",
+    "stage": "Quarter-final"
+   },
+   {
+    "date": "2026-12-19",
+    "time": "12:30",
+    "opponent": "Tottenham Hotspur",
+    "home": true,
+    "league": "Premier League"
+   },
+   {
+    "date": "2026-12-26",
+    "time": "12:30",
+    "opponent": "Hull City",
+    "home": false,
+    "league": "Premier League"
+   },
+   {
+    "date": "2026-12-30",
+    "time": "15:15",
+    "opponent": "Aston Villa",
+    "home": false,
+    "league": "Premier League"
+   },
+   {
+    "date": "2027-01-02",
+    "time": "10:00",
+    "opponent": "Coventry City",
+    "home": true,
+    "league": "Premier League"
+   },
+   {
+    "date": "2027-01-05",
+    "time": "15:15",
+    "opponent": "Sunderland",
+    "home": false,
+    "league": "Premier League"
+   },
+   {
+    "date": "2027-01-09",
+    "time": "12:15",
+    "opponent": "Nottingham Forest",
+    "home": false,
+    "league": "FA Cup",
+    "stage": "Third round"
+   }
+  ],
+  "fixturesSource": "ESPN (fixtures feed); times ET",
+  "fixturesChecked": "2026-12-13"
  },
  {
   "id": "tsq/columbus-inn",
