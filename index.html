@@ -731,8 +731,7 @@ function inKind(v, k){
   return k === 'drink' && (v.cuisines || []).some(c => String(c).toLowerCase().trim() === 'bar');
 }
 
-/* How many venues a chip would show right now -- the SAME predicate its filter uses,
-   so the number and the dot can never disagree. The dot is an availability light:
+/* How many venues a chip would show right now -- normally the SAME predicate its filter\n   uses, so the number and the dot cannot disagree. The dot is an availability light:
    green means there is something under that filter now, grey means there is not.
    Deliberately NOT tied to aria-pressed -- a pressed chip whose filter matches
    nothing (Open now at 4am, Happy hour on a Saturday) must show grey, or the light
@@ -748,6 +747,17 @@ function chipN(k){
   if(k === 'late')   return ALL.filter(v => statusOf(v.hours).latest >= 22*60).length;
   return 0;
 }
+/* Is something under this chip live RIGHT NOW -- the dot's question, which is not always
+   the count's. They are the same predicate everywhere except Brunch: its filter answers
+   "who serves brunch today" (a day question -- a place doing 10-2 is still the right
+   answer at 3pm), while its dot has to answer "is anyone serving it this minute", or the
+   light stays green all Sunday evening with every kitchen shut. The count is left as the
+   size of the list the filter produces, so count == cards still holds; the dot says
+   whether any of them is live. */
+function chipOn(k){
+  if(k === 'brunch') return ALL.some(v => slotRunning(v.brunch));
+  return chipN(k) > 0;
+}
 
 function buildChips(){
   const host = document.getElementById('chips');
@@ -755,9 +765,9 @@ function buildChips(){
   const weekend = isBrunchDay();
   weekendShown = weekend;   // stamp the row with the day it was built for
   host.innerHTML = CHIPS.filter(c => !c.weekend || weekend).map(c => {
-    const n = chipN(c.k);
+    const n = chipN(c.k), on = chipOn(c.k);
     return '<button class="chip" type="button" data-k="' + c.k + '" aria-pressed="false">' +
-      (c.led ? '<span class="led' + (n > 0 ? ' on' : '') + '"></span>' : '') + c.label +
+      (c.led ? '<span class="led' + (on ? ' on' : '') + '"></span>' : '') + c.label +
       (c.noCount ? '' : '<span class="n">' + n + '</span>') + '</button>';
   }).join('');
   host.querySelectorAll('.chip').forEach(b => b.addEventListener('click', () => {
@@ -1245,10 +1255,15 @@ function eventOnDay(ev, dow){
   return Array.isArray(ev.days) && ev.days.some(d => DOWCODE.indexOf(String(d).toLowerCase().slice(0,2)) === dow);
 }
 function evWhen(ev){
-  const d = dayRangeLabel(ev.days);
+  const days = ev.days || [];
   const a = hmToMin(ev.start), b = hmToMin(ev.end);
   const t = a == null ? '' : (b != null ? clock(a) + '\u2013' + clock(b) : clock(a));
-  return [d, t].filter(Boolean).join(' ');
+  const dist = nextDist(days);
+  const dated = dist == null ? '' : dateLabel(dateAfter(dist));   // "Sat 19 Dec"
+  // A single weekly day: the date already names the weekday, so don't print it twice.
+  const head = (dated && days.length === 1) ? dated
+             : [dayRangeLabel(days), dated].filter(Boolean).join(' \u00b7 ');
+  return [head, t].filter(Boolean).join(', ');
 }
 function nextEvent(v){
   const evs = v.events || [];
@@ -1305,6 +1320,27 @@ function daysUntil(iso){
   const n = zoneNow(), p = isoParts(iso), t = isoParts(n.iso);
   if(!p || !t) return null;
   return Math.round((Date.UTC(p.y, p.mo-1, p.d) - Date.UTC(t.y, t.mo-1, t.d)) / 86400000);
+}
+/* The calendar date `dist` whole days from today, read on the venue's clock: a weekday
+   name alone makes you count Saturdays on a calendar to find out when it actually is. */
+function dateAfter(dist){
+  const t = isoParts(zoneNow().iso);
+  if(!t || dist == null) return null;
+  const d = new Date(Date.UTC(t.y, t.mo-1, t.d + dist));
+  return {y:d.getUTCFullYear(), mo:d.getUTCMonth()+1, d:d.getUTCDate(), dow:d.getUTCDay()};
+}
+function dateLabel(p){ return p ? DAYSHORT[p.dow] + ' ' + p.d + ' ' + MON3[p.mo-1] : ''; }
+/* Whole days to the next occurrence of a weekly `days` set (0 = today). */
+function nextDist(days){
+  const n = zoneNow(); if(n.dow < 0) return null;
+  let best = null;
+  for(const d of (days || [])){
+    const idx = DOWCODE.indexOf(String(d).toLowerCase().slice(0,2));
+    if(idx < 0) continue;
+    const dist = (idx - n.dow + 7) % 7;
+    if(best == null || dist < best) best = dist;
+  }
+  return best;
 }
 /* Liverpool's side of it, written the way a fixture list writes it. */
 function fixtureLabel(f){
@@ -1456,8 +1492,10 @@ function renderEvents(){
   for(const o of occ){
     if(o.dist !== last){
       last = o.dist;
-      html += '<div class="group"><h2>' +
-        (o.dist === 0 ? 'Today' : o.dist === 1 ? 'Tomorrow' : DAYNAME[o.dow]) + '</h2></div>';
+      // "Wednesday" alone sends you to a calendar; the date is the answer.
+      const dl = dateLabel(dateAfter(o.dist));
+      const rel = o.dist === 0 ? 'Today' : o.dist === 1 ? 'Tomorrow' : null;
+      html += '<div class="group"><h2>' + (rel ? rel + ' \u00b7 ' + dl : dl) + '</h2></div>';
     }
     const ev = o.ev || o.fx;
     const mins = hmToMin(ev.start || ev.time);
