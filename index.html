@@ -518,16 +518,25 @@ function parseHours(spec){
   return rules.length ? rules : null;
 }
 const zoneNow = (() => {
-  let f = null;
+  let f = null, g = null;
   try { f = new Intl.DateTimeFormat('en-US', {timeZone:TZ, weekday:'short',
-                                              hour:'2-digit', minute:'2-digit', hour12:false}); } catch(e){}
+                                              hour:'2-digit', minute:'2-digit', hour12:false});
+        g = new Intl.DateTimeFormat('en-CA', {timeZone:TZ, year:'numeric',
+                                              month:'2-digit', day:'2-digit'}); } catch(e){}
+  const pad = n => String(n).padStart(2, '0');
   return () => {
-    if(!f){ const d = new Date(); return {dow:d.getDay(), mins:d.getHours()*60+d.getMinutes()}; }
-    const p = f.formatToParts(new Date());
+    const now = new Date();
+    if(!f){ const d = now;
+      return {dow:d.getDay(), mins:d.getHours()*60+d.getMinutes(),
+              iso:d.getFullYear() + '-' + pad(d.getMonth()+1) + '-' + pad(d.getDate())}; }
+    const p = f.formatToParts(now);
     const wd = (p.find(x => x.type==='weekday') || {}).value || '';
     const hh = +(p.find(x => x.type==='hour') || {}).value || 0;
     const mi = +(p.find(x => x.type==='minute') || {}).value || 0;
-    return {dow: DOW.indexOf(wd.slice(0,2)), mins:(hh%24)*60 + mi};
+    // The date as well as the clock: a weekly event is a weekday, a match is a date.
+    const q = g.formatToParts(now), gp = t => (q.find(x => x.type===t) || {}).value || '';
+    return {dow: DOW.indexOf(wd.slice(0,2)), mins:(hh%24)*60 + mi,
+            iso: gp('year') + '-' + gp('month') + '-' + gp('day')};
   };
 })();
 const clock = m => {
@@ -1119,17 +1128,30 @@ function openSheet(id){
       esc(igHandle(v)) + '</a></dd></div>' : '');
 
   const evWrap = document.getElementById('sEvents');
-  const evs = v.events || [];
-  if(evs.length){
-    const nd = zoneNow().dow;
+  const evs = v.events || [], fx = upFixtures(v);
+  if(evs.length || fx.length){
+    const n = zoneNow();
+    let html = '';
+    if(evs.length){
+      html += '<h3>Events</h3>' + evs.map(ev => {
+        const today = eventOnDay(ev, n.dow);
+        return '<div class="ev' + (today ? ' today' : '') + '">' +
+          '<span class="ev-t">' + esc(ev.title) + (today ? ' \u00b7 today' : '') + '</span>' +
+          '<span class="ev-w">' + esc(evWhen(ev)) + '</span>' +
+          (ev.note ? '<span class="ev-n">' + esc(ev.note) + '</span>' : '') + '</div>';
+      }).join('');
+    }
+    if(fx.length){
+      html += '<h3>Liverpool games</h3>' + fx.map(f => {
+        const today = String(f.date) === n.iso;
+        return '<div class="ev' + (today ? ' today' : '') + '">' +
+          '<span class="ev-t">' + esc(fixtureLabel(f)) + (today ? ' \u00b7 today' : '') + '</span>' +
+          '<span class="ev-w">' + esc(fixtureWhenLabel(f)) + '</span>' +
+          (fixtureMeta(f) ? '<span class="ev-n">' + esc(fixtureMeta(f)) + '</span>' : '') + '</div>';
+      }).join('');
+    }
     evWrap.hidden = false;
-    evWrap.innerHTML = '<h3>Events</h3>' + evs.map(ev => {
-      const today = eventOnDay(ev, nd);
-      return '<div class="ev' + (today ? ' today' : '') + '">' +
-        '<span class="ev-t">' + esc(ev.title) + (today ? ' \u00b7 today' : '') + '</span>' +
-        '<span class="ev-w">' + esc(evWhen(ev)) + '</span>' +
-        (ev.note ? '<span class="ev-n">' + esc(ev.note) + '</span>' : '') + '</div>';
-    }).join('');
+    evWrap.innerHTML = html;
   } else evWrap.hidden = true;
 
   document.getElementById('sMaps').href = gmapsUrl(v);
@@ -1245,15 +1267,67 @@ function nextEvent(v){
 }
 function hasEventsToday(v){
   const n = zoneNow();
-  return (v.events || []).some(ev => eventOnDay(ev, n.dow));
+  return (v.events || []).some(ev => eventOnDay(ev, n.dow)) || fixtureToday(v);
 }
 function eventTag(v){
+  let out = '';
+  const f = nextFixture(v);
+  if(f){
+    const d = daysUntil(f.date), p = isoParts(f.date);
+    const when = d === 0 ? 'today' : d === 1 ? 'tomorrow' : (p ? DAYSHORT[p.dow] : '');
+    out += '<span class="tag' + (d === 0 ? ' now' : '') + '">' + esc(fixtureLabel(f)) +
+           ' \u00b7 ' + when + '</span>';
+  }
   const b = nextEvent(v);
-  if(!b) return '';
-  const when = b.dist === 0 ? 'today' : DAYSHORT[b.dow];
-  return '<span class="tag' + (b.dist === 0 ? ' now' : '') + '">' + esc(b.ev.title) + ' \u00b7 ' + when + '</span>';
+  if(b){
+    const when = b.dist === 0 ? 'today' : DAYSHORT[b.dow];
+    out += '<span class="tag' + (b.dist === 0 ? ' now' : '') + '">' + esc(b.ev.title) + ' \u00b7 ' + when + '</span>';
+  }
+  return out;
 }
 const DOWCODE = ['su','mo','tu','we','th','fr','sa'];   // index by JS getDay()
+/* ---------- Liverpool fixtures ----------
+   A fixture is a DATE, not a weekday, so it does not belong in `events`: an entry
+   there repeats every week, and a match on 19 December is not a match every Saturday
+   (the events sheet says as much). `fixtures` is its own array instead --
+   {date:'YYYY-MM-DD', time:'HH:MM', opponent, home, league, stage?} -- with the time
+   in the venue's own clock, like every other time on this page. Past dates fall out
+   of upFixtures() on their own, so nothing has to be pruned by hand. */
+const MON3 = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+function isoParts(iso){
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(iso || ''));
+  if(!m) return null;
+  return {y:+m[1], mo:+m[2], d:+m[3],
+          dow: new Date(Date.UTC(+m[1], +m[2]-1, +m[3])).getUTCDay()};
+}
+/* Whole days from today to an ISO date, both read on the venue's clock. */
+function daysUntil(iso){
+  const n = zoneNow(), p = isoParts(iso), t = isoParts(n.iso);
+  if(!p || !t) return null;
+  return Math.round((Date.UTC(p.y, p.mo-1, p.d) - Date.UTC(t.y, t.mo-1, t.d)) / 86400000);
+}
+/* Liverpool's side of it, written the way a fixture list writes it. */
+function fixtureLabel(f){
+  return f.home ? 'Liverpool v ' + f.opponent : f.opponent + ' v Liverpool';
+}
+function fixtureWhenLabel(f){
+  const p = isoParts(f.date); if(!p) return '';
+  const t = hmToMin(f.time);
+  return DAYSHORT[p.dow] + ' ' + p.d + ' ' + MON3[p.mo-1] +
+         (t == null ? '' : ', ' + clock(t) + ' ET');
+}
+function fixtureMeta(f){ return [f.league, f.stage].filter(Boolean).join(' \u00b7 '); }
+/* Today onwards, soonest first. A fixture with no time still counts -- it is on. */
+function upFixtures(v){
+  const n = zoneNow(); if(!n.iso) return [];
+  return (v.fixtures || []).filter(f => String(f.date || '') >= n.iso)
+    .sort((a,b) => (String(a.date) + (a.time || '')).localeCompare(String(b.date) + (b.time || '')));
+}
+function nextFixture(v){ const up = upFixtures(v); return up.length ? up[0] : null; }
+function fixtureToday(v){
+  const n = zoneNow();
+  return (v.fixtures || []).some(f => String(f.date) === n.iso);
+}
 /* "Running now": a {days,start,end} slot whose day is today and whose window
    contains this minute. Happy hour is the only thing on the site that means this. */
 /* Day only, no clock: "does this place do this on today's date at all". The card tag
@@ -1345,7 +1419,8 @@ function drawMini(v){
 
 /* ================================ list / map switch ================================ */
 /* ================================ events view ================================ */
-function evMin(ev){ const m = hmToMin(ev.start); return m == null ? 9999 : m; }
+function evMin(ev){ const m = hmToMin(ev.start || ev.time); return m == null ? 9999 : m; }
+function evTitle(o){ return o.fx ? fixtureLabel(o.fx) : o.ev.title; }
 function eventOccurrences(){
   const n = zoneNow(); if(n.dow < 0) return [];
   const out = [];
@@ -1357,11 +1432,18 @@ function eventOccurrences(){
         out.push({v, ev, dow: idx, dist: (idx - n.dow + 7) % 7});
       }
     }
+    // A fixture is dated, so it sorts into the same list by real distance in days.
+    for(const f of upFixtures(v)){
+      const p = isoParts(f.date), dist = daysUntil(f.date);
+      if(!p || dist == null || dist < 0) continue;
+      out.push({v, fx: f, dow: p.dow, dist});
+    }
   }
-  out.sort((a,b) => a.dist - b.dist || evMin(a.ev) - evMin(b.ev) || a.ev.title.localeCompare(b.ev.title));
+  out.sort((a,b) => a.dist - b.dist || evMin(a.ev || a.fx) - evMin(b.ev || b.fx) ||
+                    evTitle(a).localeCompare(evTitle(b)));
   return out;
 }
-const EV_NOTICE = '<p class="disc">Weekly events may shift or change based on holidays etc.<br>Check with the venue for the most up to date schedule.</p>';
+const EV_NOTICE = '<p class="disc">All times Eastern. Weekly events may shift or change based on holidays etc.<br>Check with the venue for the most up to date schedule.</p>';
 function renderEvents(){
   const host = document.getElementById('events');
   const occ = eventOccurrences();
@@ -1377,12 +1459,15 @@ function renderEvents(){
       html += '<div class="group"><h2>' +
         (o.dist === 0 ? 'Today' : o.dist === 1 ? 'Tomorrow' : DAYNAME[o.dow]) + '</h2></div>';
     }
+    const ev = o.ev || o.fx;
+    const mins = hmToMin(ev.start || ev.time);
+    const sub = o.fx ? fixtureMeta(o.fx) : ev.note;
     html += '<button class="evrow' + (o.dist === 0 ? ' today' : '') + '" type="button" data-id="' +
       esc(o.v.id) + '"><span class="evtime">' +
-      (o.ev.start ? esc(clock(hmToMin(o.ev.start))) : 'All day') + '</span>' +
-      '<span class="evbody"><span class="evtitle">' + esc(o.ev.title) + '</span>' +
+      (mins == null ? 'All day' : esc(clock(mins))) + '</span>' +
+      '<span class="evbody"><span class="evtitle">' + esc(evTitle(o)) + '</span>' +
       '<span class="evwhere">' + esc(o.v.name) +
-      (o.ev.note ? ' \u00b7 ' + esc(o.ev.note) : '') + '</span></span></button>';
+      (sub ? ' \u00b7 ' + esc(sub) : '') + '</span></span></button>';
   }
   host.innerHTML = html;
   // EXPERIMENT — zebra striping. Delete this block to remove it.
@@ -1439,7 +1524,7 @@ document.getElementById('qClear').addEventListener('click', () => {
 });
 
 if(hashToView() === 'map') loadLeaflet();     // start the CDN trip in parallel
-fetch('venues.json?v=26').then(r => r.json()).then(data => {
+fetch('venues.json?v=27').then(r => r.json()).then(data => {
   // OpenStreetMap does not retire closed businesses, so a record existing is not
   // evidence a place is still trading. Anything confirmed closed is pulled out
   // rather than shown as if it were open.
