@@ -278,6 +278,8 @@ body.mapview #mapwrap{display:block; flex:1; min-height:0; position:relative; z-
 .ev-t{font-size:15px; font-weight:600}
 .ev-w{font-size:13px; color:var(--ink-2)}
 .ev-n{font-size:13px; color:var(--ink-2)}
+.ev-n a{color:var(--brand); text-decoration:none; font-weight:550}
+.ev-n a:hover{text-decoration:underline; text-underline-offset:3px}
 .ev.today .ev-t{color:var(--open)}
 /* ---------- events view ---------- */
 #events{display:none}
@@ -286,8 +288,18 @@ body.eventsview #list{display:none}
 body.mapview #events{display:none}
 body.eventsview .field, body.eventsview .chipwrap{display:none}
 .evrow{display:flex; gap:14px; width:100%; padding:14px 18px; border-bottom:1px solid var(--line);
-       background:transparent; text-align:left; transition:background .12s}
-.evrow:active{background:var(--line-2)}
+       background:transparent; text-align:left; transition:background .12s; position:relative}
+/* An event row may carry a link (the Trolley Run Club Instagram), and a link cannot
+   legally live inside a <button>. So the row is a div with an inner absolutely-placed
+   .evhit button, exactly the pattern .card already uses: content is pointer-events:none
+   and the one real link re-enables its own pointer events. */
+.evhit{position:absolute; inset:0; z-index:0; border:0; background:transparent; padding:0;
+       width:100%; cursor:pointer; border-radius:0}
+.evhit:active{background:var(--line-2)}
+.evrow > :not(.evhit){position:relative; z-index:1; pointer-events:none}
+.evrow .evlink{pointer-events:auto; color:var(--brand); text-decoration:none; font-weight:550;
+               white-space:nowrap}
+.evrow .evlink:hover{text-decoration:underline; text-underline-offset:3px}
 .evtime{flex:none; width:54px; font-size:13.5px; color:var(--ink-2);
         font-variant-numeric:tabular-nums; padding-top:1px}
 .evbody{min-width:0; display:flex; flex-direction:column; gap:2px}
@@ -1148,7 +1160,7 @@ function openSheet(id){
         return '<div class="ev' + (today ? ' today' : '') + '">' +
           '<span class="ev-t">' + esc(ev.title) + (today ? ' \u00b7 today' : '') + '</span>' +
           '<span class="ev-w">' + esc(evWhen(ev)) + '</span>' +
-          (ev.note ? '<span class="ev-n">' + esc(ev.note) + '</span>' : '') + '</div>';
+          (ev.note ? noteHtml(ev.note, 'ev-n') : '') + '</div>';
       }).join('');
     }
     if(fx.length){
@@ -1480,6 +1492,30 @@ function eventOccurrences(){
   return out;
 }
 const EV_NOTICE = '<p class="disc">Weekly events may shift or change based on holidays etc.<br>Check with the venue for the most up to date schedule.</p>';
+// A note can carry a bare URL (Trolley Run Club's Instagram). Split it out so it can
+// render as a real link and a readable label instead of a typed-out web address.
+const URL_RE = /https?:\/\/[^\s)"'<>]+/i;
+function noteLink(note){
+  const s = note == null ? '' : String(note);
+  const m = s.match(URL_RE);
+  if(!m) return {text:s.trim(), url:null, label:''};
+  const url = m[0].replace(/[.,;:!?]+$/, '');
+  const text = s.replace(m[0], ' ').replace(/\s{2,}/g, ' ')
+                .replace(/[\s\u00b7\u2013\u2014,;:-]+$/, '').trim();
+  let label = 'Link';
+  try{
+    const h = new URL(url).hostname.replace(/^www\./, '').toLowerCase();
+    label = /(^|\.)instagram\.com$/.test(h) ? 'Instagram' : h;
+  }catch(e){}
+  return {text, url, label};
+}
+function noteHtml(note, cls){
+  const nl = noteLink(note);
+  if(!nl.text && !nl.url) return '';
+  return '<span class="' + cls + '">' + esc(nl.text) +
+    (nl.url ? (nl.text ? ' ' : '') + '<a href="' + esc(nl.url) +
+      '" target="_blank" rel="noopener noreferrer">' + esc(nl.label) + '</a>' : '') + '</span>';
+}
 function renderEvents(){
   const host = document.getElementById('events');
   const occ = eventOccurrences();
@@ -1499,18 +1535,28 @@ function renderEvents(){
     }
     const ev = o.ev || o.fx;
     const mins = hmToMin(ev.start || ev.time);
-    const sub = o.fx ? fixtureMeta(o.fx) : ev.note;
-    html += '<button class="evrow' + (o.dist === 0 ? ' today' : '') + '" type="button" data-id="' +
-      esc(o.v.id) + '"><span class="evtime">' +
+    const nl = o.fx
+      ? {text: fixtureMeta(o.fx) || '', url: null, label: ''}
+      : noteLink(ev.note);
+    // Built as parts so "Kelly's Logan House · Instagram" never reads as one run-on word.
+    const evParts = [];
+    if(nl.text) evParts.push(esc(nl.text));
+    if(nl.url) evParts.push('<a class="evlink" href="' + esc(nl.url) +
+      '" target="_blank" rel="noopener noreferrer">' + esc(nl.label) + '</a>');
+    html += '<div class="evrow' + (o.dist === 0 ? ' today' : '') + '">' +
+      '<button class="evhit" type="button" data-id="' + esc(o.v.id) +
+      '" aria-label="Details for ' + esc(o.v.name) + '"></button>' +
+      '<span class="evtime">' +
       (mins == null ? 'All day' : esc(clock(mins))) + '</span>' +
       '<span class="evbody"><span class="evtitle">' + esc(evTitle(o)) + '</span>' +
       '<span class="evwhere">' + esc(o.v.name) +
-      (sub ? ' \u00b7 ' + esc(sub) : '') + '</span></span></button>';
+      (evParts.length ? ' \u00b7 ' + evParts.join(' ') : '') +
+      '</span></span></div>';
   }
   host.innerHTML = html;
   // EXPERIMENT — zebra striping. Delete this block to remove it.
   host.querySelectorAll('.evrow').forEach((r, i) => r.classList.toggle('alt', i % 2 === 1));
-  host.querySelectorAll('.evrow').forEach(b =>
+  host.querySelectorAll('.evhit').forEach(b =>
     b.addEventListener('click', () => openSheet(b.dataset.id)));
 }
 function hashToView(){
