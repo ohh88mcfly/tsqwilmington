@@ -1492,22 +1492,24 @@ function eventOccurrences(){
   return out;
 }
 const EV_NOTICE = '<p class="disc">Weekly events may shift or change based on holidays etc.<br>Check with the venue for the most up to date schedule.</p>';
-// A note can carry a bare URL (Trolley Run Club's Instagram). Split it out so it can
-// render as a real link and a readable label instead of a typed-out web address.
+// A note can carry a URL. When there is text in front of it ("Trolley Run Club
+// Instagram https://...") that text IS the link label; a bare URL falls back to the
+// domain, so instagram.com reads as "Instagram" rather than a typed-out address.
 const URL_RE = /https?:\/\/[^\s)"'<>]+/i;
+function domainLabel(url){
+  try{
+    const h = new URL(url).hostname.replace(/^www\./, '').toLowerCase();
+    return /(^|\.)instagram\.com$/.test(h) ? 'Instagram' : h;
+  }catch(e){ return 'Link'; }
+}
 function noteLink(note){
   const s = note == null ? '' : String(note);
   const m = s.match(URL_RE);
   if(!m) return {text:s.trim(), url:null, label:''};
   const url = m[0].replace(/[.,;:!?]+$/, '');
-  const text = s.replace(m[0], ' ').replace(/\s{2,}/g, ' ')
+  const label = s.replace(m[0], ' ').replace(/\s{2,}/g, ' ')
                 .replace(/[\s\u00b7\u2013\u2014,;:-]+$/, '').trim();
-  let label = 'Link';
-  try{
-    const h = new URL(url).hostname.replace(/^www\./, '').toLowerCase();
-    label = /(^|\.)instagram\.com$/.test(h) ? 'Instagram' : h;
-  }catch(e){}
-  return {text, url, label};
+  return {text: '', url, label: label || domainLabel(url)};
 }
 function noteHtml(note, cls){
   const nl = noteLink(note);
