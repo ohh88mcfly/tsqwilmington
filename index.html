@@ -349,8 +349,12 @@ a.rate:hover{text-decoration:underline; text-underline-offset:3px}
 <!-- Analytics: GoatCounter — cookieless, no personal data, so no consent banner.
      Code: ohh88mcfly.goatcounter.com. Outbound taps are counted in the script
      at the bottom of the page. Remove this tag to stop all collection. -->
+<!-- The scheme is written out, not left protocol-relative: on an http page (CI runs
+     Lighthouse against http://localhost) "//gc.zgo.at/count.js" resolves to plain http,
+     which is the one insecure request that fails the is-on-https audit and drops
+     best-practices to 79% against a 95% budget. -->
 <script data-goatcounter="https://ohh88mcfly.goatcounter.com/count"
-        async src="//gc.zgo.at/count.js"></script>
+        async src="https://gc.zgo.at/count.js"></script>
 </head>
 <body>
 
