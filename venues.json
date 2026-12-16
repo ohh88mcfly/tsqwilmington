@@ -51,7 +51,7 @@
   "statusNote": "open — checked 2026-12-03",
   "statusSource": "https://www.zillow.com/homedetails/1722-N-Scott-St-Wilmington-DE-19806/464379304_zpid/",
   "sample": false,
-  "note": "Get it before it's gone =/ Fantasic old school breakfast spot. Pay in cash if you can.",
+  "note": "Get it before it's gone =/ Fantastic old school breakfast spot. Pay in cash if you can.",
   "m": 88,
   "hours": "Mo-Fr 07:00-14:00"
  },
@@ -180,9 +180,9 @@
      "mo"
     ],
     "start": "18:00",
-    "title": "Word on the street!",
+    "title": "Word on the Street!",
     "end": "20:00",
-    "note": "Family fued inspired team trivia"
+    "note": "Family Feud-inspired team trivia"
    },
    {
     "days": [
@@ -305,7 +305,7 @@
   "cuisines": [
    "mexican"
   ],
-  "note": "Build your own bowls and burrittos. Better than the national chains.",
+  "note": "Build your own bowls and burritos. Better than the national chains.",
   "addr": "13 Trolley Square, Wilmington, DE 19806",
   "website": "http://eldiabloburritos.com/",
   "instagram": "eldiabloburritos",
@@ -622,9 +622,9 @@
      "tu"
     ],
     "start": "18:30",
-    "title": "Trolley run club",
+    "title": "Trolley Run Club",
     "end": "20:30",
-    "note": "http://www.instagram.com/trolleyrunclub/"
+    "note": "Trolley Run Club Instagram http://www.instagram.com/trolleyrunclub/"
    }
   ]
  },
@@ -677,9 +677,9 @@
      "mo"
     ],
     "start": "17:30",
-    "title": "Jungle John kids night",
+    "title": "Jungle John kids' night",
     "end": "19:30",
-    "note": "Baloon animals and discounted kids entrees"
+    "note": "Balloon animals and discounted kids' entrees"
    },
    {
     "days": [
@@ -993,7 +993,7 @@
     "start": "19:00",
     "title": "Soft Life Wednesday",
     "end": "23:00",
-    "note": "Ladies night drink & food specials"
+    "note": "Ladies' night drink & food specials"
    }
   ]
  },
@@ -1146,7 +1146,7 @@
      "tu"
     ],
     "start": "16:00",
-    "title": "Taco night - 3 for $12",
+    "title": "Taco night · 3 for $12",
     "end": "00:00"
    },
    {
@@ -1210,7 +1210,7 @@
     "start": "21:00",
     "title": "Live band karaoke",
     "end": "01:00",
-    "note": "With It's all Good & DJ Andrew Hugh"
+    "note": "With It's All Good & DJ Andrew Hugh"
    },
    {
     "days": [
@@ -1225,7 +1225,7 @@
      "we"
     ],
     "start": "19:00",
-    "title": "Geeks who drink - Team quizzo",
+    "title": "Geeks Who Drink team quizzo",
     "end": "21:00"
    }
   ]
