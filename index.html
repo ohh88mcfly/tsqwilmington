@@ -4,8 +4,25 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="description" content="What's open right now in Trolley Square, Wilmington, Delaware — browse restaurants, bars and cafés on a list or a map, with hours and what to order." />
+<!-- Share card. og:url is deliberately absent: it would have to name either the Pages host,
+     which is wrong the moment DNS moves, or tsqwilmington.com, which today serves Hostinger's
+     parked page with noindex on it. Omitting it lets each scraper fall back to the URL it
+     actually fetched. og:image must be absolute and must resolve, so it names the Pages host
+     for now -- it moves to the domain with the canonical tag at the DNS switch, not before. -->
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="TSQ" />
+<meta property="og:title" content="Trolley Square, Wilmington DE - Eat &amp; Drink" />
+<meta property="og:description" content="What's open right now in Trolley Square, Wilmington, Delaware — browse restaurants, bars and cafés on a list or a map, with hours and what to order." />
+<meta property="og:image" content="https://ohh88mcfly.github.io/tsqwilmington/og-image.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="Trolley Square, Wilmington, Delaware — where to eat and drink" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Trolley Square, Wilmington DE - Eat &amp; Drink" />
+<meta name="twitter:description" content="What's open right now in Trolley Square, Wilmington, Delaware — browse restaurants, bars and cafés on a list or a map, with hours and what to order." />
+<meta name="twitter:image" content="https://ohh88mcfly.github.io/tsqwilmington/og-image.png" />
 <meta name="theme-color" content="#FBFBFA" />
-<title>TSQ - Eat &amp; Drink</title>
+<title>Trolley Square, Wilmington DE - Eat &amp; Drink</title>
 <link rel="preconnect" href="https://server.arcgisonline.com">
 <link rel="dns-prefetch" href="https://server.arcgisonline.com">
 <link rel="preload" href="vendor/fonts/instrumentsans-var.woff2" as="font" type="font/woff2" crossorigin>

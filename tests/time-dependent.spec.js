@@ -444,6 +444,48 @@ test.describe('the chip dot reports availability, not the pressed state', () => 
     expect(keys).toContain('open');
     expect(keys).toContain('brunch');
   });
+
+  // A dropped share-card tag is invisible: the page still works, the link still opens, it
+  // just renders as a bare URL instead of a card, and nobody notices for months. So the
+  // tags are pinned, along with the one failure mode a browser cannot show you -- an
+  // og:image naming a file that is not in the repo, which 404s only for the scraper.
+  // og:url and rel=canonical stay absent ON PURPOSE until the DNS switch: both have to
+  // name a host, and tsqwilmington.com still serves Hostinger's parked noindex page.
+  test('the head carries a share card whose image actually exists', async ({ page }) => {
+    const fs = require('node:fs');
+    const path = require('node:path');
+    await page.goto('/index.html', { waitUntil: 'domcontentloaded' });
+    const head = await page.evaluate(() => {
+      const meta = sel => document.head.querySelector(sel)?.getAttribute('content') ?? null;
+      return {
+        title: document.title,
+        ogTitle: meta('meta[property="og:title"]'),
+        ogDesc: meta('meta[property="og:description"]'),
+        ogImage: meta('meta[property="og:image"]'),
+        ogType: meta('meta[property="og:type"]'),
+        twCard: meta('meta[name="twitter:card"]'),
+        ogUrl: meta('meta[property="og:url"]'),
+        robots: meta('meta[name="robots"]'),
+        canonical: document.head.querySelector('link[rel="canonical"]')?.getAttribute('href') ?? null,
+      };
+    });
+    // The title has to name the place and the category; the old "TSQ - Eat & Drink" named neither.
+    expect(head.title, 'the title lost the place name').toContain('Trolley Square');
+    expect(head.title, 'the title lost the place name').toContain('Wilmington');
+    expect(head.ogTitle, 'the card title disagrees with the page title').toBe(head.title);
+    expect(head.ogType).toBe('website');
+    expect(head.twCard).toBe('summary_large_image');
+    expect((head.ogDesc || '').length, 'the card has no usable description').toBeGreaterThan(50);
+    // A scraper cannot resolve a relative image, so this must be absolute...
+    expect(head.ogImage, 'og:image is missing or not absolute').toMatch(/^https:\/\//);
+    // ...and it must name a file that is actually in the repo. This is the silent one.
+    const named = path.basename(new URL(head.ogImage).pathname);
+    expect(fs.existsSync(path.join(__dirname, '..', named)),
+      `og:image names ${named}, which is not in the repo`).toBe(true);
+    expect(head.ogUrl, 'og:url must stay absent until the DNS switch').toBeNull();
+    expect(head.canonical, 'canonical must stay absent until the DNS switch').toBeNull();
+    expect(head.robots, 'a robots meta tag would make the page unindexable').toBeNull();
+  });
 });
 
 
