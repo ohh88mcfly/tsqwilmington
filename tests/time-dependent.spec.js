@@ -386,6 +386,35 @@ test.describe('the chip dot reports availability, not the pressed state', () => 
       .toMatch(/^Sat\u2013Sun \u00b7 Sun 13 Dec, 10am\u20132pm$/);
   });
 
+  // The venue and its note are two different facts, so they get two lines. With the longest
+  // name in the data (Kid Shelleen's Charcoal House & Saloon, ~265px of the 308px line) a
+  // shared line leaves room for about one word of note -- "Balloon" -- and the rest spills
+  // to the next line mid-phrase, which reads as one run-on sentence.
+  test('an event row keeps the venue and its note on separate lines', async ({ page }) => {
+    await gotoFrozen(page, '2026-12-19T18:00:00Z');   // Sat 19 Dec, 13:00 ET
+    await page.evaluate(() => setView('events'));
+    await page.waitForSelector('#events .evrow');
+    const rows = await page.evaluate(() =>
+      [...document.querySelectorAll('#events .evrow')].map(r => {
+        const w = r.querySelector('.evwhere'), n = r.querySelector('.evnote');
+        const wb = w.getBoundingClientRect(), nb = n ? n.getBoundingClientRect() : null;
+        return { where: w.textContent.trim(), note: n ? n.textContent.trim() : null,
+                 // the note's own line starts at or below the venue's baseline line
+                 separate: nb ? nb.top >= wb.bottom - 1 : true };
+      }));
+    expect(rows.length, 'the events view rendered no rows').toBeGreaterThan(0);
+    const noted = rows.filter(r => r.note);
+    expect(noted.length, 'no row carried a note, so this test proves nothing').toBeGreaterThan(0);
+    for (const r of rows) {
+      // '·' is the old join between the venue and its note. It must not be back.
+      expect(r.where, `the venue still carries its note: "${r.where}"`).not.toContain('\u00b7');
+      expect(r.separate, `the note "${r.note}" shares the venue's line`).toBe(true);
+    }
+    // The case that motivated the split: a long name that would otherwise crowd its note.
+    expect(rows.some(r => r.note && r.where.length >= 25),
+      'no long venue name with a note is present, so the crowding case is untested').toBe(true);
+  });
+
   // The light has to be legible on the chip it sits on, and that background changes with
   // the pressed state -- so the green is picked per background. A single #7BD9A5 measures
   // 1.7:1 on the white chip: present in the DOM, invisible on screen.
