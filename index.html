@@ -170,6 +170,11 @@ a{color:var(--brand); text-underline-offset:3px; text-decoration-thickness:1px}
 .ctags{margin:7px 0 0; display:flex; flex-wrap:wrap; gap:6px}
 .tag{font-size:11.5px; font-weight:550; padding:3px 8px; border-radius:6px;
      background:var(--line-2); color:var(--ink-2); white-space:nowrap}
+/* A fixture tag carries the longest text any tag can ("Wolverhampton Wanderers v
+   Liverpool · Today"), and nowrap would push it past the card edge on a 320px screen
+   rather than wrapping. Measured: the longest one in the data is 240.5px of the 254px
+   a 320px card gives, so it fits today -- this is for the club name that is longer. */
+.tag.fx{white-space:normal}
 .tag.now{background:var(--open-soft); color:var(--open)}
 .cnote{margin:6px 0 0; font-size:13.5px; line-height:1.5; color:var(--ink-2);
        display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden}
@@ -321,6 +326,10 @@ body.eventsview .field, body.eventsview .chipwrap{display:none}
         font-variant-numeric:tabular-nums; padding-top:1px}
 .evbody{min-width:0; display:flex; flex-direction:column; gap:2px}
 .evtitle{font-size:15.5px; font-weight:600; letter-spacing:-.01em}
+/* The ball that marks a Liverpool fixture. It inherits the size of the text it sits in,
+   which is right in an event title (15.5px) but too small to read inside a tag (11.5px). */
+.emjfx{font-style:normal}
+.tag .emjfx{font-size:14px; line-height:1}
 /* The venue and its note are two different facts, so they get two lines. With the
    longest name in the data (Kid Shelleen's Charcoal House & Saloon, 229px of the
    276px line) a shared line leaves room for about one word of note -- "Balloon" --
@@ -1326,13 +1335,20 @@ function hasEventsToday(v){
   const n = zoneNow();
   return (v.events || []).some(ev => eventOnDay(ev, n.dow)) || fixtureToday(v);
 }
+/* The mark that says "this is a football match". U+26BD SOCCER BALL.
+   It is decorative -- the words beside it already read "Liverpool v Tottenham Hotspur" --
+   so it is hidden from screen readers, and it is left to the platform's emoji font, which
+   means a colour ball on phones and a monochrome one on some desktops. Deliberately not an
+   inline SVG: the site already uses an emoji for the beer mug on the Untappd button, so
+   this matches. The trailing space is part of the mark. */
+const FX_BALL = '<span class="emjfx" aria-hidden="true">\u26BD</span> ';
 function eventTag(v){
   let out = '';
   const f = nextFixture(v);
   if(f){
     const d = daysUntil(f.date), p = isoParts(f.date);
     const when = d === 0 ? 'Today' : d === 1 ? 'Tomorrow' : (p ? DAYSHORT[p.dow] : '');
-    out += '<span class="tag' + (d === 0 ? ' now' : '') + '">' + esc(fixtureLabel(f)) +
+    out += '<span class="tag fx' + (d === 0 ? ' now' : '') + '">' + FX_BALL + esc(fixtureLabel(f)) +
            ' \u00b7 ' + when + '</span>';
   }
   const b = nextEvent(v);
@@ -1593,7 +1609,7 @@ function renderEvents(){
       '" aria-label="Details for ' + esc(o.v.name) + '"></button>' +
       '<span class="evtime">' +
       (mins == null ? 'All day' : esc(clock(mins))) + '</span>' +
-      '<span class="evbody"><span class="evtitle">' + esc(evTitle(o)) + '</span>' +
+      '<span class="evbody"><span class="evtitle">' + (o.fx ? FX_BALL : '') + esc(evTitle(o)) + '</span>' +
       '<span class="evwhere">' + esc(o.v.name) + '</span>' +
       (evParts.length ? '<span class="evnote">' + evParts.join(' ') + '</span>' : '') +
       '</span></div>';
