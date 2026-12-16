@@ -342,6 +342,11 @@ a.rate:hover{text-decoration:underline; text-underline-offset:3px}
 /* events disclaimer — muted, sits above the day groups */
 .disc{margin:0 0 12px;font-size:12.5px;line-height:1.45;color:var(--ink-2);max-width:60ch}
 </style>
+<!-- Analytics: GoatCounter — cookieless, no personal data, so no consent banner.
+     Code: ohh88mcfly.goatcounter.com. Outbound taps are counted in the script
+     at the bottom of the page. Remove this tag to stop all collection. -->
+<script data-goatcounter="https://ohh88mcfly.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
 </head>
 <body>
 
@@ -1509,7 +1514,20 @@ function noteLink(note){
   const url = m[0].replace(/[.,;:!?]+$/, '');
   const label = s.replace(m[0], ' ').replace(/\s{2,}/g, ' ')
                 .replace(/[\s\u00b7\u2013\u2014,;:-]+$/, '').trim();
+  // Held back entirely: no words render, no anchor. The value stays in venues.json,
+  // so removing the entry below restores the whole note.
+  if(HELD_NOTE_URLS.has(normUrl(url)))
+    return {text: '', url: null, label: ''};
   return {text: '', url, label: label || domainLabel(url)};
+}
+// TEMP — notes we are holding back entirely. Keyed by their URL, so a note with no
+// URL cannot be named here. Remove an entry to bring its note back.
+const HELD_NOTE_URLS = new Set([
+  'instagram.com/trolleyrunclub'          // Trolley Run Club (Kelly's Logan House)
+]);
+function normUrl(u){
+  return String(u == null ? '' : u).toLowerCase()
+    .replace(/^https?:\/\//, '').replace(/^www\./, '').replace(/\/+$/, '');
 }
 function noteHtml(note, cls){
   const nl = noteLink(note);
@@ -1634,6 +1652,20 @@ fetch('venues.json?v=27').then(r => r.json()).then(data => {
     'If it keeps happening, tell us \u2014 the details are in the footer.</p>' +
     '<button type="button" onclick="location.reload()">Try again</button></div>';
 });
+
+// GoatCounter: count outbound taps. The guide's real success metric is someone
+// leaving for a venue's site, ratings or Instagram — not a pageview. Delegated on
+// the document because cards and the detail sheet are rebuilt with innerHTML, so
+// per-link listeners would be lost on every render.
+document.addEventListener('click', function(e){
+  const a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+  if(!a || !window.goatcounter || typeof goatcounter.count !== 'function') return;
+  let u; try{ u = new URL(a.href, location.href); }catch(_){ return; }
+  if(u.protocol !== 'http:' && u.protocol !== 'https:') return;
+  if(u.hostname === location.hostname) return;          // our own links, not a tap-through
+  const host = u.hostname.replace(/^www\./, '');
+  goatcounter.count({ path: 'out/' + host, title: 'Outbound: ' + host, event: true });
+}, true);
 </script>
 </body>
 </html>
