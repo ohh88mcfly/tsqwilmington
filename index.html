@@ -1301,13 +1301,13 @@ function eventTag(v){
   const f = nextFixture(v);
   if(f){
     const d = daysUntil(f.date), p = isoParts(f.date);
-    const when = d === 0 ? 'today' : d === 1 ? 'tomorrow' : (p ? DAYSHORT[p.dow] : '');
+    const when = d === 0 ? 'Today' : d === 1 ? 'Tomorrow' : (p ? DAYSHORT[p.dow] : '');
     out += '<span class="tag' + (d === 0 ? ' now' : '') + '">' + esc(fixtureLabel(f)) +
            ' \u00b7 ' + when + '</span>';
   }
   const b = nextEvent(v);
   if(b){
-    const when = b.dist === 0 ? 'today' : DAYSHORT[b.dow];
+    const when = b.dist === 0 ? 'Today' : DAYSHORT[b.dow];
     out += '<span class="tag' + (b.dist === 0 ? ' now' : '') + '">' + esc(b.ev.title) + ' \u00b7 ' + when + '</span>';
   }
   return out;
