@@ -1552,7 +1552,7 @@ function renderEvents(){
       (mins == null ? 'All day' : esc(clock(mins))) + '</span>' +
       '<span class="evbody"><span class="evtitle">' + esc(evTitle(o)) + '</span>' +
       '<span class="evwhere">' + esc(o.v.name) +
-      (evParts.length ? ' \u00b7 ' + evParts.join(' ') : '') +
+      (evParts.length ? ' \u00b7\u00a0' + evParts.join(' ') : '') +
       '</span></span></div>';
   }
   host.innerHTML = html;
