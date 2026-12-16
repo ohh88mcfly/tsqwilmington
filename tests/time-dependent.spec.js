@@ -486,6 +486,51 @@ test.describe('the chip dot reports availability, not the pressed state', () => 
     expect(head.canonical, 'canonical must stay absent until the DNS switch').toBeNull();
     expect(head.robots, 'a robots meta tag would make the page unindexable').toBeNull();
   });
+
+  // The ball is the only thing in the events list that says "this is a match", so it has
+  // to mean something: on every fixture, and on nothing else. Two silent failure modes are
+  // pinned here -- the mark leaking onto ordinary events (where it would be noise), and the
+  // mark being announced by a screen reader even though the words beside it already name
+  // the match ("Liverpool v Tottenham Hotspur").
+  test('only a fixture carries the soccer ball, and it is hidden from screen readers', async ({ page }) => {
+    // Sat 19 Dec 2026, 13:00 Wilmington -- a day a Liverpool fixture falls on.
+    await page.clock.setFixedTime(new Date('2026-12-19T18:00:00Z'));
+
+    // The events list is the view where a match sits among music bingo and trivia nights,
+    // which is where the mark earns its place.
+    await page.goto('/index.html#events');
+    await page.waitForFunction(() => document.querySelectorAll('#events .evrow').length > 0);
+    const rows = await page.$$eval('#events .evrow', els => els.map(e => {
+      const mark = e.querySelector('.evtitle .emjfx');
+      return {
+        text: (e.querySelector('.evtitle') || {}).textContent || '',
+        ball: Boolean(mark),
+        hidden: mark ? mark.getAttribute('aria-hidden') : null,
+      };
+    }));
+    const marked = rows.filter(r => r.ball);
+    const plain = rows.filter(r => !r.ball);
+    expect(marked.length, 'no fixture row carried the ball').toBeGreaterThan(0);
+    expect(plain.length, 'every row carried a ball, so the mark distinguishes nothing').toBeGreaterThan(0);
+    for (const r of marked) {
+      expect(r.text, `"${r.text}" carries the ball but is not a fixture`).toMatch(/\sv\s/);
+      expect(r.hidden, 'the ball is decorative and must be hidden from screen readers').toBe('true');
+    }
+    for (const r of plain) {
+      expect(r.text, `"${r.text}" is not a fixture and must not carry the ball`).not.toContain('\u26bd');
+    }
+
+    // The card tag carries the same mark. It is also the tag that can run longest
+    // ("Wolverhampton Wanderers v Liverpool - Today"), so it has to be allowed to wrap:
+    // measured at 281px against the 254px a 320px card gives, nowrap overflows instead.
+    await page.goto('/index.html');
+    await page.waitForFunction(() => document.querySelectorAll('.card').length > 0);
+    const tag = page.locator('.tag.fx').first();
+    await expect(tag).toBeVisible();
+    expect(await tag.locator('.emjfx').count(), 'the fixture tag lost its ball').toBe(1);
+    expect(await tag.evaluate(el => getComputedStyle(el).whiteSpace),
+      'a nowrap fixture tag overflows a narrow card instead of wrapping').toBe('normal');
+  });
 });
 
 
