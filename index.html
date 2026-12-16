@@ -304,7 +304,11 @@ body.eventsview .field, body.eventsview .chipwrap{display:none}
         font-variant-numeric:tabular-nums; padding-top:1px}
 .evbody{min-width:0; display:flex; flex-direction:column; gap:2px}
 .evtitle{font-size:15.5px; font-weight:600; letter-spacing:-.01em}
-.evwhere{font-size:13px; color:var(--ink-2)}
+/* The venue and its note are two different facts, so they get two lines. With the
+   longest name in the data (Kid Shelleen's Charcoal House & Saloon, 229px of the
+   276px line) a shared line leaves room for about one word of note -- "Balloon" --
+   and the rest spills to the next line mid-phrase. */
+.evwhere,.evnote{font-size:13px; color:var(--ink-2)}
 .evrow.today .evtitle{color:var(--open)}
 .rate{display:inline-flex; align-items:center; gap:4px; color:var(--ink); font-weight:600;
       text-decoration:none}
@@ -1569,9 +1573,9 @@ function renderEvents(){
       '<span class="evtime">' +
       (mins == null ? 'All day' : esc(clock(mins))) + '</span>' +
       '<span class="evbody"><span class="evtitle">' + esc(evTitle(o)) + '</span>' +
-      '<span class="evwhere">' + esc(o.v.name) +
-      (evParts.length ? ' \u00b7\u00a0' + evParts.join(' ') : '') +
-      '</span></span></div>';
+      '<span class="evwhere">' + esc(o.v.name) + '</span>' +
+      (evParts.length ? '<span class="evnote">' + evParts.join(' ') + '</span>' : '') +
+      '</span></div>';
   }
   host.innerHTML = html;
   // EXPERIMENT — zebra striping. Delete this block to remove it.
