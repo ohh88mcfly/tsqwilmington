@@ -173,7 +173,27 @@
    }
   ],
   "fixturesSource": "ESPN (fixtures feed); times ET",
-  "fixturesChecked": "2026-12-13"
+  "fixturesChecked": "2026-12-13",
+  "events": [
+   {
+    "days": [
+     "mo"
+    ],
+    "start": "18:00",
+    "title": "Word on the street!",
+    "end": "20:00",
+    "note": "Family fued inspired team trivia"
+   },
+   {
+    "days": [
+     "fr",
+     "sa"
+    ],
+    "start": "22:00",
+    "title": "Live music",
+    "end": "01:00"
+   }
+  ]
  },
  {
   "id": "tsq/columbus-inn",
@@ -481,7 +501,26 @@
   "website": "https://catherinerooneys.com/hummingbird-to-mars/",
   "instagram": "h2mars",
   "hours": "Th-Sa 17:00-01:00",
-  "untappd": "https://untappd.com/v/hummingbird-to-mars/229482"
+  "untappd": "https://untappd.com/v/hummingbird-to-mars/229482",
+  "events": [
+   {
+    "days": [
+     "th"
+    ],
+    "start": "19:00",
+    "title": "Live music",
+    "end": "22:00"
+   },
+   {
+    "days": [
+     "fr",
+     "sa"
+    ],
+    "start": "21:00",
+    "title": "Live music",
+    "end": "00:00"
+   }
+  ]
  },
  {
   "id": "tsq/karmas-korner",
@@ -544,7 +583,50 @@
    "start": "11:00",
    "end": "14:00"
   },
-  "untappd": "https://untappd.com/v/kelly-s-logan-house/18007"
+  "untappd": "https://untappd.com/v/kelly-s-logan-house/18007",
+  "events": [
+   {
+    "days": [
+     "tu"
+    ],
+    "start": "11:00",
+    "title": "$10 Burger night",
+    "end": "23:00"
+   },
+   {
+    "days": [
+     "th"
+    ],
+    "start": "11:00",
+    "title": "Street taco night",
+    "end": "23:00"
+   },
+   {
+    "days": [
+     "we"
+    ],
+    "start": "11:00",
+    "title": "$1 Wings",
+    "end": "23:00"
+   },
+   {
+    "days": [
+     "fr"
+    ],
+    "start": "11:00",
+    "title": "$10 Nacho night",
+    "end": "00:00"
+   },
+   {
+    "days": [
+     "tu"
+    ],
+    "start": "18:30",
+    "title": "Trolley run club",
+    "end": "20:30",
+    "note": "http://www.instagram.com/trolleyrunclub/"
+   }
+  ]
  },
  {
   "id": "tsq/kid-shelleen-s-charcoal-house-saloon",
@@ -588,7 +670,43 @@
    "start": "10:00",
    "end": "14:00"
   },
-  "untappd": "https://untappd.com/v/kid-shelleens-charcoal-house-and-saloon/186899"
+  "untappd": "https://untappd.com/v/kid-shelleens-charcoal-house-and-saloon/186899",
+  "events": [
+   {
+    "days": [
+     "mo"
+    ],
+    "start": "17:30",
+    "title": "Jungle John kids night",
+    "end": "19:30",
+    "note": "Baloon animals and discounted kids entrees"
+   },
+   {
+    "days": [
+     "tu"
+    ],
+    "start": "11:00",
+    "title": "25% off burgers",
+    "end": "00:00"
+   },
+   {
+    "days": [
+     "we"
+    ],
+    "start": "19:00",
+    "title": "Mug night",
+    "end": "00:00",
+    "note": "Discounted mugs of select beer"
+   },
+   {
+    "days": [
+     "th"
+    ],
+    "start": "11:00",
+    "title": "1/2 price bottles of wine",
+    "end": "00:00"
+   }
+  ]
  },
  {
   "id": "tsq/moro-bistro",
@@ -615,7 +733,17 @@
    ],
    "start": "10:00",
    "end": "15:00"
-  }
+  },
+  "events": [
+   {
+    "days": [
+     "fr"
+    ],
+    "start": "12:00",
+    "title": "$10 Burgers",
+    "end": "16:00"
+   }
+  ]
  },
  {
   "id": "tsq/opa-opa",
@@ -671,7 +799,26 @@
    "start": "16:00",
    "end": "18:00"
   },
-  "untappd": "https://untappd.com/v/piccolina-toscana/58112"
+  "untappd": "https://untappd.com/v/piccolina-toscana/58112",
+  "events": [
+   {
+    "days": [
+     "we"
+    ],
+    "start": "17:00",
+    "title": "Wine Wednesday",
+    "end": "20:00",
+    "note": "$20 off bottles of wine"
+   },
+   {
+    "days": [
+     "sa"
+    ],
+    "start": "17:00",
+    "title": "$10 pizzas in the lounge",
+    "end": "23:00"
+   }
+  ]
  },
  {
   "id": "tsq/pinji-s-cafe-smoothies-sandwiches",
@@ -820,7 +967,35 @@
    "start": "10:00",
    "end": "16:00"
   },
-  "untappd": "https://untappd.com/v/skratch-bar-kitchen/14043112"
+  "untappd": "https://untappd.com/v/skratch-bar-kitchen/14043112",
+  "events": [
+   {
+    "days": [
+     "mo"
+    ],
+    "start": "11:00",
+    "title": "$1 Wings",
+    "end": "01:00"
+   },
+   {
+    "days": [
+     "tu"
+    ],
+    "start": "19:00",
+    "title": "Taco Tuesday",
+    "end": "23:00",
+    "note": "$4 Tacos & $4 Corona bottles"
+   },
+   {
+    "days": [
+     "we"
+    ],
+    "start": "19:00",
+    "title": "Soft Life Wednesday",
+    "end": "23:00",
+    "note": "Ladies night drink & food specials"
+   }
+  ]
  },
  {
   "id": "tsq/southeast-kitchen",
@@ -884,7 +1059,35 @@
    "start": "11:00",
    "end": "16:00"
   },
-  "untappd": "https://untappd.com/v/the-post/13898037"
+  "untappd": "https://untappd.com/v/the-post/13898037",
+  "events": [
+   {
+    "days": [
+     "tu"
+    ],
+    "start": "16:00",
+    "title": "$1 Wings",
+    "end": "20:00"
+   },
+   {
+    "days": [
+     "we"
+    ],
+    "start": "16:00",
+    "title": "Wine Wednesday + $10 Burgers",
+    "end": "20:00",
+    "note": "$10 wine pours, 1/2 off bottles of wine"
+   },
+   {
+    "days": [
+     "th"
+    ],
+    "start": "16:00",
+    "title": "$10 House cocktails",
+    "end": "20:00",
+    "note": "and $5 off entrees"
+   }
+  ]
  },
  {
   "id": "tsq/trolley-square-oyster-house",
@@ -927,7 +1130,42 @@
    "start": "12:00",
    "end": "15:00"
   },
-  "untappd": "https://untappd.com/v/trolley-square-oyster-house/4568050"
+  "untappd": "https://untappd.com/v/trolley-square-oyster-house/4568050",
+  "events": [
+   {
+    "days": [
+     "mo"
+    ],
+    "start": "16:00",
+    "title": "Dockside roll night",
+    "end": "00:00",
+    "note": "$19 Seafood rolls"
+   },
+   {
+    "days": [
+     "tu"
+    ],
+    "start": "16:00",
+    "title": "Taco night - 3 for $12",
+    "end": "00:00"
+   },
+   {
+    "days": [
+     "we"
+    ],
+    "start": "16:00",
+    "title": "Oyster night - $2",
+    "end": "00:00"
+   },
+   {
+    "days": [
+     "th"
+    ],
+    "start": "16:00",
+    "title": "$1 Wings",
+    "end": "00:00"
+   }
+  ]
  },
  {
   "id": "tsq/trolley-tap-house",
@@ -963,6 +1201,33 @@
    "end": "18:00",
    "deal": "Discounted drinks & apps"
   },
-  "untappd": "https://untappd.com/v/trolley-tap-house/2090064"
+  "untappd": "https://untappd.com/v/trolley-tap-house/2090064",
+  "events": [
+   {
+    "days": [
+     "su"
+    ],
+    "start": "21:00",
+    "title": "Live band karaoke",
+    "end": "01:00",
+    "note": "With It's all Good & DJ Andrew Hugh"
+   },
+   {
+    "days": [
+     "tu"
+    ],
+    "start": "19:00",
+    "title": "Music video bingo",
+    "end": "21:00"
+   },
+   {
+    "days": [
+     "we"
+    ],
+    "start": "19:00",
+    "title": "Geeks who drink - Team quizzo",
+    "end": "21:00"
+   }
+  ]
  }
 ]
