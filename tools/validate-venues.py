@@ -26,6 +26,7 @@ KNOWN = {
     "signature", "brunch", "tags", "osmEdited", "osmVersion", "source",
     "osmAgeDays", "osmStale", "status", "statusNote", "statusSource",
     "instagram", "sample", "events", "fixtures", "fixturesSource", "fixturesChecked",
+    "music", "musicSource", "musicChecked", "rating",
     "patio", "reservations", "reservationUrl", "untappd",
 }
 # Trolley Square and 2 km around it. Catches a swapped or mistyped coordinate.
@@ -199,6 +200,31 @@ def main(path: str) -> int:
                     if not str(f.get("league") or "").strip():
                         err(where, f"{fl} has no league")
 
+        # `music` is the same shape of thing as a fixture — a dated one-off — and it
+        # exists so a band on 31 December has somewhere to live that is not `events`
+        # (which repeats weekly). `act` is optional on purpose: a venue we know has
+        # music on a schedule but whose page does not name the band still gets a row,
+        # and the app reads a missing act as "Live Music".
+        mu = v.get("music")
+        if mu is not None:
+            if not isinstance(mu, list):
+                err(where, "music must be a list")
+            else:
+                for j, m in enumerate(mu):
+                    ml = f"music[{j}]"
+                    if not isinstance(m, dict):
+                        err(where, f"{ml} is not an object")
+                        continue
+                    if "days" in m:
+                        err(where, f"{ml} has days — a dated entry must not repeat weekly")
+                    if not DATE_RE.match(str(m.get("date") or "")):
+                        err(where, f"{ml}.date must be YYYY-MM-DD, got {m.get('date')!r}")
+                    if m.get("time") is not None and minutes(m.get("time")) is None:
+                        err(where, f"{ml}.time must be HH:MM, got {m.get('time')!r}")
+                    for k in ("act", "venue", "note"):
+                        if m.get(k) is not None and not str(m[k]).strip():
+                            err(where, f"{ml}.{k} is present but empty")
+
         rt = v.get("rating")
         if rt is not None:
             if not isinstance(rt, dict):
@@ -212,6 +238,10 @@ def main(path: str) -> int:
                     err(where, f"rating.count {c!r} must be a non-negative integer")
                 if rt.get("url"):
                     check_url(where, rt["url"], "rating.url")
+                if rt.get("checked") and not DATE_RE.match(str(rt["checked"])):
+                    err(where, f"rating.checked {rt['checked']!r} must be YYYY-MM-DD "
+                               "(it is the day the score was read, and the app hides "
+                               "a score older than 120 days)")
 
         ig = v.get("instagram")
         if ig and not re.match(r"^(@?[A-Za-z0-9._]{1,30}|https?://\S+)$", str(ig)):

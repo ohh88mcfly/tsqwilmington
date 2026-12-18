@@ -25,6 +25,15 @@ tools/drafts/
 # stayed published until it was removed.)
 *.xlsx
 *.xls
+# ...and any suffix on them. A bare `*.xlsx` rule does not match
+# `tsq-venues.xlsx.bak-<stamp>`, so an editor's or a script's backup copy of a workbook
+# stays addable and `git add -A` publishes it — the exact thing the rule above exists to
+# stop. Match the extension anywhere in the tail, not only at the end of the name.
+*.xlsx.*
+*.xls.*
+*.xlsx.bak*
+*.xls.bak*
+*.csv.bak*
 
 # Process core dumps. A headless-chromium crash dumped seven 28 MB memory images
 # into this directory and they were swept into a commit by `git add`. Core dumps are
