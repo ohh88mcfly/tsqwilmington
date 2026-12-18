@@ -174,7 +174,7 @@ a{color:var(--brand); text-underline-offset:3px; text-decoration-thickness:1px}
    Liverpool · Today"), and nowrap would push it past the card edge on a 320px screen
    rather than wrapping. Measured: the longest one in the data is 240.5px of the 254px
    a 320px card gives, so it fits today -- this is for the club name that is longer. */
-.tag.fx{white-space:normal}
+.tag.fx,.tag.mu{white-space:normal}
 .tag.now{background:var(--open-soft); color:var(--open)}
 .cnote{margin:6px 0 0; font-size:13.5px; line-height:1.5; color:var(--ink-2);
        display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden}
@@ -328,8 +328,8 @@ body.eventsview .field, body.eventsview .chipwrap{display:none}
 .evtitle{font-size:15.5px; font-weight:600; letter-spacing:-.01em}
 /* The ball that marks a Liverpool fixture. It inherits the size of the text it sits in,
    which is right in an event title (15.5px) but too small to read inside a tag (11.5px). */
-.emjfx{font-style:normal}
-.tag .emjfx{font-size:14px; line-height:1}
+.emjfx,.emjmu{font-style:normal}
+.tag .emjfx,.tag .emjmu{font-size:14px; line-height:1}
 /* The venue and its note are two different facts, so they get two lines. With the
    longest name in the data (Kid Shelleen's Charcoal House & Saloon, 229px of the
    276px line) a shared line leaves room for about one word of note -- "Balloon" --
@@ -735,10 +735,37 @@ const yards = m => Math.round(m * 1.09361) + ' yd';
 
 /* ================================ map links ================================ */
 function gmapsUrl(v){
-  if(v.addr) return 'https://www.google.com/maps/search/?api=1&query=' +
-    encodeURIComponent(v.name + ', ' + v.addr + ', Wilmington, DE');
+  if(v.addr){
+    // Some addresses already end in ", Wilmington, DE" — appending it again
+    // made the query "...19806, Wilmington, DE, Wilmington, DE".
+    const city = /wilmington/i.test(v.addr) ? '' : ', Wilmington, DE';
+    return 'https://www.google.com/maps/search/?api=1&query=' +
+      encodeURIComponent(v.name + ', ' + v.addr + city);
+  }
   return 'https://www.google.com/maps/search/' + encodeURIComponent(v.name).replace(/%20/g,'+') +
          '/@' + v.lat.toFixed(5) + ',' + v.lon.toFixed(5) + ',17z';
+}
+
+/* A rating we read once is a snapshot, not a live figure, so it is only shown
+   while it is recent; past that it falls back to the plain link. The link is
+   always the live number — Google's own page — which is why it stays either way.
+   Showing a stale score with no date and no way to check it would be a claim. */
+const RATING_DAYS = 120;
+const STAR = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5l1.94 3.93 4.34.63-3.14 3.06.74 4.32L8 11.4l-3.88 2.04.74-4.32L1.72 6.06l4.34-.63z" fill="currentColor"/></svg>';
+function ratingRecent(r){
+  if(!r || !r.checked) return false;
+  const n = zoneNow(); if(!n.iso) return false;
+  const a = Date.parse(r.checked + 'T00:00:00Z'), b = Date.parse(n.iso + 'T00:00:00Z');
+  return isFinite(a) && isFinite(b) && b >= a && (b - a) <= RATING_DAYS * 86400000;
+}
+function ratingRow(v){
+  const r = v.rating || {}, href = r.url || gmapsUrl(v);
+  const show = typeof r.score === 'number' && ratingRecent(r);
+  const label = show
+    ? r.score.toFixed(1) + (r.count ? ' (' + r.count.toLocaleString('en-US') + ')' : '') + ' on Google'
+    : 'View ratings on Google';
+  return '<div><dt>Ratings</dt><dd><a class="rate" href="' + esc(href) +
+    '" target="_blank" rel="noreferrer">' + (show ? STAR : '') + esc(label) + '</a></dd></div>';
 }
 
 /* ================================ areas + chips ================================ */
@@ -1179,8 +1206,10 @@ function openSheet(id){
     (v.hours ? defRow('Hours', formatHours(v.hours) || 'Hours unknown') : '') +
     (v.happyHour ? defRow('Happy hour', happyHourLine(v.happyHour)) : '') +
     (v.brunch ? defRow('Brunch', brunchLine(v.brunch)) : '') +
-    '<div><dt>Ratings</dt><dd><a class="rate" href="' + esc(gmapsUrl(v)) +
-      '" target="_blank" rel="noreferrer">View ratings on Google</a></dd></div>' +
+    // Price is Google's bracket, e.g. "$10–20". A string, not a number: it is a
+    // range and has to print exactly as Google wrote it. Omitted when absent.
+    (v.price ? defRow('Price', v.price) : '') +
+    ratingRow(v) +
     defRow('Address', v.addr || 'not recorded') +
     defRow('Phone', v.phone || 'not recorded') +
     (v.website ? '<div><dt>Web</dt><dd><a href="' + esc(v.website) + '" target="_blank" rel="noreferrer">' +
@@ -1203,13 +1232,15 @@ function openSheet(id){
       }).join('');
     }
     if(fx.length){
-      html += '<h3>Liverpool games</h3>' + fx.map(f => {
+      const rowsFor = (list, head) => !list.length ? '' : '<h3>' + head + '</h3>' + list.map(f => {
         const today = String(f.date) === n.iso;
         return '<div class="ev' + (today ? ' today' : '') + '">' +
           '<span class="ev-t">' + esc(fixtureLabel(f)) + (today ? ' \u00b7 today' : '') + '</span>' +
           '<span class="ev-w">' + esc(fixtureWhenLabel(f)) + '</span>' +
           (fixtureMeta(f) ? '<span class="ev-n">' + esc(fixtureMeta(f)) + '</span>' : '') + '</div>';
       }).join('');
+      html += rowsFor(fx.filter(f => !isMusic(f)), 'Liverpool games');
+      html += rowsFor(fx.filter(isMusic), 'Live music');
     }
     evWrap.hidden = false;
     evWrap.innerHTML = html;
@@ -1348,7 +1379,8 @@ function eventTag(v){
   if(f){
     const d = daysUntil(f.date), p = isoParts(f.date);
     const when = d === 0 ? 'Today' : d === 1 ? 'Tomorrow' : (p ? DAYSHORT[p.dow] : '');
-    out += '<span class="tag fx' + (d === 0 ? ' now' : '') + '">' + FX_BALL + esc(fixtureLabel(f)) +
+    out += '<span class="tag ' + (isMusic(f) ? 'mu' : 'fx') + (d === 0 ? ' now' : '') + '">' +
+           datedMark(f) + esc(fixtureLabel(f)) +
            ' \u00b7 ' + when + '</span>';
   }
   const b = nextEvent(v);
@@ -1401,7 +1433,15 @@ function nextDist(days){
   return best;
 }
 /* Liverpool's side of it, written the way a fixture list writes it. */
+/* `music` is the same idea as `fixtures` -- a dated one-off -- so both ride the
+   same layer rather than duplicating it: {date:'YYYY-MM-DD', time?:'HH:MM', act?,
+   venue?, note?}. An entry with no `act` reads "Live Music", which is the honest
+   answer for a venue we know has music on a schedule but whose page does not name
+   the band. `_k` is what tells the two apart below; nothing else differs. */
+const MU_NOTE = '<span class="emjmu" aria-hidden="true">\uD83C\uDFB5</span> ';
+function isMusic(o){ return o && o._k === 'mu'; }
 function fixtureLabel(f){
+  if(isMusic(f)) return f.act || 'Live Music';
   return f.home ? 'Liverpool v ' + f.opponent : f.opponent + ' v Liverpool';
 }
 function fixtureWhenLabel(f){
@@ -1410,17 +1450,23 @@ function fixtureWhenLabel(f){
   return DAYSHORT[p.dow] + ' ' + p.d + ' ' + MON3[p.mo-1] +
          (t == null ? '' : ', ' + clock(t) + ' ET');
 }
-function fixtureMeta(f){ return [f.league, f.stage].filter(Boolean).join(' \u00b7 '); }
-/* Today onwards, soonest first. A fixture with no time still counts -- it is on. */
+function fixtureMeta(f){
+  if(isMusic(f)) return [f.venue, f.note].filter(Boolean).join(' \u00b7 ');
+  return [f.league, f.stage].filter(Boolean).join(' \u00b7 ');
+}
+function datedMark(f){ return isMusic(f) ? MU_NOTE : FX_BALL; }
+/* Today onwards, soonest first. A dated entry with no time still counts -- it is on. */
 function upFixtures(v){
   const n = zoneNow(); if(!n.iso) return [];
-  return (v.fixtures || []).filter(f => String(f.date || '') >= n.iso)
+  const tag = (arr, k) => (arr || []).map(x => Object.assign({_k: k}, x));
+  return tag(v.fixtures, 'fx').concat(tag(v.music, 'mu'))
+    .filter(f => String(f.date || '') >= n.iso)
     .sort((a,b) => (String(a.date) + (a.time || '')).localeCompare(String(b.date) + (b.time || '')));
 }
 function nextFixture(v){ const up = upFixtures(v); return up.length ? up[0] : null; }
 function fixtureToday(v){
   const n = zoneNow();
-  return (v.fixtures || []).some(f => String(f.date) === n.iso);
+  return upFixtures(v).some(f => String(f.date) === n.iso);
 }
 /* "Running now": a {days,start,end} slot whose day is today and whose window
    contains this minute. Happy hour is the only thing on the site that means this. */
@@ -1609,7 +1655,7 @@ function renderEvents(){
       '" aria-label="Details for ' + esc(o.v.name) + '"></button>' +
       '<span class="evtime">' +
       (mins == null ? 'All day' : esc(clock(mins))) + '</span>' +
-      '<span class="evbody"><span class="evtitle">' + (o.fx ? FX_BALL : '') + esc(evTitle(o)) + '</span>' +
+      '<span class="evbody"><span class="evtitle">' + (o.fx ? datedMark(o.fx) : '') + esc(evTitle(o)) + '</span>' +
       '<span class="evwhere">' + esc(o.v.name) + '</span>' +
       (evParts.length ? '<span class="evnote">' + evParts.join(' ') + '</span>' : '') +
       '</span></div>';
