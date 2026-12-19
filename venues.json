@@ -265,7 +265,27 @@
    "count": 1019,
    "checked": "2026-12-18"
   },
-  "price": "$30–60"
+  "price": "$30–60",
+  "events": [
+   {
+    "days": [
+     "mo"
+    ],
+    "start": "16:30",
+    "title": "Steak and Cake Monday",
+    "end": "21:00",
+    "note": "Filet and crab cake special"
+   },
+   {
+    "days": [
+     "we"
+    ],
+    "start": "16:30",
+    "title": "Wine Wednesday",
+    "end": "21:00",
+    "note": "1/2 priced bottles of wine under $80"
+   }
+  ]
  },
  {
   "id": "tsq/crow-bar",
