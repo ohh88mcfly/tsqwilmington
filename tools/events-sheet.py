@@ -117,12 +117,16 @@ def read_sheet(path, venues_by_id, errors):
         if note and len(note) > NOTE_MAX:
             errors.append(f"{where} ({vid}): note is {len(note)} chars, over the {NOTE_MAX} limit")
         if title:
-            ev = {"days": codes, "start": s, "title": title}
-            if e is not None:
-                ev["end"] = e
-            if note:
-                ev["note"] = note
-            events.append({"row": n, "vid": vid, "ev": ev})
+            # One record per day, always. A "Fri, Sat" cell would otherwise become a
+            # single record spanning two nights: it cannot be edited on its own, and the
+            # detail view has no honest single date to print for it. Split here, once.
+            for code in codes:
+                ev = {"days": [code], "start": s, "title": title}
+                if e is not None:
+                    ev["end"] = e
+                if note:
+                    ev["note"] = note
+                events.append({"row": n, "vid": vid, "ev": ev})
     return events
 
 
@@ -166,7 +170,8 @@ def main():
         plan.setdefault(item["vid"], []).append(item["ev"])
 
     total_new = sum(len(x) for x in plan.values())
-    print(f"sheet: {len(events)} event rows | new: {total_new} | already present: {skipped} | venues touched: {len(plan)}")
+    rows = len({i["row"] for i in events})
+    print(f"sheet: {rows} event rows -> {len(events)} per-day records | new: {total_new} | already present: {skipped} | venues touched: {len(plan)}")
     for vid, evs in plan.items():
         print(f"\n  {by_id[vid]['name']}  ({vid})")
         for ev in evs:
