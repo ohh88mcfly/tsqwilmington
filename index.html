@@ -49,6 +49,8 @@
                         too tall for striping to help; see DESIGN-BRIEF batch 19 */
   --line-2:#F3F3F5;
   --open:#176E43;     /* 6.1:1 */
+  --closed:#B3261E;   /* 6.5:1 — closed days in the week list. The one red; never
+                         the only signal, the row also says the word "Closed". */
   --open-soft:#EDF6F1;
   --warm:#7A4E1E;     /* 6.9:1 — the one warm note, used tiny */
   --brand:#1B3A5B;    /* navy — logo, active view, buttons, links */
@@ -343,6 +345,18 @@ a.rate svg{color:currentColor}
 a.rate:hover{text-decoration:underline; text-underline-offset:3px}
 .rate svg{width:12px; height:12px; color:var(--warm); flex:none}
 .defs dd{margin:0; min-width:0; word-break:break-word}
+/* The week list under "Today": same value column as every other row, so it reads as
+   part of the sheet rather than a panel. 76px day column = "Wednesday" at 13.5px
+   (74.18 regular / 75.69 bold), + 8px gap, so the times line up. See weekRow(). */
+.wkrow dd{flex:1 1 auto}
+.wk{display:flex; flex-direction:column}
+.wkr{display:grid; grid-template-columns:76px max-content; column-gap:8px; align-items:baseline;
+     padding:2.5px 0; font-size:13.5px; line-height:1.5}
+.wkr .wd{color:var(--ink-2)}
+.wkr .wt{color:var(--ink); font-variant-numeric:tabular-nums}
+.wkr.today .wd{color:var(--ink); font-weight:600}
+.wkr.today .wt{font-weight:600}
+.wkr.closed .wt{color:var(--closed)}
 .act{display:flex; gap:10px; margin:0 0 16px}
 .act a{flex:1; min-height:46px; border-radius:var(--r); display:flex; align-items:center;
        justify-content:center; gap:8px; font-size:14.5px; font-weight:550; text-decoration:none;
@@ -654,6 +668,34 @@ function formatHours(spec){
     i = j + 1;
   }
   return parts.join('; ');
+}
+/* The same week, one day per row, sitting in the sheet's own value column rather
+   than spread across the full width. The 76px day column is "Wednesday" at 13.5px
+   (74.18 regular / 75.69 bold), so no day name can push a time out of line; today
+   is the only row in bold. Returns '' on an unparseable tag so the caller can fall
+   back to formatHours' run-on line. */
+function weekRow(spec){
+  const rules = parseHours(spec);
+  if(!rules) return '';
+  const perDay = DOW.map(() => []);
+  rules.forEach(r => r.dows.forEach(d => { perDay[d] = r.ranges.slice(); }));
+  const {dow} = zoneNow();
+  const rows = DAYNAME.map((name, i) => {
+    const rs = perDay[i];
+    const txt = rs.length
+      ? rs.map(ab => (ab[0] === 0 && ab[1] === 1440)
+          ? '24 hours' : clock(ab[0]) + '\u2013' + clock(ab[1])).join(', ')
+      : 'Closed';
+    const cls = 'wkr' + (i === dow ? ' today' : '') + (rs.length ? '' : ' closed');
+    // bold and red tell a sighted reader two things a screen reader would miss,
+    // so the row says them out loud
+    const lab = (i === dow ? 'Today, ' : '') + name + ': ' + txt;
+    return '<div class="' + cls + '" aria-label="' + esc(lab) + '">' +
+             '<span class="wd">' + name + '</span>' +
+             '<span class="wt">' + txt + '</span>' +
+           '</div>';
+  }).join('');
+  return '<div class="wkrow"><dt>Hours</dt><dd><div class="wk">' + rows + '</div></dd></div>';
 }
 function statusOf(spec){
   const rules = parseHours(spec);
@@ -1203,7 +1245,7 @@ function openSheet(id){
     // No hours at all? Say it once, in the status pill above, and drop these two
     // rows rather than printing the same sentence three times.
     (v.hours ? defRow('Today', todayOf(v.hours) || 'Closed today') : '') +
-    (v.hours ? defRow('Hours', formatHours(v.hours) || 'Hours unknown') : '') +
+    (v.hours ? (weekRow(v.hours) || defRow('Hours', formatHours(v.hours) || 'Hours unknown')) : '') +
     (v.happyHour ? defRow('Happy hour', happyHourLine(v.happyHour)) : '') +
     (v.brunch ? defRow('Brunch', brunchLine(v.brunch)) : '') +
     // Price is Google's bracket, e.g. "$10–20". A string, not a number: it is a
