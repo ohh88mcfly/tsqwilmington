@@ -1236,7 +1236,7 @@ function openSheet(id){
   const s = document.getElementById('sStatus');
   s.className = 'status ' + (st.open === true ? 'ok' : st.open === false ? 'shut' : '');
   document.getElementById('sStatusText').textContent =
-    st.open === true ? 'Open now' + (st.close != null ? ' \u00b7 closes ' + clock(st.close) : '')
+    st.open === true ? 'Open now' + (st.close != null ? ' \u00b7 Closes ' + clock(st.close) : '')
     : st.open === false ? 'Closed right now' : 'Hours unknown';
 
   document.getElementById('sNote').textContent = v.note || '';
