@@ -1265,7 +1265,15 @@ function openSheet(id){
     const n = zoneNow();
     let html = '';
     if(evs.length){
-      html += '<h3>Events</h3>' + evs.map(ev => {
+      // Soonest first, the order the Events view already uses. Without this a Monday
+      // trivia night prints above tonight's music purely because it was entered first.
+      const ordered = evs.map((ev, i) => ({ev, i, d: nextDist(ev.days)}))
+        .sort((x, y) => {
+          const dx = x.d == null ? 99 : x.d, dy = y.d == null ? 99 : y.d;
+          return dx - dy || (hmToMin(x.ev.start) || 0) - (hmToMin(y.ev.start) || 0) || x.i - y.i;
+        });
+      html += '<h3>Events</h3>' + ordered.map(o => {
+        const ev = o.ev;
         const today = eventOnDay(ev, n.dow);
         return '<div class="ev' + (today ? ' today' : '') + '">' +
           '<span class="ev-t">' + esc(ev.title) + (today ? ' \u00b7 today' : '') + '</span>' +
@@ -1383,13 +1391,25 @@ function evWhen(ev){
   const a = hmToMin(ev.start), b = hmToMin(ev.end);
   const t = a == null ? '' : (b != null ? clock(a) + '\u2013' + clock(b) : clock(a));
   const dist = nextDist(days);
-  const dated = dist == null ? '' : dateLabel(dateAfter(dist));   // "Sat 19 Dec"
   // A single weekly day: the date already names the weekday, so don't print it twice.
-  // A range: the range already names the weekday, so the date drops it ("Fri–Sat · 18 Dec").
-  const head = (dated && days.length === 1) ? dated
-             : [dayRangeLabel(days), dist == null ? '' : dateLabel(dateAfter(dist), true)]
-                 .filter(Boolean).join(' \u00b7 ');
-  return [head, t].filter(Boolean).join(', ');
+  if(days.length === 1)
+    return [dist == null ? '' : dateLabel(dateAfter(dist)), t].filter(Boolean).join(', ');
+  // Two or more days is a weekly schedule, and one date cannot describe it: "Fri–Sat ·
+  // 18 Dec" reads as though both nights fall on the 18th. So print the span the next
+  // time the run actually starts ("18–19 Dec"), and print no date at all when the days
+  // are not consecutive, or when today lands mid-run and a span would point backwards.
+  const idx = [...new Set(days.map(d => DOWKEY[String(d).toLowerCase().slice(0,2)]))]
+                .filter(n => n != null).sort((x, y) => x - y);
+  const run = idx.length && idx.every((v, i) => i === 0 || v === idx[i-1] + 1);
+  const n = zoneNow();
+  let span = '';
+  if(dist != null && run && n.dow >= 0 && ((n.dow + 6) % 7) + dist === idx[0]){
+    const p1 = dateAfter(dist), p2 = dateAfter(dist + idx.length - 1);
+    if(p1 && p2) span = p1.mo === p2.mo
+      ? p1.d + '\u2013' + p2.d + ' ' + MON3[p2.mo-1]
+      : dateLabel(p1, true) + ' \u2013 ' + dateLabel(p2, true);
+  }
+  return [dayRangeLabel(days), span].filter(Boolean).join(' \u00b7 ') + (t ? ', ' + t : '');
 }
 function nextEvent(v){
   const evs = v.events || [];
