@@ -204,7 +204,14 @@
    },
    {
     "days": [
-     "fr",
+     "fr"
+    ],
+    "start": "22:00",
+    "title": "Live music",
+    "end": "01:00"
+   },
+   {
+    "days": [
      "sa"
     ],
     "start": "22:00",
@@ -621,7 +628,14 @@
    },
    {
     "days": [
-     "fr",
+     "fr"
+    ],
+    "start": "21:00",
+    "title": "Live music",
+    "end": "00:00"
+   },
+   {
+    "days": [
      "sa"
     ],
     "start": "21:00",
