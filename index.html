@@ -1343,8 +1343,10 @@ function evWhen(ev){
   const dist = nextDist(days);
   const dated = dist == null ? '' : dateLabel(dateAfter(dist));   // "Sat 19 Dec"
   // A single weekly day: the date already names the weekday, so don't print it twice.
+  // A range: the range already names the weekday, so the date drops it ("Fri–Sat · 18 Dec").
   const head = (dated && days.length === 1) ? dated
-             : [dayRangeLabel(days), dated].filter(Boolean).join(' \u00b7 ');
+             : [dayRangeLabel(days), dist == null ? '' : dateLabel(dateAfter(dist), true)]
+                 .filter(Boolean).join(' \u00b7 ');
   return [head, t].filter(Boolean).join(', ');
 }
 function nextEvent(v){
@@ -1419,7 +1421,7 @@ function dateAfter(dist){
   const d = new Date(Date.UTC(t.y, t.mo-1, t.d + dist));
   return {y:d.getUTCFullYear(), mo:d.getUTCMonth()+1, d:d.getUTCDate(), dow:d.getUTCDay()};
 }
-function dateLabel(p){ return p ? DAYSHORT[p.dow] + ' ' + p.d + ' ' + MON3[p.mo-1] : ''; }
+function dateLabel(p, noDow){ return p ? (noDow ? '' : DAYSHORT[p.dow] + ' ') + p.d + ' ' + MON3[p.mo-1] : ''; }
 /* Whole days to the next occurrence of a weekly `days` set (0 = today). */
 function nextDist(days){
   const n = zoneNow(); if(n.dow < 0) return null;

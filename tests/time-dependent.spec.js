@@ -382,8 +382,10 @@ test.describe('the chip dot reports availability, not the pressed state', () => 
     const single = await page.evaluate(() => evWhen({days: ['tu'], start: '19:00', end: '22:00'}));
     expect(single, 'a one-day event lost its weekday or its date').toMatch(/^Tue 15 Dec, 7pm\u201310pm$/);
     const range = await page.evaluate(() => evWhen({days: ['sa', 'su'], start: '10:00', end: '14:00'}));
+    // The range already names the weekday, so the date must not repeat it: no "Sun 13 Dec"
+    // after "Sat–Sun".
     expect(range, 'a multi-day event lost its day range or its date')
-      .toMatch(/^Sat\u2013Sun \u00b7 Sun 13 Dec, 10am\u20132pm$/);
+      .toMatch(/^Sat\u2013Sun \u00b7 13 Dec, 10am\u20132pm$/);
   });
 
   // The venue and its note are two different facts, so they get two lines. With the longest
