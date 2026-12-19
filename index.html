@@ -297,6 +297,16 @@ body.mapview #mapwrap{display:block; flex:1; min-height:0; position:relative; z-
 .defs dt{flex:none; width:74px; color:var(--ink-2); font-size:13.5px}
 .events{margin:18px 0 0}
 .events h3{margin:0 0 2px; font-size:14.5px; font-weight:600; letter-spacing:-.01em}
+/* Section headers inside a venue sheet -- Events, Liverpool games, Live music.
+   Bigger than the Events view's day headings: in a sheet these are the only
+   structure the list has, and the underline separates the section from its rows
+   without drawing a rule across the whole sheet. */
+#sEvents h3{margin:18px 0 8px; font-size:17px; line-height:1.25;
+  text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:4px}
+#sEvents h3:first-child{margin-top:2px}
+/* Liverpool games only. Same red as the Closed days (--closed, #B3261E, 6.54:1
+   on a white sheet) so the site keeps one red rather than several. */
+#sEvents h3.fx-red{color:var(--closed)}
 .ev{display:flex; flex-direction:column; gap:1px; padding:10px 0; border-top:1px solid var(--line-2)}
 .events h3 + .ev{border-top:0}
 .ev-t{font-size:15px; font-weight:600}
@@ -1282,14 +1292,14 @@ function openSheet(id){
       }).join('');
     }
     if(fx.length){
-      const rowsFor = (list, head) => !list.length ? '' : '<h3>' + head + '</h3>' + list.map(f => {
+      const rowsFor = (list, head, cls) => !list.length ? '' : '<h3' + (cls ? ' class="' + cls + '"' : '') + '>' + head + '</h3>' + list.map(f => {
         const today = String(f.date) === n.iso;
         return '<div class="ev' + (today ? ' today' : '') + '">' +
           '<span class="ev-t">' + esc(fixtureLabel(f)) + (today ? ' \u00b7 today' : '') + '</span>' +
           '<span class="ev-w">' + esc(fixtureWhenLabel(f)) + '</span>' +
           (fixtureMeta(f) ? '<span class="ev-n">' + esc(fixtureMeta(f)) + '</span>' : '') + '</div>';
       }).join('');
-      html += rowsFor(fx.filter(f => !isMusic(f)), 'Liverpool games');
+      html += rowsFor(fx.filter(f => !isMusic(f)), 'Liverpool games', 'fx-red');
       html += rowsFor(fx.filter(isMusic), 'Live music');
     }
     evWrap.hidden = false;
