@@ -1016,11 +1016,9 @@ function cardHtml(v){
   // The tag carries only a time range and never days, so printing it for a Mo-Fr happy
   // hour on a Saturday reads as "available now". The full days live in the detail
   // sheet, which is the whole record rather than the day's view.
-  const hhTag = (v.happyHour && slotOnDay(v.happyHour))
-    ? (inHappyHour(v)
-        ? '<span class="tag now">Happy hour now</span>'
-        : '<span class="tag">Happy hour ' + esc(slotLabel(v.happyHour)) + '</span>')
-    : '';
+  // A venue can run two in one day (Grotto: 4-7pm and a 10pm-1am "reverse" one), so the
+  // tag names the one that is running, and otherwise the next one still to come today.
+  const hhTag = hhCardTag(v);
   const tags = hhTag +
     (v.brunch ? '<span class="tag">Brunch' +
         (dayRangeLabel(v.brunch.days) ? ' ' + esc(dayRangeLabel(v.brunch.days)) : '') +
@@ -1256,7 +1254,7 @@ function openSheet(id){
     // rows rather than printing the same sentence three times.
     (v.hours ? defRow('Today', todayOf(v.hours) || 'Closed today') : '') +
     (v.hours ? (weekRow(v.hours) || defRow('Hours', formatHours(v.hours) || 'Hours unknown')) : '') +
-    (v.happyHour ? defRow('Happy hour', happyHourLine(v.happyHour)) : '') +
+    (hhSlots(v).map(s => defRow(s.label || 'Happy hour', happyHourLine(s))).join('')) +
     (v.brunch ? defRow('Brunch', brunchLine(v.brunch)) : '') +
     // Price is Google's bracket, e.g. "$10–20". A string, not a number: it is a
     // range and has to print exactly as Google wrote it. Omitted when absent.
@@ -1350,19 +1348,30 @@ const DOWKEY = {mo:0,tu:1,we:2,th:3,fr:4,sa:5,su:6};  // Monday-first, so a week
 const DAYSHORT_M = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
 function dayRangeLabel(days){
   if(!Array.isArray(days) || !days.length) return '';
-  const idx = days.map(d => DOWKEY[String(d).toLowerCase().slice(0,2)])
-                   .filter(n => n != null).sort((a,b) => a - b);
+  const idx = [...new Set(days.map(d => DOWKEY[String(d).toLowerCase().slice(0,2)])
+                            .filter(n => n != null))].sort((a,b) => a - b);
   if(!idx.length) return '';
   if(idx.length === 7) return 'Every day';
-  const parts = []; let i = 0;
-  while(i < idx.length){
-    let j = i;
-    while(j + 1 < idx.length && idx[j+1] === idx[j] + 1) j++;
-    parts.push(idx[i] === idx[j] ? DAYSHORT_M[idx[i]]
-                                 : DAYSHORT_M[idx[i]] + '\u2013' + DAYSHORT_M[idx[j]]);
-    i = j + 1;
+  // The week is a circle, so "Sun–Thu" is one run, not "Mon–Thu, Sun". Try every
+  // rotation and keep the one with the fewest runs; ties go to the earliest start,
+  // which keeps the common "Mon–Fri" reading the usual way.
+  const runsOf = rot => {
+    const out = []; let s = rot[0], prev = rot[0];
+    for(let i = 1; i < rot.length; i++){
+      if(rot[i] !== (prev + 1) % 7){ out.push([s, prev]); s = rot[i]; }
+      prev = rot[i];
+    }
+    out.push([s, prev]);
+    return out;
+  };
+  let best = null;
+  for(let r = 0; r < idx.length; r++){
+    const rot = idx.slice(r).concat(idx.slice(0, r));
+    const ru = runsOf(rot);
+    if(!best || ru.length < best.ru.length) best = {ru};
   }
-  return parts.join(', ');
+  return best.ru.map(([a,b]) => a === b ? DAYSHORT_M[a]
+                                         : DAYSHORT_M[a] + '\u2013' + DAYSHORT_M[b]).join(', ');
 }
 function hmToMin(s){
   const m = /^(\d{1,2}):(\d{2})$/.exec(String(s == null ? '' : s).trim());
@@ -1378,6 +1387,35 @@ function happyHourLine(hh){
   if(!hh) return '';
   return [dayRangeLabel(hh.days), slotLabel(hh)].filter(Boolean).join(' ') +
          (hh.deal ? ' \u00b7 ' + hh.deal : '');
+}
+/* A venue can run more than one happy hour in a day -- Grotto's 4-7pm and a late
+   "reverse" one from 10pm to 1am. `happyHour` accepts a single slot or a list of
+   them; every reader below goes through hhSlots() so nothing has to know which shape
+   it was handed. A slot may carry `label`, which becomes its row name in the sheet
+   ("Reverse happy hour") instead of the generic "Happy hour". */
+function hhSlots(v){
+  const h = v && v.happyHour;
+  if(!h) return [];
+  return (Array.isArray(h) ? h : [h]).filter(Boolean);
+}
+/* On the card: the slot running now, else the next one that starts later today.
+   Ordering is by start time, so 4-7pm is offered before 10pm-1am. */
+function hhCardTag(v){
+  const n = zoneNow();
+  const today = hhSlots(v).filter(s => slotOnDay(s));
+  if(!today.length) return '';
+  const running = today.find(s => slotRunning(s));
+  // Say which one is running: a venue whose only live window right now is the late
+  // "reverse" one should not have it read as the ordinary afternoon happy hour.
+  if(running) return '<span class="tag now">' + esc(running.label ? running.label + ' now' : 'Happy hour now') + '</span>';
+  const now = n.mins == null ? 0 : n.mins;
+  const later = today.filter(s => {
+    const a = hmToMin(s.start); return a != null && a > now;
+  }).sort((x, y) => hmToMin(x.start) - hmToMin(y.start))[0];
+  const slot = later || today[0];
+  const name = slot.label || 'Happy hour';
+  const range = slotLabel(slot);
+  return '<span class="tag">' + esc(name) + (range ? ' ' + esc(range) : '') + '</span>';
 }
 function brunchLine(br){
   if(!br) return '';
@@ -1570,7 +1608,7 @@ function slotRunning(o){
   if(a == null || b == null) return false;
   return b >= a ? (n.mins >= a && n.mins < b) : (n.mins >= a || n.mins < b);  // past-midnight ok
 }
-function inHappyHour(v){ return slotRunning(v.happyHour); }
+function inHappyHour(v){ return hhSlots(v).some(slotRunning); }
 /* Brunch is a weekend meal, and "weekend" is the venue's weekend: zoneNow() reads
    TZ (America/New_York), never the visitor's device. A phone in California at
    9:30pm Saturday is already Sunday in Wilmington, and Sunday is what brunch means. */
