@@ -522,18 +522,33 @@
   "website": "https://www.grottopizza.com/locations/pennsylvania-avenue/",
   "instagram": "grotto.pizza",
   "hours": "Mo-Su 11:00-01:00",
-  "happyHour": {
-   "days": [
-    "Mo",
-    "tu",
-    "we",
-    "th",
-    "fr"
-   ],
-   "start": "16:00",
-   "end": "19:00",
-   "deal": "Discounted drinks and slices"
-  },
+  "happyHour": [
+   {
+    "days": [
+     "mo",
+     "tu",
+     "we",
+     "th",
+     "fr"
+    ],
+    "start": "16:00",
+    "end": "19:00",
+    "deal": "Discounted drinks and slices"
+   },
+   {
+    "label": "Reverse happy hour",
+    "days": [
+     "su",
+     "mo",
+     "tu",
+     "we",
+     "th"
+    ],
+    "start": "22:00",
+    "end": "01:00",
+    "deal": "$6 apps and discounted drinks"
+   }
+  ],
   "untappd": "https://untappd.com/v/grotto-pizza/160274",
   "rating": {
    "score": 4.2,
