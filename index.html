@@ -1520,9 +1520,15 @@ function fixtureLabel(f){
 }
 function fixtureWhenLabel(f){
   const p = isoParts(f.date); if(!p) return '';
-  const t = hmToMin(f.time);
-  return DAYSHORT[p.dow] + ' ' + p.d + ' ' + MON3[p.mo-1] +
-         (t == null ? '' : ', ' + clock(t) + ' ET');
+  // A gig has a start and usually a finish; a fixture has only kickoff. Print the
+  // span when we have one -- "Fri 18 Dec, 8:30–11:30pm ET" is what the poster says.
+  const a = hmToMin(f.time), b = hmToMin(f.end);
+  // A gig that ends at 1am is written 21:00-01:00: `b` is numerically smaller than `a`
+  // but happens tomorrow. Only a finish after 04:00 is a bad value, not a past-midnight one.
+  const overnight = b != null && b <= a && b <= 240;
+  const span = a == null ? ''
+    : ((b != null && (b > a || overnight)) ? clock(a) + '\u2013' + clock(b) : clock(a)) + ' ET';
+  return DAYSHORT[p.dow] + ' ' + p.d + ' ' + MON3[p.mo-1] + (span ? ', ' + span : '');
 }
 function fixtureMeta(f){
   if(isMusic(f)) return [f.venue, f.note].filter(Boolean).join(' \u00b7 ');
