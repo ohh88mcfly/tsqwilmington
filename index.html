@@ -1784,6 +1784,10 @@ function renderEvents(){
   host.querySelectorAll('.evhit').forEach(b =>
     b.addEventListener('click', () => openSheet(b.dataset.id)));
 }
+// A reload used to come back to wherever the page was last scrolled, which on the
+// Events view could be a day or two below today. Let this script place the view
+// instead of the browser; nothing here depends on restored positions.
+if('scrollRestoration' in history) history.scrollRestoration = 'manual';
 function hashToView(){
   const h = location.hash;
   return h === '#map' ? 'map' : (h === '#events' ? 'events' : 'list');
@@ -1804,7 +1808,21 @@ function setView(v, silent){
       setTimeout(() => { lmap.invalidateSize(); rebuildMarkers(); }, 60);
     });
   }
-  if(v === 'events') renderEvents();
+  if(v === 'events'){ renderEvents(); alignEventsTop(); }
+}
+/* Entering the Events view starts at the first group -- Today, or the next day with
+   anything on it -- not at whatever offset the page happened to carry in. The old
+   behaviour left tomorrow's rows on screen with today's scrolled off the top, and
+   the sticky bar is tall enough to swallow a heading that lands underneath it. */
+function alignEventsTop(){
+  const host = document.getElementById('events');
+  if(!host || view !== 'events') return;
+  const head = host.querySelector('.group h2');
+  if(!head) return;
+  const bar = document.querySelector('header.bar');
+  const pad = (bar ? bar.getBoundingClientRect().height : 0) + 6;
+  const y = head.getBoundingClientRect().top + window.scrollY - pad;
+  window.scrollTo(0, Math.max(0, Math.round(y)));
 }
 document.querySelectorAll('#seg button').forEach(b =>
   b.addEventListener('click', () => setView(b.dataset.v)));
@@ -1843,7 +1861,7 @@ fetch('venues.json?v=27').then(r => r.json()).then(data => {
   document.getElementById('footMail').href = mailto('Trolley Square guide');
   wireInstall();
   document.getElementById('foot').hidden = false;
-  if(view === 'events') renderEvents();
+  if(view === 'events'){ renderEvents(); alignEventsTop(); }
   // NB: do NOT call setView('map') here — the initial setView already initialised
   // Leaflet, and calling ensureMap twice throws "Map container is already initialized".
 }).catch(e => {
