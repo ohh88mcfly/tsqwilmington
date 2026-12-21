@@ -766,7 +766,53 @@
    "count": 549,
    "checked": "2026-12-18"
   },
-  "price": "$20–30"
+  "price": "$20–30",
+  "music": [
+   {
+    "date": "2026-12-26",
+    "time": "21:00",
+    "end": "00:00",
+    "act": "Telstar Karaoke",
+    "venue": "Upstairs"
+   },
+   {
+    "date": "2027-01-06",
+    "time": "18:30",
+    "end": "21:30",
+    "act": "Kid Davis & The Bullets",
+    "venue": "Upstairs"
+   },
+   {
+    "date": "2027-01-20",
+    "time": "18:30",
+    "end": "21:30",
+    "act": "Kid Davis & The Bullets",
+    "venue": "Upstairs"
+   },
+   {
+    "date": "2027-01-27",
+    "time": "18:30",
+    "end": "21:30",
+    "act": "Kid Davis & The Bullets",
+    "venue": "Upstairs"
+   },
+   {
+    "date": "2027-01-23",
+    "time": "20:30",
+    "act": "Brandywine Static"
+   },
+   {
+    "date": "2027-01-30",
+    "time": "20:30",
+    "act": "Dead Band"
+   },
+   {
+    "date": "2027-02-10",
+    "time": "18:00",
+    "end": "21:00",
+    "act": "Rob Curto, Nathan Bishop & Eamon Kelly"
+   }
+  ]
  },
  {
   "id": "tsq/kid-shelleen-s-charcoal-house-saloon",
