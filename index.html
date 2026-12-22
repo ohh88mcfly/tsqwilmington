@@ -179,7 +179,10 @@ a{color:var(--brand); text-underline-offset:3px; text-decoration-thickness:1px}
 .tag.fx,.tag.mu{white-space:normal}
 .tag.now{background:var(--open-soft); color:var(--open)}
 .cnote{margin:6px 0 0; font-size:13.5px; line-height:1.5; color:var(--ink-2);
-       display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden}
+       display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden}
+/* Three lines, not two: Catherine Rooney's blurb is 140 chars and the second line used
+   to cut off its last sentence. Every other note is <=110 chars and still fits in two,
+   so this grows exactly one card at phone width. */
 
 /* Shown only if the tile provider actually fails, so a blank pane is never
    left unexplained. Hidden again on the first good tile. */
