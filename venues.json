@@ -207,22 +207,6 @@
     "start": "18:00",
     "end": "20:00",
     "note": "Family Feud-inspired team trivia"
-   },
-   {
-    "title": "Live music",
-    "days": [
-     "fr"
-    ],
-    "start": "22:00",
-    "end": "01:00"
-   },
-   {
-    "title": "Live music",
-    "days": [
-     "sa"
-    ],
-    "start": "22:00",
-    "end": "01:00"
    }
   ]
  },
@@ -638,32 +622,7 @@
    "checked": "2026-12-18"
   },
   "price": "$20–50",
-  "events": [
-   {
-    "title": "Live music",
-    "days": [
-     "th"
-    ],
-    "start": "19:00",
-    "end": "22:00"
-   },
-   {
-    "title": "Live music",
-    "days": [
-     "fr"
-    ],
-    "start": "21:00",
-    "end": "00:00"
-   },
-   {
-    "title": "Live music",
-    "days": [
-     "sa"
-    ],
-    "start": "21:00",
-    "end": "00:00"
-   }
-  ]
+  "events": []
  },
  {
   "id": "tsq/karmas-korner",
