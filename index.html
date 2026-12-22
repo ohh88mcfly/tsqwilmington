@@ -1901,7 +1901,18 @@ document.getElementById('qClear').addEventListener('click', () => {
 });
 
 if(hashToView() === 'map') loadLeaflet();     // start the CDN trip in parallel
-fetch('venues.json?v=27').then(r => r.json()).then(data => {
+/* Revalidate rather than trust the cache. The browser asks "is your etag still
+   <etag>?", and Pages answers 304 with no body when venues.json has not changed --
+   so a normal visit costs a round trip, not 37 KB, and a changed file can never be
+   served from a stale copy. The old '?v=27' was a hand-edited constant: identical
+   across deploys, so a push could sit behind a URL the browser had cached for ten
+   minutes, which reads as "I pushed it and nothing happened".
+   The HTML has the same 10-minute max-age, but it arrives through a page load, where
+   reloading is the user's own move; data behind a stale URL is the silent one. */
+fetch('venues.json', {cache: 'no-cache'}).then(r => {
+  if(!r.ok) throw new Error('venues.json answered ' + r.status + ' ' + r.statusText);
+  return r.json();
+}).then(data => {
   // OpenStreetMap does not retire closed businesses, so a record existing is not
   // evidence a place is still trading. Anything confirmed closed is pulled out
   // rather than shown as if it were open.
