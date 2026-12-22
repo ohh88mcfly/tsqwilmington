@@ -1268,7 +1268,12 @@ function openSheet(id){
       esc(igHandle(v)) + '</a></dd></div>' : '');
 
   const evWrap = document.getElementById('sEvents');
-  const evs = v.events || [], fx = upFixtures(v);
+  // A weekly special keeps only its open days; one that has none left is gone from the
+  // sheet entirely. The hours row above it is what explains the absence.
+  const evs = (v.events || [])
+    .map(ev => Object.assign({}, ev, {days: openDaysOf(v, ev.days)}))
+    .filter(ev => ev.days.length);
+  const fx = upFixtures(v);
   if(evs.length || fx.length){
     const n = zoneNow();
     let html = '';
@@ -1465,7 +1470,7 @@ function nextEvent(v){
   const n = zoneNow(); if(n.dow < 0) return null;
   let best = null;
   for(const ev of evs){
-    for(const d of (ev.days || [])){
+    for(const d of openDaysOf(v, ev.days)){
       const idx = DOWCODE.indexOf(String(d).toLowerCase().slice(0,2));
       if(idx < 0) continue;
       const dist = (idx - n.dow + 7) % 7;
@@ -1476,6 +1481,7 @@ function nextEvent(v){
 }
 function hasEventsToday(v){
   const n = zoneNow();
+  if(!openDow(v, n.dow)) return false;   // shut today: nothing on card to say is on
   return (v.events || []).some(ev => eventOnDay(ev, n.dow)) || fixtureToday(v);
 }
 /* The mark that says "this is a football match". U+26BD SOCCER BALL.
@@ -1532,6 +1538,48 @@ function dateAfter(dist){
   return {y:d.getUTCFullYear(), mo:d.getUTCMonth()+1, d:d.getUTCDate(), dow:d.getUTCDay()};
 }
 function dateLabel(p, noDow){ return p ? (noDow ? '' : DAYSHORT[p.dow] + ' ') + p.d + ' ' + MON3[p.mo-1] : ''; }
+/* ---------- the venue's closed days hide everything scheduled on them ----------
+   `Mo off` in the hours tag is the venue saying the door is shut, so nothing that
+   happens on a shut weekday is rendered: weekly specials lose that day, and a dated
+   gig that lands on it disappears. Hidden, never deleted -- reopen the day by editing
+   the hours and the rows come back by themselves.
+
+   Only explicit off/closed clauses count. A weekday merely absent from an incomplete
+   hours tag is not a closure, and treating it as one would silently hide real events.
+   Cached per object because closedDows() is called for every row of every render. */
+const WEEK_ORDER = DOWCODE;
+const _closedCache = new WeakMap();
+function closedDows(v){
+  if(!v || !v.hours) return new Set();
+  const hit = _closedCache.get(v);
+  if(hit) return hit;
+  const out = new Set();
+  // OSM shape: "Mo off; Tu-Th 11:00-23:00" -- only the day part of an off clause matters.
+  for(const clause of String(v.hours).split(';')){
+    const m = clause.trim().match(/^([A-Za-z]{2}(?:\s*-\s*[A-Za-z]{2})?(?:\s*,\s*[A-Za-z]{2})*)\s+(?:off|closed)\b/i);
+    if(!m) continue;
+    for(const part of m[1].split(',')){
+      const p = part.trim().toLowerCase();
+      if(p.includes('-')){
+        const [a, b] = p.split('-').map(s => s.trim());
+        const i = WEEK_ORDER.indexOf(a), j = WEEK_ORDER.indexOf(b);
+        if(i < 0 || j < 0) continue;
+        for(let k = i; ; k = (k + 1) % 7){ out.add(WEEK_ORDER[k]); if(k === j) break; }
+      } else if(WEEK_ORDER.includes(p)) out.add(p);
+    }
+  }
+  _closedCache.set(v, out);
+  return out;
+}
+function openDow(v, dow){ return !closedDows(v).has(DOWCODE[dow]); }
+/* An event's days with the shut ones removed -- what the card should print. */
+function openDaysOf(v, days){
+  return (days || []).filter(d => {
+    const i = DOWCODE.indexOf(String(d).toLowerCase().slice(0,2));
+    return i >= 0 && openDow(v, i);
+  });
+}
+function openOnIso(v, iso){ const p = isoParts(iso); return !p || openDow(v, p.dow); }
 /* Whole days to the next occurrence of a weekly `days` set (0 = today). */
 function nextDist(days){
   const n = zoneNow(); if(n.dow < 0) return null;
@@ -1579,6 +1627,7 @@ function upFixtures(v){
   const tag = (arr, k) => (arr || []).map(x => Object.assign({_k: k}, x));
   return tag(v.fixtures, 'fx').concat(tag(v.music, 'mu'))
     .filter(f => String(f.date || '') >= n.iso)
+    .filter(f => openOnIso(v, f.date))   // a gig on a weekday the venue is shut is not on
     .sort((a,b) => (String(a.date) + (a.time || '')).localeCompare(String(b.date) + (b.time || '')));
 }
 function nextFixture(v){ const up = upFixtures(v); return up.length ? up[0] : null; }
@@ -1683,8 +1732,9 @@ function eventOccurrences(){
   const n = zoneNow(); if(n.dow < 0) return [];
   const out = [];
   for(const v of ALL){
+    // A shut weekday contributes no occurrences at all -- not a dimmed row, no row.
     for(const ev of (v.events || [])){
-      for(const d of (ev.days || [])){
+      for(const d of openDaysOf(v, ev.days)){
         const idx = DOWCODE.indexOf(String(d).toLowerCase().slice(0,2));
         if(idx < 0) continue;
         out.push({v, ev, dow: idx, dist: (idx - n.dow + 7) % 7});
