@@ -384,6 +384,8 @@ a.rate:hover{text-decoration:underline; text-underline-offset:3px}
 .report a{color:var(--ink-2); text-underline-offset:2px}
 .minimap{height:180px; border-radius:var(--r); overflow:hidden; border:1px solid var(--line);
          background:var(--line-2)}
+.minimap .leaflet-control-attribution{font-size:9px; line-height:1.4; padding:0 4px;
+         background:rgba(255,255,255,.72)}
 .mapfallback{display:flex; align-items:center; justify-content:center; height:180px;
              border-radius:var(--r); background:var(--line-2); color:var(--ink-2);
              font-size:14px; text-align:center; padding:0 22px}
@@ -1057,6 +1059,47 @@ function loadLeaflet(){
   });
   return leafletP;
 }
+/* Esri's light gray canvas is the quieter basemap, but it STOPS DEAD AT z16 — past that
+   it returns 200 with a ~2.5 KB blank placeholder, so 16 was a hard ceiling. Trolley
+   Square packs a dozen venues into a few hundred metres and z16 cannot separate them,
+   so we trade the canvas for World_Street_Map, which serves real tiles to z19 from the
+   same service and the same attribution. It carries its own labels, so the separate
+   reference layer is gone. Desaturated in CSS (see #map .leaflet-tile) so it still
+   reads quiet. Note Esri's tile order is {z}/{y}/{x}. */
+const TILES = {
+  esri: {url: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}',
+         attribution: 'Tiles &copy; <a href="https://www.esri.com/">Esri</a> &mdash; Esri, HERE, Garmin, &copy; OpenStreetMap contributors'},
+  osm:  {url: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
+         attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}
+};
+/* One tile provider is a single point of failure, and a dead provider leaves a grey pane
+   that reads as "the map is broken" while the pins still sit on top of it — Leaflet is
+   self-hosted, so only the pictures are missing. On the 4th consecutive error, swap to
+   OpenStreetMap once. Four, not one, because a couple of slow tiles is normal weather;
+   the counter resets on any tile that arrives. onFail fires only when the second
+   provider fails too — that is the point where telling the visitor is honest. */
+function addBasemap(map, cb){
+  const onFail = (cb && cb.onFail) || function(){};
+  const onOk = (cb && cb.onOk) || function(){};
+  let errs = 0, dead = false, provider = 'esri';
+  function layerFor(name){
+    const p = TILES[name];
+    const l = L.tileLayer(p.url, {maxZoom: 19, keepBuffer: 0, attribution: p.attribution}).addTo(map);
+    l.on('tileload', () => { errs = 0; onOk(); });
+    l.on('tileerror', () => {
+      if(dead || ++errs < 4) return;
+      if(provider === 'esri'){
+        provider = 'osm'; errs = 0;
+        map.removeLayer(l);
+        layerFor('osm');
+      } else {
+        dead = true; onFail();
+      }
+    });
+    return l;
+  }
+  return layerFor('esri');
+}
 function ensureMap(){
   if(lmap) return Promise.resolve(true);
   return loadLeaflet().then(ok => {
@@ -1066,31 +1109,10 @@ function ensureMap(){
     // the square opens framed rather than fitted to the whole dataset.
     lmap = L.map('map', {zoomControl:true, attributionControl:true, zoomSnap:1})
             .setView(MAP_HOME, MAP_HOME_ZOOM);
-    // Esri's light gray canvas is the quieter basemap, but it STOPS DEAD AT z16 —
-    // past that it returns 200 with a ~2.5 KB blank placeholder, so 16 was a hard
-    // ceiling. Trolley Square packs a dozen venues into a few hundred metres and
-    // z16 cannot separate them, so we trade the canvas for World_Street_Map, which
-    // serves real tiles to z19 from the same service and the same attribution.
-    // It carries its own labels, so the separate reference layer is gone.
-    // Desaturated in CSS (see #map .leaflet-tile) so it still reads quiet.
-    // Note Esri's tile order is {z}/{y}/{x}.
-    const ESRI = 'https://server.arcgisonline.com/ArcGIS/rest/services/';
     const mapmsg = document.getElementById('mapmsg');
-    let tileErrs = 0;
-    const base = L.tileLayer(ESRI + 'World_Street_Map/MapServer/tile/{z}/{y}/{x}', {
-      maxZoom: 19, keepBuffer: 0,
-      attribution: 'Tiles &copy; <a href="https://www.esri.com/">Esri</a> &mdash; Esri, HERE, Garmin, &copy; OpenStreetMap contributors'
-    });
-    base.addTo(lmap);
-    // A failed provider leaves a blank grey pane that reads as "the map is broken".
-    // Wait for several failures so one slow tile does not trip it, and clear the
-    // notice as soon as a tile arrives.
-    base.on('tileerror', () => {
-      if(mapmsg && ++tileErrs >= 4) mapmsg.hidden = false;
-    });
-    base.on('tileload', () => {
-      tileErrs = 0;
-      if(mapmsg && !mapmsg.hidden) mapmsg.hidden = true;
+    addBasemap(lmap, {
+      onFail: () => { if(mapmsg) mapmsg.hidden = false; },
+      onOk:   () => { if(mapmsg && !mapmsg.hidden) mapmsg.hidden = true; }
     });
     lmap.on('zoomend', () => { applyClusters(); syncFitBtn(); });
     return true;
@@ -1712,11 +1734,15 @@ function drawMini(v){
     host.innerHTML = '';
     if(miniMap){ miniMap.remove(); miniMap = null; }
     // built fresh each open so Leaflet always measures a container with real size
-    miniMap = L.map(host, {zoomControl:false, attributionControl:false, dragging:false,
+    miniMap = L.map(host, {zoomControl:false, attributionControl:true, dragging:false,
                            scrollWheelZoom:false, doubleClickZoom:false, boxZoom:false,
                            keyboard:false, tap:false}).setView([v.lat, v.lon], 16);
-    L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}',
-                {maxZoom:19}).addTo(miniMap);
+    // Same one-step fallback as the big map. Attributed on the mini map too: it used to
+    // carry none, which is not just untidy — a tile service that allows free use asks
+    // for the credit, and OpenStreetMap asks in its terms.
+    addBasemap(miniMap, {
+      onFail: () => { host.className = 'mapfallback'; host.textContent = 'Map unavailable \u2014 use Google Maps above.'; }
+    });
     const shut = statusOf(v.hours).open !== true;
     L.marker([v.lat, v.lon], {
       zIndexOffset: 1000,
