@@ -691,14 +691,13 @@ function tickClock(){
   const n = zoneNow();
   const el = document.getElementById('when');
   el.innerHTML = DAYSHORT[n.dow] + ' ' + clockHtml(n.mins);
-  // A page left open across midnight has to grow or drop the brunch chip, and drop
-  // the filter with it, or the chip vanishes while still hiding places. Compare
-  // against the day the row was built for, stamped by buildChips -- if the tick
-  // stamped it itself, a rollover landing before the first tick would be swallowed
-  // and the chip would linger on a weekday.
+  // A page left open across midnight still has to rebuild the row, because Brunch's
+  // count and meaning change when the day turns (inBrunch, chipOn) -- but the chip no
+  // longer appears or vanishes, so a pressed Brunch filter survives the rollover.
+  // Compare against the day the row was built for, stamped by buildChips -- if the tick
+  // stamped it itself, a rollover landing before the first tick would be swallowed.
   const wknd = n.dow === 0 || n.dow === 6;
   if(weekendShown !== null && weekendShown !== wknd){
-    if(!wknd) brunchNow = false;
     buildChips(); render();
   }
   if(stillMotion.matches){ el.querySelector('.cln').style.opacity = '1'; return; }
@@ -885,13 +884,15 @@ const AREAS = [
    train the eye to stop reading the five that can. */
 const CHIPS = [
   {k:'open',  label:'Open now', led:true},
-  // Brunch leads on a weekend: it is why anyone is looking on a Sat/Sun morning,
-  // and on a weekday it drops out of this list entirely (see buildChips).
-  {k:'brunch',label:'Brunch', led:true, weekend:true},
   {k:'happy', label:'Happy hour', led:true},
   {k:'events',label:'Events today', led:true},
   {k:'eat',   label:'Eat'},
   {k:'drink', label:'Drink'},
+  // Brunch sits beside the categories and is always present, at the owner's request --
+  // it used to exist only on Sat/Sun. It keeps its availability dot, which is the one
+  // thing that says whether anything is being served this minute, and it stays useful
+  // on a weekday (see inBrunch).
+  {k:'brunch',label:'Brunch', led:true},
   {k:'coffee',label:'Coffee'},
   {k:'quick', label:'Quick bite'},
   // No count on Open late, though the dot is right. A dot only claims "something is
@@ -938,16 +939,20 @@ function chipN(k){
    size of the list the filter produces, so count == cards still holds; the dot says
    whether any of them is live. */
 function chipOn(k){
-  if(k === 'brunch') return ALL.some(v => slotRunning(v.brunch));
+  // On a brunch day the light answers "is anyone serving it this minute", or it stays
+  // green all Sunday evening with every kitchen shut. On a weekday there is nothing to
+  // be live, so the light answers the chip's own question instead of going grey.
+  if(k === 'brunch') return isBrunchDay() ? ALL.some(v => slotRunning(v.brunch)) : chipN(k) > 0;
   return chipN(k) > 0;
 }
 
 function buildChips(){
   const host = document.getElementById('chips');
-  // Brunch is a weekend meal: its chip exists only on Sat/Sun, in the venue's clock.
-  const weekend = isBrunchDay();
-  weekendShown = weekend;   // stamp the row with the day it was built for
-  host.innerHTML = CHIPS.filter(c => !c.weekend || weekend).map(c => {
+  // Every chip is always present now, Brunch included. The row is still rebuilt when the
+  // day crosses into or out of a brunch day, because Brunch's meaning changes there --
+  // its count goes from "places that do brunch" to "places serving it today" (inBrunch).
+  weekendShown = isBrunchDay();   // stamp the row with the day it was built for
+  host.innerHTML = CHIPS.map(c => {
     const n = chipN(c.k), on = chipOn(c.k);
     return '<button class="chip" type="button" data-k="' + c.k + '" aria-pressed="false">' +
       (c.led ? '<span class="led' + (on ? ' on' : '') + '"></span>' : '') + c.label +
@@ -1017,9 +1022,9 @@ function matches(v, q){
   if(onlyOpen && !q && st.open === false) return false;
   if(lateOnly && !q && st.latest < 22*60) return false;
   if(happyNow && !q && !inHappyHour(v)) return false;
-  // Also gated on the day: if the page is left open into a weekday the chip goes
-  // away, and the filter must not keep hiding places behind a control nobody can see.
-  if(brunchNow && isBrunchDay() && !q && !inBrunch(v)) return false;
+  // Not gated on the day any more: the chip is always present, and on a weekday inBrunch
+  // answers "does brunch" rather than "serves it today".
+  if(brunchNow && !q && !inBrunch(v)) return false;
   if(eventsOnly && !q && !hasEventsToday(v)) return false;
   if(q){
     const hay = (v.name + ' ' + (v.cuisines||[]).join(' ') + ' ' + TYPE[v.type] + ' ' +
@@ -1060,7 +1065,9 @@ function render(){
           '<button type="button" id="showAll">Show everything anyway</button>'
        : happyNow ? '<p>No happy hour is running right now.</p>' +
         '<button type="button" id="showAll">Show everything anyway</button>'
-       : brunchNow ? '<p>No place here serves brunch today.</p>' +
+       : brunchNow ? (isBrunchDay()
+          ? '<p>No place here serves brunch today.</p>'
+          : '<p>No place here serves brunch.</p>') +
         '<button type="button" id="showAll">Show everything anyway</button>'
        : onlyOpen ? '<p>Nothing open under those filters at this hour.</p>' +
         '<button type="button" id="showAll">Show everything anyway</button>'
@@ -1792,6 +1799,11 @@ function inBrunch(v){
   if(!br || !br.days) return false;
   const n = zoneNow();
   if(n.dow < 0) return false;
+  // On a brunch day the question is "who is serving it today" -- a place doing Saturdays
+  // only is not an answer on a Sunday. On a weekday nobody is plating eggs benedict at
+  // 3pm on a Tuesday, but "who does brunch in Trolley Square" is a fair question any day,
+  // and every card prints the days it runs, so the chip answers that instead of 0.
+  if(!isBrunchDay()) return true;
   const code = DOWCODE[n.dow];
   return br.days.some(d => String(d).toLowerCase().slice(0,2) === code);
 }
