@@ -204,6 +204,9 @@ html.bn-off .bn1{display:none}
 .tag.now{background:var(--open-soft); color:var(--open)}
 .cnote{margin:6px 0 0; font-size:13.5px; line-height:1.5; color:var(--ink-2);
        display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden}
+.cev{display:block; margin:5px 0 0; font-size:12.5px; line-height:1.4; color:var(--ink);
+     white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.cev::before{content:"\25C6\A0"; color:var(--hair); margin-right:5px; font-size:9px; vertical-align:1px}
 /* Three lines, not two: Catherine Rooney's blurb is 140 chars and the second line used
    to cut off its last sentence. Every other note is <=110 chars and still fits in two,
    so this grows exactly one card at phone width. */
@@ -478,8 +481,8 @@ a.rate:hover{text-decoration:underline; text-underline-offset:3px}
     </div>
     <div class="field">
       <svg class="ic" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="9" cy="9" r="6" stroke="currentColor" stroke-width="1.9"/><path d="M13.5 13.5 17 17" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
-      <input id="q" type="search" placeholder="Search for a place" autocomplete="off"
-             aria-label="Search for a place" />
+      <input id="q" type="search" placeholder="Search for a place or event" autocomplete="off"
+             aria-label="Search for a place or event" />
       <button class="clr" id="qClear" type="button" aria-label="Clear search" hidden><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.2 4.2l7.6 7.6M11.8 4.2l-7.6 7.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
     </div>
     <div class="chipwrap"><div class="chips" id="chips" role="group" aria-label="Filters"></div></div>
@@ -680,6 +683,7 @@ let colonOn = true;
    blinks for more than five seconds to be stoppable, and a pulsing clock is the
    textbook case that setting is meant to silence. */
 let weekendShown = null;   // the weekend-ness the chip row was built for; null = not built yet
+let curQ = '';             // the live query, so a card can say *why* it matched
 function tickClock(){
   const n = zoneNow();
   const el = document.getElementById('when');
@@ -973,6 +977,16 @@ function syncChips(){
 }
 
 /* ================================ filter + render ================================ */
+/* Text a query can match that is not the venue itself: the weekly diary, the dated gigs
+   and the football. Only built while someone is typing -- one string per venue, 31
+   records, so no index is worth keeping in sync. */
+function eventHay(v){
+  const bits = [];
+  for(const e of (v.events||[])) bits.push([e.title, e.note].filter(Boolean).join(' \u2014 '));
+  for(const m of (v.music||[])) bits.push([m.act, m.venue].filter(Boolean).join(' '));
+  for(const f of (v.fixtures||[])) bits.push([f.opponent, f.league, f.stage].filter(Boolean).join(' '));
+  return bits;
+}
 function matches(v, q){
   if(kind && !inKind(v, kind)) return false;
   // A search is a search: name a place or a dish and you want it, open or not.
@@ -990,12 +1004,13 @@ function matches(v, q){
     const hay = (v.name + ' ' + (v.cuisines||[]).join(' ') + ' ' + TYPE[v.type] + ' ' +
                  (v.addr||'') + ' ' + (v.note||'') + ' ' +
                  (v.signature ? v.signature.dish : '')).toLowerCase();
-    if(!hay.includes(q)) return false;
+    if(!hay.includes(q) && !eventHay(v).join(' ').toLowerCase().includes(q)) return false;
   }
   return true;
 }
 function render(){
   const q = document.getElementById('q').value.trim().toLowerCase();
+  curQ = q;
   shown = ALL.filter(v => matches(v, q)).map(v => {
     const st = statusOf(v.hours);
     return Object.assign({}, v, {_open:st.open, _close:st.close, _latest:st.latest});
@@ -1019,7 +1034,7 @@ function render(){
   if(!shown.length){
     list.innerHTML = '<div class="empty"><b>Nothing matches</b>' +
       ((document.getElementById('q').value || '').trim()
-        ? '<p>No place here matches \u201c' +
+        ? '<p>No place or event here matches \u201c' +
           esc(document.getElementById('q').value.trim()) + '\u201d.</p>' +
           '<button type="button" id="showAll">Show everything anyway</button>'
        : happyNow ? '<p>No happy hour is running right now.</p>' +
@@ -1078,6 +1093,14 @@ function cardHtml(v){
         (slotLabel(v.brunch) ? ' ' + esc(slotLabel(v.brunch)) : '') + '</span>' : '') +
     eventTag(v);
   const what = TYPE[v.type] + ((v.cuisines||[]).length ? ' \u00b7 ' + cuis(v.cuisines[0]) : '');
+  // A card can now match on its diary rather than on itself. Say which line matched, or
+  // "Trolley Tap House" appearing under "music video bingo" reads as a bug. Suppressed
+  // when the venue's own text already explains the hit.
+  const selfHay = (v.name + ' ' + (v.cuisines||[]).join(' ') + ' ' + TYPE[v.type] + ' ' +
+                   (v.addr||'') + ' ' + (v.note||'') + ' ' +
+                   (v.signature ? v.signature.dish : '')).toLowerCase();
+  const evWhy = (curQ && !selfHay.includes(curQ))
+    ? eventHay(v).find(b => b.toLowerCase().includes(curQ)) : null;
   return '<div class="card" data-id="' + esc(v.id) + '">' +
     '<button class="cardhit" type="button" aria-label="Details for ' + esc(v.name) + '"></button>' +
     '<span class="cardtop">' +
@@ -1089,6 +1112,7 @@ function cardHtml(v){
     '</span>' +
     (tags ? '<span class="ctags">' + tags + '</span>' : '') +
     (v.note ? '<span class="cnote">' + esc(v.note) + '</span>' : '') +
+    (evWhy ? '<span class="cev">Matches \u201c' + esc(evWhy) + '\u201d</span>' : '') +
   '</div>';
 }
 
