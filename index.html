@@ -996,7 +996,14 @@ function render(){
   }).sort((a,b) => {
     const rank = v => v._open === true ? 0 : v._open === false ? 1 : 2;
     const ra = rank(a), rb = rank(b);
-    return ra - rb || a.m - b.m || a.name.localeCompare(b.name);
+    // The owner's picks lead each group, then everything else by name. The old second key
+    // was `m`, which build-venues.py fills with a data-COMPLETENESS score (0-100) even
+    // though AREAS, farEnough() and yards() all read it as metres -- so the list floated
+    // the least-documented venue to the top ("The Post" above "Catherine Rooney's") and
+    // the 17 venues tied at 88 fell through to the alphabet anyway. Distance was never
+    // doing any ordering; this is the field that can speak with a point of view.
+    const pick = v => (typeof v.rank === 'number' && v.rank > 0) ? v.rank : 1e6;
+    return ra - rb || pick(a) - pick(b) || a.name.localeCompare(b.name);
   });
 
   document.getElementById('when').innerHTML =
