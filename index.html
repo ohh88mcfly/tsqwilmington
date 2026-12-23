@@ -371,7 +371,10 @@ body.eventsview .field, body.eventsview .chipwrap{display:none}
 /* The ball that marks a Liverpool fixture. It inherits the size of the text it sits in,
    which is right in an event title (15.5px) but too small to read inside a tag (11.5px). */
 .emjfx,.emjmu{font-style:normal}
-.tag .emjfx,.tag .emjmu{font-size:14px; line-height:1}
+.tag .emjfx,.tag .emjmu,.tag .emjhh,.tag .emjbr{font-size:14px; line-height:1}
+/* Happy hour and brunch take the same treatment the fixture and music tags already had:
+   one mark, at the front, before the words. The words stay -- the emoji is decorative and
+   aria-hidden, so a screen reader still hears "Happy hour 4pm-6pm". */
 /* The venue and its note are two different facts, so they get two lines. With the
    longest name in the data (Kid Shelleen's Charcoal House & Saloon, 229px of the
    276px line) a shared line leaves room for about one word of note -- "Balloon" --
@@ -1106,7 +1109,7 @@ function cardHtml(v){
   // tag names the one that is running, and otherwise the next one still to come today.
   const hhTag = hhCardTag(v);
   const tags = hhTag +
-    (v.brunch ? '<span class="tag">Brunch' +
+    (v.brunch ? '<span class="tag">' + BR_CLINK + 'Brunch' +
         (dayRangeLabel(v.brunch.days) ? ' ' + esc(dayRangeLabel(v.brunch.days)) : '') +
         (slotLabel(v.brunch) ? ' ' + esc(slotLabel(v.brunch)) : '') + '</span>' : '') +
     eventTag(v);
@@ -1520,6 +1523,9 @@ function hhSlots(v){
 }
 /* On the card: the slot running now, else the next one that starts later today.
    Ordering is by start time, so 4-7pm is offered before 10pm-1am. */
+/* One mark each, in front of the words, matching the fixture ball and the music note. */
+const HH_BEER  = '<span class="emjhh" aria-hidden="true">\uD83C\uDF7A</span> ';
+const BR_CLINK = '<span class="emjbr" aria-hidden="true">\uD83E\uDD42</span> ';
 function hhCardTag(v){
   const n = zoneNow();
   const today = hhSlots(v).filter(s => slotOnDay(s));
@@ -1527,7 +1533,7 @@ function hhCardTag(v){
   const running = today.find(s => slotRunning(s));
   // Say which one is running: a venue whose only live window right now is the late
   // "reverse" one should not have it read as the ordinary afternoon happy hour.
-  if(running) return '<span class="tag now">' + esc(running.label ? running.label + ' now' : 'Happy hour now') + '</span>';
+  if(running) return '<span class="tag now">' + HH_BEER + esc(running.label ? running.label + ' now' : 'Happy hour now') + '</span>';
   const now = n.mins == null ? 0 : n.mins;
   const later = today.filter(s => {
     const a = hmToMin(s.start); return a != null && a > now;
@@ -1535,7 +1541,7 @@ function hhCardTag(v){
   const slot = later || today[0];
   const name = slot.label || 'Happy hour';
   const range = slotLabel(slot);
-  return '<span class="tag">' + esc(name) + (range ? ' ' + esc(range) : '') + '</span>';
+  return '<span class="tag">' + HH_BEER + esc(name) + (range ? ' ' + esc(range) : '') + '</span>';
 }
 function brunchLine(br){
   if(!br) return '';
