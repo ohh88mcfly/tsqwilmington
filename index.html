@@ -979,16 +979,34 @@ function syncChips(){
 /* ================================ filter + render ================================ */
 /* Text a query can match that is not the venue itself: the weekly diary, the dated gigs
    and the football. Only built while someone is typing -- one string per venue, 31
-   records, so no index is worth keeping in sync. */
+   records, so no index is worth keeping in sync.
+
+   Dated rows are dropped once the date is behind us: search should not offer a band that
+   played last month or a fixture from December. Recurring rows carry `days` rather than a
+   date and are never past. Today counts as future for the whole day -- a 2pm gig is still
+   findable at 9pm, because a diary speaks in days, not in minutes. */
 function eventHay(v){
+  const today = zoneNow().iso;
   const bits = [];
-  for(const e of (v.events||[])) bits.push([e.title, e.note].filter(Boolean).join(' \u2014 '));
-  for(const m of (v.music||[])) bits.push([m.act, m.venue].filter(Boolean).join(' '));
-  for(const f of (v.fixtures||[])) bits.push([f.opponent, f.league, f.stage].filter(Boolean).join(' '));
+  for(const e of (v.events||[])){
+    if(e.date && String(e.date) < today) continue;
+    bits.push([e.title, e.note].filter(Boolean).join(' \u2014 '));
+  }
+  for(const m of (v.music||[])){
+    if(m.date && String(m.date) < today) continue;
+    bits.push([m.act, m.venue].filter(Boolean).join(' '));
+  }
+  for(const f of (v.fixtures||[])){
+    if(f.date && String(f.date) < today) continue;
+    bits.push([f.opponent, f.league, f.stage].filter(Boolean).join(' '));
+  }
   return bits;
 }
 function matches(v, q){
-  if(kind && !inKind(v, kind)) return false;
+  // A search beats every chip, including the Eat/Drink/Coffee categories -- otherwise
+  // "music video bingo" is hidden by a filter for a kind of place, which is the opposite
+  // of what someone typing a name is asking for.
+  if(kind && !q && !inKind(v, kind)) return false;
   // A search is a search: name a place or a dish and you want it, open or not.
   const st = statusOf(v.hours);
   // Unknown hours must NOT hide a venue — a gap in our data is not a fact about
