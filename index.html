@@ -195,7 +195,11 @@ html.bn-off .bn1{display:none}
 .group h2{margin:0; font-size:14.5px; font-weight:600; letter-spacing:-.01em; color:var(--ink)}
 .group p{margin:2px 0 0; font-size:13px; color:var(--ink-2)}
 
-.card{position:relative; padding:14px 18px; border:1px solid var(--line); border-radius:12px;
+/* 14px of side padding, not 18, so the text gets 8px more width. Measured across the 11
+   cards in view at 390: total height 1945 -> 1895, i.e. two cards lose a wrapped line, and
+   nothing rewraps worse. 14 matches the card's own gutter, so the inner edge reads as
+   deliberate rather than as a mistake. */
+.card{position:relative; padding:14px 14px; border:1px solid var(--line); border-radius:12px;
       background:var(--surface); margin:9px 14px; box-shadow:0 1px 2px rgba(16,24,40,.05);
       transition:background .12s, box-shadow .12s}
 .cardhit{position:absolute; inset:0; z-index:0; border:0; background:transparent;
