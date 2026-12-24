@@ -1540,11 +1540,12 @@ function openSheet(id){
 
   const s = document.getElementById('sStatus');
   s.className = 'status ' + (st.open === true ? 'ok' : st.open === false ? 'shut' : '');
+  // The sheet used to say "Closed right now" and stop there, even when the venue had
+  // told us it opens at two -- the card said "Opens 2pm" and the sheet did not. One
+  // status line, built once, so the two can never disagree again.
+  const sl = statusLine(v);
   document.getElementById('sStatusText').textContent =
-    st.open === true ? 'Open now' + (st.close != null ? ' \u00b7 Closes ' + clock(st.close) : '') +
-      (st.clo ? ' \u00b7 ' + cloName(st.clo) : '')
-    : st.open === false ? (st.clo && st.clo.closed ? 'Closed \u00b7 ' + cloName(st.clo) : 'Closed right now')
-    : 'Hours unknown';
+    sl.txt + (st.clo ? ' \u00b7 ' + cloName(st.clo) : '');
 
   document.getElementById('sNote').textContent = v.note || '';
 
