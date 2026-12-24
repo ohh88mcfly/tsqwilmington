@@ -140,19 +140,15 @@ html.bn-off .bn1{display:none}
    thing quietly: "this page knows what time it is right now". 6.36:1, and dropping the
    padding hands the row back the 14px the pill was holding. */
 .barhead .when{font-size:12.5px; font-weight:600; letter-spacing:.01em; color:var(--ink-2)}
-/* At 320 the header had 386px of content in a 320px viewport long before this work --
-   measured, not guessed. The clock is the only element with nothing behind it, so it is
-   the one that goes, and the row fits exactly. */
-/* At 390 the row's content ended at 386 while the padding box ends at 372: the switch is
-   flex:none, so the clock was pushed 14px into the gutter and its last character sat on the
-   screen edge. Narrower gaps and 3px less per switch button recover 24px, which puts the
-   clock back on the same 18px margin as everything else. */
-
-/* The first version of this block was tuned at 9:47pm and lost 7px the moment the clock read
-   10:12pm -- one extra digit. Zero slack at 375 is not a pass, so the block now runs to 430
-   and takes 26px out, giving 375 six px and 390 nineteen. Below 375 nothing fits at any
-   padding, and the clock goes. */
-@media (max-width:374px){ .barhead .when{display:none} }
+/* The clock's place is the right edge of the row, on the same 18px margin as the cards.
+   Measured with the widest string the header can ever print -- "Wed 12:32pm": W is the
+   widest day letter, and the figures are tabular, so 12:32 and 11:59 are the same width --
+   the row's content comes to 321px. With an 18px gutter at each end that needs 357px of
+   viewport. From 357 up the clock sits on the margin; below it there is nowhere to put it,
+   and it is hidden rather than pushed onto the screen edge, where it would sit closer to
+   the edge than anything else on the page. The pill this replaced needed 375 for the same
+   words: its padding and tracked uppercase were 11px wider. */
+@media (max-width:356px){ .barhead .when{display:none} }
 .seg{display:inline-flex; gap:2px; padding:3px; border-radius:10px; background:var(--line-2); flex:none}
 .seg button{min-height:34px; padding:0 11px; border-radius:7px; font-size:13.5px; font-weight:600;
             color:var(--ink-2); display:inline-flex; align-items:center; gap:6px;
@@ -161,15 +157,15 @@ html.bn-off .bn1{display:none}
 .seg button:hover{color:var(--ink)}
 .seg button[aria-pressed="true"]{background:var(--brand); color:#fff; box-shadow:none}
 .seg svg{width:13px; height:13px}
-/* Measured across the US device widths (360, 375, 384, 390, 402, 414): the header's last
-   child spilled into the gutter at 375 and at 384 -- 14% of US mobile traffic between them.
-   The brand, the switch and the clock are all flex:none, so the row cannot compress itself;
-   these three steps take 20px out of it and put the clock back on the margin from 361 up.
-   Below 361 there is no room at any padding, and the clock is hidden outright. */
+/* Three steps do the work between 357 and 430: a 5px gap, 7px per switch button (56px
+   wide, still well past the 44px touch target) and the clock at 11px, where --ink-2 still
+   measures 6.36:1. The brand, the switch and the clock are all flex:none, so the row cannot
+   compress itself -- together these take 30px out of it, and that is what buys the 357px
+   floor above. 360-wide phones (most of US Android) sit inside it. */
 @media (max-width:430px){
   .barhead{gap:5px}
-  .barhead .when{font-size:11.5px}
-  .seg button{padding:0 8px}
+  .barhead .when{font-size:11px}
+  .seg button{padding:0 7px}
 }
 .when{margin-left:auto; white-space:nowrap; font-variant-numeric:tabular-nums}
 
