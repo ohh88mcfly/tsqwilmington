@@ -241,6 +241,11 @@ html.bn-off .bn1{display:none}
    a 320px card gives, so it fits today -- this is for the club name that is longer. */
 .tag.fx,.tag.mu{white-space:normal}
 .tag.now{background:var(--open-soft); color:var(--open)}
+/* A holiday closure is dated news, not a permanent fact: one line of its own, red
+   the day it shuts the door, warm while it is still upcoming. Kept short so a card
+   that has one grows by exactly one line. */
+.cclo{display:block; margin:6px 0 0; font-size:13.5px; font-weight:550; line-height:1.45; color:var(--warm)}
+.cclo.today{color:var(--closed)}
 .cnote{margin:6px 0 0; font-size:14.5px; line-height:1.48; color:var(--ink-2);
        display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden}
 .cev{display:block; margin:5px 0 0; font-size:13px; line-height:1.4; color:var(--ink);
@@ -817,7 +822,7 @@ function weekRow(spec){
   }).join('');
   return '<div class="wkrow"><dt>Hours</dt><dd><div class="wk">' + rows + '</div></dd></div>';
 }
-function statusOf(spec){
+function statusOf(spec, v){
   const rules = parseHours(spec);
   if(!rules) return {open:null, close:null, latest:0};
   const {dow, mins} = zoneNow();
@@ -835,6 +840,22 @@ function statusOf(spec){
       if(b <= a && r.dows.has((dow+6)%7) && mins < b){
         open = true;
         if(close === null || b < close) close = b;
+      }
+    }
+  }
+  // A dated closure outranks the weekly rule: on a day the door is shut, "open till
+  // 1am" is a worse answer than "closed", and the weekly shape is still what the
+  // Hours row shows. Only today's entry can do this; tomorrow's is just a note.
+  if(v){
+    const c = cloToday(v);
+    if(c){
+      if(c.closed) return {open:false, close:null, latest, clo:c};
+      const a = hmToMin(c.from), b = hmToMin(c.to);
+      if(a != null && b != null){
+        const end = b > a ? b : b + 1440;
+        if(mins >= a && mins < end)
+          return {open:true, close:end > 1440 ? end - 1440 : end, latest, clo:c};
+        return {open:false, close:null, latest, clo:c};
       }
     }
   }
@@ -872,11 +893,74 @@ function todayOf(spec){
   if(bits.length) return bits.join(', ');
   return saw ? 'Closed today' : '';
 }
+/* ============================ holiday closures ============================
+   The weekly hours describe the normal week. A holiday is a dated exception on top
+   of them, carried as a small array on the venue:
+     {date:'2026-12-25', note:'Christmas Day', closed:true}
+     {date:'2026-12-24', note:'Christmas Eve', from:'14:00', to:'20:00'}
+   Only the near ones are shown. This page answers "what is open now", not "what
+   is the December calendar", and a closure six weeks out would put a line on every
+   card for six weeks. Nothing expires: a past entry simply stops meeting the date
+   test, so the data can be left in place until the next holiday season replaces it.
+*/
+const CLO_AHEAD = 7;                    // days ahead a closure starts showing on a card
+function cloList(v){
+  return (v && Array.isArray(v.closures) ? v.closures : [])
+    .filter(c => c && isoParts(c.date));
+}
+function cloToday(v){
+  const iso = zoneNow().iso;
+  return cloList(v).find(c => String(c.date) === iso) || null;
+}
+/* The name of the closed day. A line that only gave a date ("Closed Dec 25") carries
+   no note, and the weekday is the honest name for it -- better than printing the date
+   twice, once as "25 Dec" and once as the note. */
+const CLODAY = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+function cloName(c){
+  const n = (c && c.note ? String(c.note) : '').trim();
+  if(n) return n;
+  const p = isoParts(c && c.date);
+  return p ? CLODAY[p.dow] : '';
+}
+/* Today's closure in one line -- the text a card shows under the type line. */
+function cloText(c){
+  if(!c) return '';
+  const name = cloName(c);
+  if(c.closed) return name + ' \u2014 closed today';
+  if(c.from && c.to) return name + ' \u2014 open ' + clock(hmToMin(c.from)) + '\u2013' + clock(hmToMin(c.to));
+  return name;
+}
+/* Still ahead, soonest first. Zero (today) is excluded: it has its own line. */
+function cloUpcoming(v){
+  return cloList(v)
+    .map(c => ({c, d: daysUntil(c.date)}))
+    .filter(x => x.d != null && x.d > 0 && x.d <= CLO_AHEAD)
+    .sort((a,b) => a.d - b.d);
+}
+/* The sheet's single Holiday row: what is still ahead. Today's closure is already
+   answered by the Today row above, and printing it twice in one sheet reads as two
+   separate facts. Nothing at all on an ordinary day, or once the last closure is past. */
+function cloRows(v){
+  const bits = cloUpcoming(v).map(x =>
+    dateLabel(dateAfter(x.d), true) + ' \u00b7 ' + cloName(x.c) + (x.c.closed ? ' \u00b7 closed' : ''));
+  return bits.length ? defRow('Holiday', bits.join('; ')) : '';
+}
+function cloCardLine(v){
+  const t = cloToday(v);
+  if(t) return '<span class="cclo today">' + esc(cloText(t)) + '</span>';
+  const up = cloUpcoming(v);
+  if(!up.length) return '';
+  return '<span class="cclo">' + esc(up.map(x =>
+    dateLabel(dateAfter(x.d), true) + ' \u00b7 ' + cloName(x.c) + (x.c.closed ? ' closed' : '')
+  ).join(' \u00b7 ')) + '</span>';
+}
 /* one line that answers "is it open" or "when does it open" */
 function statusLine(v){
   if(v._open === true)
     return {txt:'Open' + (v._close != null ? ' till ' + clock(v._close) : ''), cls:'ok'};
   if(v._open === false){
+    // "Opens 4pm" would be a lie on a day the venue has said it is shut.
+    if(v._clo && v._clo.closed) return {txt:'Closed today', cls:'shut'};
     const n = nextOpen(v.hours);
     const t = n ? (n.day === 0 ? 'Opens ' + clock(n.mins)
               : n.day === 1 ? 'Opens tomorrow'
@@ -985,8 +1069,8 @@ function chipN(k){
   if(k === 'happy')  return ALL.filter(inHappyHour).length;
   if(k === 'brunch') return ALL.filter(inBrunch).length;
   if(k === 'events') return ALL.filter(hasEventsToday).length;
-  if(k === 'open')   return ALL.filter(v => statusOf(v.hours).open === true).length;
-  if(k === 'late')   return ALL.filter(v => statusOf(v.hours).latest >= 22*60).length;
+  if(k === 'open')   return ALL.filter(v => statusOf(v.hours, v).open === true).length;
+  if(k === 'late')   return ALL.filter(v => statusOf(v.hours, v).latest >= 22*60).length;
   return 0;
 }
 /* Is something under this chip live RIGHT NOW -- the dot's question, which is not always
@@ -1085,7 +1169,7 @@ function matches(v, q){
   // of what someone typing a name is asking for.
   if(kind && !q && !inKind(v, kind)) return false;
   // A search is a search: name a place or a dish and you want it, open or not.
-  const st = statusOf(v.hours);
+  const st = statusOf(v.hours, v);
   // Unknown hours must NOT hide a venue — a gap in our data is not a fact about
   // the place. Only an explicitly closed venue is filtered out.
   if(onlyOpen && !q && st.open === false) return false;
@@ -1107,8 +1191,9 @@ function render(){
   const q = document.getElementById('q').value.trim().toLowerCase();
   curQ = q;
   shown = ALL.filter(v => matches(v, q)).map(v => {
-    const st = statusOf(v.hours);
-    return Object.assign({}, v, {_open:st.open, _close:st.close, _latest:st.latest});
+    const st = statusOf(v.hours, v);
+    return Object.assign({}, v, {_open:st.open, _close:st.close, _latest:st.latest,
+                                 _clo:st.clo || null});
   }).sort((a,b) => {
     const rank = v => v._open === true ? 0 : v._open === false ? 1 : 2;
     const ra = rank(a), rb = rank(b);
@@ -1183,12 +1268,16 @@ function cardHtml(v){
   // sheet, which is the whole record rather than the day's view.
   // A venue can run two in one day (Grotto: 4-7pm and a 10pm-1am "reverse" one), so the
   // tag names the one that is running, and otherwise the next one still to come today.
-  const hhTag = hhCardTag(v);
+  // A closure today shuts the door, so nothing scheduled for a normal day applies:
+  // "happy hour 4-6pm" on the card of a venue that is closed for Christmas is the
+  // same lie as an open-status pill on a shut day.
+  const shutToday = !!(v._clo && v._clo.closed);
+  const hhTag = shutToday ? '' : hhCardTag(v);
   const tags = hhTag +
-    (v.brunch ? '<span class="tag">' + BR_CLINK + 'Brunch' +
+    (!shutToday && v.brunch ? '<span class="tag">' + BR_CLINK + 'Brunch' +
         (dayRangeLabel(v.brunch.days) ? ' ' + esc(dayRangeLabel(v.brunch.days)) : '') +
         (slotLabel(v.brunch) ? ' ' + esc(slotLabel(v.brunch)) : '') + '</span>' : '') +
-    eventTag(v);
+    (shutToday ? '' : eventTag(v));
   const what = TYPE[v.type] + ((v.cuisines||[]).length ? ' \u00b7 ' + cuis(v.cuisines[0]) : '');
   // A card can now match on its diary rather than on itself. Say which line matched, or
   // "Trolley Tap House" appearing under "music video bingo" reads as a bug. Suppressed
@@ -1207,6 +1296,7 @@ function cardHtml(v){
     '<span class="cmeta">' +
       esc(what) +
     '</span>' +
+    cloCardLine(v) +
     (tags ? '<span class="ctags">' + tags + '</span>' : '') +
     (v.note ? '<span class="cnote">' + esc(v.note) + '</span>' : '') +
     (evWhy ? '<span class="cev">Matches \u201c' + esc(evWhy) + '\u201d</span>' : '') +
@@ -1417,8 +1507,9 @@ function rebuildMarkers(){
    so every entry point agrees about what is open */
 function decorate(raw){
   if(!raw) return null;
-  const st = statusOf(raw.hours);
-  return Object.assign({}, raw, {_open:st.open, _close:st.close, _latest:st.latest});
+  const st = statusOf(raw.hours, raw);
+  return Object.assign({}, raw, {_open:st.open, _close:st.close, _latest:st.latest,
+                                  _clo:st.clo || null});
 }
 document.getElementById('fitbtn').addEventListener('click', () => fitAll(true));
 
@@ -1430,7 +1521,7 @@ function openSheet(id){
     c.classList.toggle('sel', c.dataset.id === id));
   paintSelection();
 
-  const st = statusOf(v.hours);
+  const st = statusOf(v.hours, v);
   document.getElementById('sName').textContent = v.name;
   document.getElementById('sSub').textContent =
     [TYPE[v.type], ((v.cuisines||[]).length ? (v.cuisines||[]).map(cuis).join(', ') : ''), (farEnough(v.m) ? yards(v.m) : '')].filter(Boolean).join(' \u00b7 ');
@@ -1438,15 +1529,22 @@ function openSheet(id){
   const s = document.getElementById('sStatus');
   s.className = 'status ' + (st.open === true ? 'ok' : st.open === false ? 'shut' : '');
   document.getElementById('sStatusText').textContent =
-    st.open === true ? 'Open now' + (st.close != null ? ' \u00b7 Closes ' + clock(st.close) : '')
-    : st.open === false ? 'Closed right now' : 'Hours unknown';
+    st.open === true ? 'Open now' + (st.close != null ? ' \u00b7 Closes ' + clock(st.close) : '') +
+      (st.clo ? ' \u00b7 ' + cloName(st.clo) : '')
+    : st.open === false ? (st.clo && st.clo.closed ? 'Closed \u00b7 ' + cloName(st.clo) : 'Closed right now')
+    : 'Hours unknown';
 
   document.getElementById('sNote').textContent = v.note || '';
 
   document.getElementById('sDefs').innerHTML =
     // No hours at all? Say it once, in the status pill above, and drop these two
     // rows rather than printing the same sentence three times.
-    (v.hours ? defRow('Today', todayOf(v.hours) || 'Closed today') : '') +
+    (v.hours ? defRow('Today', st.clo
+        ? (st.clo.closed ? 'Closed \u2014 ' + cloName(st.clo)
+           : (st.clo.from && st.clo.to ? clock(hmToMin(st.clo.from)) + '\u2013' + clock(hmToMin(st.clo.to)) +
+              ' \u2014 ' + cloName(st.clo) : cloName(st.clo)))
+        : (todayOf(v.hours) || 'Closed today')) : '') +
+    cloRows(v) +
     (v.hours ? (weekRow(v.hours) || defRow('Hours', formatHours(v.hours) || 'Hours unknown')) : '') +
     (hhSlots(v).map(s => defRow(s.label || 'Happy hour', happyHourLine(s))).join('')) +
     (v.brunch ? defRow('Brunch', brunchLine(v.brunch)) : '') +
@@ -1776,7 +1874,13 @@ function openDaysOf(v, days){
     return i >= 0 && openDow(v, i);
   });
 }
-function openOnIso(v, iso){ const p = isoParts(iso); return !p || openDow(v, p.dow); }
+function openOnIso(v, iso){
+  const p = isoParts(iso); if(!p) return true;
+  // A dated holiday closure hides what is scheduled on it exactly as a shut weekday
+  // does -- a gig on Christmas Day is not happening, however the weekly tag reads.
+  if(cloList(v).some(c => String(c.date) === iso && c.closed)) return false;
+  return openDow(v, p.dow);
+}
 /* Whole days to the next occurrence of a weekly `days` set (0 = today). */
 function nextDist(days){
   const n = zoneNow(); if(n.dow < 0) return null;
@@ -1920,7 +2024,7 @@ function drawMini(v){
     addBasemap(miniMap, {
       onFail: () => { host.className = 'mapfallback'; host.textContent = 'Map unavailable \u2014 use Google Maps above.'; }
     });
-    const shut = statusOf(v.hours).open !== true;
+    const shut = statusOf(v.hours, v).open !== true;
     L.marker([v.lat, v.lon], {
       zIndexOffset: 1000,
       icon: L.divIcon({className:'mk' + (shut ? ' shut' : ''), html:'<i></i>',

@@ -1342,6 +1342,19 @@
   "m": 88,
   "instagram": "trolleysquareoysterhouse",
   "hours": "Mo-Fr 16:00-01:00; Sa 12:00-01:00; Su 12:00-22:00",
+  "closures": [
+   {
+    "date": "2026-12-24",
+    "note": "Christmas Eve",
+    "from": "14:00",
+    "to": "20:00"
+   },
+   {
+    "date": "2026-12-25",
+    "note": "Christmas Day",
+    "closed": true
+   }
+  ],
   "happyHour": {
    "days": [
     "Mo",
