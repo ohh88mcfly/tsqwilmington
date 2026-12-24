@@ -181,8 +181,6 @@ html.bn-off .bn1{display:none}
 .card > :not(.cardhit){position:relative; z-index:1; pointer-events:none}
 .card .rate{pointer-events:auto}
 .card.sel{background:var(--line-2)}
-/* EXPERIMENT — zebra striping */
-#events .evrow.alt{background:var(--zebra)}
 .cardtop{display:flex; align-items:baseline; gap:10px}
 .cname{flex:1; min-width:0; font-size:16.5px; font-weight:600; letter-spacing:-.012em;
        line-height:1.25; color:var(--ink)}
@@ -351,8 +349,23 @@ body.eventsview #events{display:block}
 body.eventsview #list{display:none}
 body.mapview #events{display:none}
 body.eventsview .field, body.eventsview .chipwrap{display:none}
-.evrow{display:flex; gap:14px; width:100%; padding:14px 18px; border-bottom:1px solid var(--line);
+/* A day is a card, because a venue is a card: same 14px gutter, 12px radius, hairline and
+   shadow, so switching tabs no longer changes the furniture. Rows inside are separated by
+   hairlines instead of zebra striping -- the stripe ran the full width of the screen while
+   every card on the site stops 14px short of it, which is what made this tab read as a
+   different product. The heading sits outside the card and says "Today" in a navy chip:
+   green already means "open right now" on the list, so it cannot also mean "this day". */
+.dayblk{margin:16px 0 0}
+.dayhead{display:flex; align-items:center; gap:8px; padding:0 18px 8px}
+.dayhead h2{margin:0; font-size:14.5px; font-weight:600; letter-spacing:-.01em; color:var(--ink)}
+.dayhead .rel{font-size:10.5px; font-weight:600; letter-spacing:.06em; text-transform:uppercase;
+              color:#fff; background:var(--brand); padding:2px 6px; border-radius:4px; flex:none}
+.dayhead .dayrule{flex:1; height:1px; background:rgba(130,147,165,.55)}
+.daycard{background:var(--surface); border:1px solid var(--line); border-radius:12px;
+         margin:0 14px; box-shadow:0 1px 2px rgba(16,24,40,.05); overflow:hidden}
+.evrow{display:flex; gap:14px; width:100%; padding:12px 18px; border-top:1px solid var(--line);
        background:transparent; text-align:left; transition:background .12s; position:relative}
+.daycard .evrow:first-child{border-top:0}
 /* An event row may carry a link (the Trolley Run Club Instagram), and a link cannot
    legally live inside a <button>. So the row is a div with an inner absolutely-placed
    .evhit button, exactly the pattern .card already uses: content is pointer-events:none
@@ -364,7 +377,7 @@ body.eventsview .field, body.eventsview .chipwrap{display:none}
 .evrow .evlink{pointer-events:auto; color:var(--brand); text-decoration:none; font-weight:550;
                white-space:nowrap}
 .evrow .evlink:hover{text-decoration:underline; text-underline-offset:3px}
-.evtime{flex:none; width:54px; font-size:13.5px; color:var(--ink-2);
+.evtime{flex:none; width:54px; font-size:13.5px; color:var(--brand); font-weight:550;
         font-variant-numeric:tabular-nums; padding-top:1px}
 .evbody{min-width:0; display:flex; flex-direction:column; gap:2px}
 .evtitle{font-size:15.5px; font-weight:600; letter-spacing:-.01em}
@@ -380,7 +393,6 @@ body.eventsview .field, body.eventsview .chipwrap{display:none}
    276px line) a shared line leaves room for about one word of note -- "Balloon" --
    and the rest spills to the next line mid-phrase. */
 .evwhere,.evnote{font-size:13px; color:var(--ink-2)}
-.evrow.today .evtitle{color:var(--open)}
 .rate{display:inline-flex; align-items:center; gap:4px; color:var(--ink); font-weight:600;
       text-decoration:none}
 a.rate{color:var(--brand)}          /* a real link goes navy, star included */
@@ -1939,11 +1951,14 @@ function renderEvents(){
   let html = EV_NOTICE, last = -1;
   for(const o of occ){
     if(o.dist !== last){
+      if(last !== -1) html += '</div></div>';   // close the previous day's card
       last = o.dist;
       // "Wednesday" alone sends you to a calendar; the date is the answer.
       const dl = dateLabel(dateAfter(o.dist));
       const rel = o.dist === 0 ? 'Today' : o.dist === 1 ? 'Tomorrow' : null;
-      html += '<div class="group"><h2>' + (rel ? rel + ' \u00b7 ' + dl : dl) + '</h2></div>';
+      html += '<div class="dayblk"><div class="dayhead">' +
+        (rel ? '<span class="rel">' + rel + '</span>' : '') +
+        '<h2>' + esc(dl) + '</h2><span class="dayrule"></span></div><div class="daycard">';
     }
     const ev = o.ev || o.fx;
     const mins = hmToMin(ev.start || ev.time);
@@ -1965,9 +1980,8 @@ function renderEvents(){
       (evParts.length ? '<span class="evnote">' + evParts.join(' ') + '</span>' : '') +
       '</span></div>';
   }
+  html += '</div></div>';   // close the last day's card
   host.innerHTML = html;
-  // EXPERIMENT — zebra striping. Delete this block to remove it.
-  host.querySelectorAll('.evrow').forEach((r, i) => r.classList.toggle('alt', i % 2 === 1));
   host.querySelectorAll('.evhit').forEach(b =>
     b.addEventListener('click', () => openSheet(b.dataset.id)));
 }
@@ -1997,14 +2011,16 @@ function setView(v, silent){
   }
   if(v === 'events'){ renderEvents(); alignEventsTop(); }
 }
-/* Entering the Events view starts at the first group -- Today, or the next day with
+/* Entering the Events view starts at the first day -- Today, or the next day with
    anything on it -- not at whatever offset the page happened to carry in. The old
    behaviour left tomorrow's rows on screen with today's scrolled off the top, and
-   the sticky bar is tall enough to swallow a heading that lands underneath it. */
+   the sticky bar is tall enough to swallow a heading that lands underneath it.
+   Aligns on the day block, so the heading comes in with its card rather than
+   sitting under the bar with the rows below it. */
 function alignEventsTop(){
   const host = document.getElementById('events');
   if(!host || view !== 'events') return;
-  const head = host.querySelector('.group h2');
+  const head = host.querySelector('.dayblk');
   if(!head) return;
   const bar = document.querySelector('header.bar');
   const pad = (bar ? bar.getBoundingClientRect().height : 0) + 6;
