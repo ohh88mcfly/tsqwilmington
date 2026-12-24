@@ -116,6 +116,19 @@
   "m": 88,
   "instagram": "catherinerooneys",
   "hours": "Mo-Fr 11:00-01:00; Sa-Sun 10:00-01:00",
+  "closures": [
+   {
+    "date": "2026-12-24",
+    "note": "Christmas Eve",
+    "from": "11:00",
+    "to": "18:00"
+   },
+   {
+    "date": "2026-12-25",
+    "note": "Christmas Day",
+    "closed": true
+   }
+  ],
   "happyHour": {
    "days": [
     "Mo",
@@ -616,6 +629,18 @@
   "website": "https://catherinerooneys.com/hummingbird-to-mars/",
   "instagram": "h2mars",
   "hours": "Th-Sa 17:00-01:00",
+  "closures": [
+   {
+    "date": "2026-12-24",
+    "note": "Christmas Eve",
+    "closed": true
+   },
+   {
+    "date": "2026-12-25",
+    "note": "Christmas Day",
+    "closed": true
+   }
+  ],
   "untappd": "https://untappd.com/v/hummingbird-to-mars/229482",
   "rating": {
    "score": 4.7,
@@ -674,6 +699,14 @@
   "website": "http://www.loganhouse.com/",
   "instagram": "kellysloganhouse",
   "hours": "Mo off; Tu-Th 11:00-23:00; Fr-Sa 11:00-01:00; Su 11:00-23:00",
+  "closures": [
+   {
+    "date": "2026-12-24",
+    "note": "Christmas Eve",
+    "from": "11:00",
+    "to": "20:00"
+   }
+  ],
   "happyHour": {
    "days": [
     "Mo",
@@ -1160,6 +1193,14 @@
   "m": 88,
   "instagram": "skratch1709",
   "hours": "Mo-Fr 11:00-01:00; Sa-Sun 10:00-01:00",
+  "closures": [
+   {
+    "date": "2026-12-25",
+    "note": "Christmas Day",
+    "from": "18:00",
+    "to": "01:00"
+   }
+  ],
   "happyHour": {
    "days": [
     "Mo",
@@ -1266,6 +1307,13 @@
   "website": "https://www.post1715.com/",
   "instagram": "thepost40acres",
   "hours": "Tu-Th 16:00-22:00; Fr 16:00-00:00; Sa 11:00-00:00; Su 11:00-16:00",
+  "closures": [
+   {
+    "date": "2026-12-25",
+    "note": "Christmas Day",
+    "closed": true
+   }
+  ],
   "happyHour": {
    "days": [
     "tu",
@@ -1440,6 +1488,18 @@
   "m": 88,
   "instagram": "trolleytaphouse",
   "hours": "Mo-Sa 15:00-01:00; Su 12:00-01:00",
+  "closures": [
+   {
+    "date": "2026-12-24",
+    "note": "Christmas Eve",
+    "closed": true
+   },
+   {
+    "date": "2026-12-25",
+    "note": "Christmas Day",
+    "closed": true
+   }
+  ],
   "happyHour": {
    "days": [
     "Mo",

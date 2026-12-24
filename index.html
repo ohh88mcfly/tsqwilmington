@@ -961,6 +961,13 @@ function statusLine(v){
   if(v._open === false){
     // "Opens 4pm" would be a lie on a day the venue has said it is shut.
     if(v._clo && v._clo.closed) return {txt:'Closed today', cls:'shut'};
+    // A shortened day ("6pm-1am on Christmas Day") opens later than the weekly rule
+    // says, so the closure's own start is the next honest opening time -- the weekly
+    // scan would answer "Opens tomorrow" at noon on a day they open at six.
+    if(v._clo && v._clo.from){
+      const fm = hmToMin(v._clo.from);
+      if(fm != null && fm > zoneNow().mins) return {txt:'Opens ' + clock(fm), cls:'shut'};
+    }
     const n = nextOpen(v.hours);
     const t = n ? (n.day === 0 ? 'Opens ' + clock(n.mins)
               : n.day === 1 ? 'Opens tomorrow'
@@ -1702,7 +1709,23 @@ const HH_BEER  = '<span class="emjhh" aria-hidden="true">\uD83C\uDF7A</span> ';
 const BR_CLINK = '<span class="emjbr" aria-hidden="true">\uD83E\uDD42</span> ';
 function hhCardTag(v){
   const n = zoneNow();
-  const today = hhSlots(v).filter(s => slotOnDay(s));
+  let today = hhSlots(v).filter(s => slotOnDay(s));
+  // A shortened holiday ("open 6pm-1am") makes a 3-6pm happy hour hypothetical: the
+  // door is shut for the whole of it, so it does not earn a chip. Only windows that
+  // overlap the hours the venue actually keeps today survive.
+  const clo = v._clo && !v._clo.closed ? v._clo : null;
+  if(clo){
+    const a = hmToMin(clo.from), b = hmToMin(clo.to);
+    if(a != null && b != null){
+      const end = b > a ? b : b + 1440;
+      today = today.filter(s => {
+        const x = hmToMin(s.start); let y = hmToMin(s.end);
+        if(x == null || y == null) return true;
+        if(y <= x) y += 1440;
+        return x < end && y > a;
+      });
+    }
+  }
   if(!today.length) return '';
   const running = today.find(s => slotRunning(s));
   // Say which one is running: a venue whose only live window right now is the late
