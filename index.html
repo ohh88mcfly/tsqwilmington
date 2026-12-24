@@ -139,9 +139,10 @@ html.bn-off .bn1{display:none}
    screen edge. Narrower gaps and 3px less per switch button recover 24px, which puts the
    clock back on the same 18px margin as everything else. */
 
-/* At 361 the row still overran its padding box by 7px, so the clock is hidden up to 374 --
-   the smallest width in the US top six where it fits is the 375 iPhone 12/13 mini, and
-   there it lands on the margin with 2px to spare. */
+/* The first version of this block was tuned at 9:47pm and lost 7px the moment the clock read
+   10:12pm -- one extra digit. Zero slack at 375 is not a pass, so the block now runs to 430
+   and takes 26px out, giving 375 six px and 390 nineteen. Below 375 nothing fits at any
+   padding, and the clock goes. */
 @media (max-width:374px){ .barhead .when{display:none} }
 .seg{display:inline-flex; gap:2px; padding:3px; border-radius:10px; background:var(--line-2); flex:none}
 .seg button{min-height:34px; padding:0 11px; border-radius:7px; font-size:13.5px; font-weight:600;
@@ -156,10 +157,10 @@ html.bn-off .bn1{display:none}
    The brand, the switch and the clock are all flex:none, so the row cannot compress itself;
    these three steps take 20px out of it and put the clock back on the margin from 361 up.
    Below 361 there is no room at any padding, and the clock is hidden outright. */
-@media (max-width:389px){
+@media (max-width:430px){
   .barhead{gap:5px}
   .barhead .when{font-size:12px}
-  .seg button{padding:0 9px}
+  .seg button{padding:0 8px}
 }
 .when{margin-left:auto; font-size:13px; color:var(--ink-2); white-space:nowrap; font-weight:450}
 
