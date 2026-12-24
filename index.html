@@ -1729,16 +1729,14 @@ function hhSlots(v){
   if(!h) return [];
   return (Array.isArray(h) ? h : [h]).filter(Boolean);
 }
-/* On the card: the slot running now, else the next one that starts later today, and
-   nothing at all once every window today is behind us. Ordering is by start time, so
-   4-7pm is offered before 10pm-1am. The tag prints a time range and no days, so a
-   "Happy hour 4pm-7pm" at nine at night advertises something the reader has missed; the
-   sheet still lists the hours, which is where "they do it, just not now" belongs. */
+/* On the card: happy hour is printed only while it is running. The tag carries a time
+   range and no days, so any tag on a card that is not live right now reads as "available
+   today" -- the owner's call is that the card states the present, and the sheet is where
+   "they do it, just not now" belongs. */
 /* One mark each, in front of the words, matching the fixture ball and the music note. */
 const HH_BEER  = '<span class="emjhh" aria-hidden="true">\uD83C\uDF7A</span> ';
 const BR_CLINK = '<span class="emjbr" aria-hidden="true">\uD83E\uDD42</span> ';
 function hhCardTag(v){
-  const n = zoneNow();
   let today = hhSlots(v).filter(s => slotOnDayOff(s, 0) || slotRunning(s));
   // A shortened holiday ("open 6pm-1am") makes a 3-6pm happy hour hypothetical: the
   // door is shut for the whole of it, so it does not earn a chip. Only windows that
@@ -1757,21 +1755,11 @@ function hhCardTag(v){
     }
   }
   if(!today.length) return '';
-  const running = today.find(s => slotRunning(s));
+  const running = today.find(slotRunning);
   // Say which one is running: a venue whose only live window right now is the late
   // "reverse" one should not have it read as the ordinary afternoon happy hour.
-  if(running) return '<span class="tag now">' + HH_BEER + esc(running.label ? running.label + ' now' : 'Happy hour now') + '</span>';
-  const now = n.mins == null ? 0 : n.mins;
-  const later = today.filter(s => {
-    if(!slotOnDayOff(s, 0)) return false;          // yesterday's tail cannot lie ahead
-    const w = slotWindow(s, 0);
-    return w && w[0] > now;
-  }).sort((x, y) => slotWindow(x, 0)[0] - slotWindow(y, 0)[0])[0];
-  if(!later) return '';
-  const slot = later;
-  const name = slot.label || 'Happy hour';
-  const range = slotLabel(slot);
-  return '<span class="tag">' + HH_BEER + esc(name) + (range ? ' ' + esc(range) : '') + '</span>';
+  if(!running) return '';
+  return '<span class="tag now">' + HH_BEER + esc(running.label ? running.label + ' now' : 'Happy hour now') + '</span>';
 }
 function brunchLine(br){
   if(!br) return '';
