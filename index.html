@@ -133,6 +133,16 @@ html.bn-off .bn1{display:none}
 /* At 320 the header had 386px of content in a 320px viewport long before this work --
    measured, not guessed. The clock is the only element with nothing behind it, so it is
    the one that goes, and the row fits exactly. */
+/* At 390 the row's content ended at 386 while the padding box ends at 372: the switch is
+   flex:none, so the clock was pushed 14px into the gutter and its last character sat on the
+   screen edge. Narrower gaps and 3px less per switch button recover 24px, which puts the
+   clock back on the same 18px margin as everything else. */
+@media (max-width:430px){
+  .barhead{gap:7px}
+}
+/* .seg button is declared further down, so this override has to sit after it: same
+   specificity, later wins, and the first attempt at 140 lost the padding to line 146. */
+
 @media (max-width:360px){ .barhead .when{display:none} }
 .seg{display:inline-flex; gap:2px; padding:3px; border-radius:10px; background:var(--line-2); flex:none}
 .seg button{min-height:44px; padding:0 13px; border-radius:7px; font-size:14px; font-weight:600;
@@ -142,6 +152,7 @@ html.bn-off .bn1{display:none}
 .seg button:hover{color:var(--ink)}
 .seg button[aria-pressed="true"]{background:var(--brand); color:#fff; box-shadow:none}
 .seg svg{width:13px; height:13px}
+@media (max-width:430px){ .seg button{padding:0 10px} }
 .when{margin-left:auto; font-size:13px; color:var(--ink-2); white-space:nowrap; font-weight:450}
 
 .field{position:relative; margin:12px 18px 0}
