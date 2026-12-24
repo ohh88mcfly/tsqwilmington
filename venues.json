@@ -1498,6 +1498,18 @@
     "date": "2026-12-25",
     "note": "Christmas Day",
     "closed": true
+   },
+   {
+    "date": "2026-12-31",
+    "note": "New Year's Eve",
+    "from": "15:00",
+    "to": "01:00"
+   },
+   {
+    "date": "2027-01-01",
+    "note": "New Year's Day",
+    "from": "15:00",
+    "to": "01:00"
    }
   ],
   "happyHour": {
