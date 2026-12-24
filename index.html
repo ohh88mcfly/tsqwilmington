@@ -607,7 +607,7 @@ const DOW = ['Su','Mo','Tu','We','Th','Fr','Sa'];
 const TZ  = 'America/New_York';                 // Delaware places, Delaware clock
 const TYPE = {restaurant:'Restaurant', bar:'Bar', cafe:'Cafe', fast_food:'Quick bite'};
 
-let ALL = [], CLOSED = [], shown = [], openId = null, miniMap = null, lmap = null;
+let ALL = [], Closed = [], shown = [], openId = null, miniMap = null, lmap = null;
 let markers = {}, fitKey = '', fitZoom = null, leafletP = null, view = 'list';
 // Catherine Rooney's, 1616 Delaware Ave — the centre of the Trolley Square cluster.
 // ---------------------------------------------------------------------------
@@ -789,7 +789,7 @@ function formatHours(spec){
       ? span + ' ' + perDay[i].map(ab =>
           (ab[0] === 0 && ab[1] === 1440) ? '24 hours' : clock(ab[0]) + '\u2013' + clock(ab[1])
         ).join(', ')
-      : span + ' closed');
+      : span + ' Closed');
     i = j + 1;
   }
   return parts.join('; ');
@@ -926,7 +926,7 @@ function cloName(c){
 function cloText(c){
   if(!c) return '';
   const name = cloName(c);
-  if(c.closed) return name + ' \u2014 closed today';
+  if(c.closed) return name + ' \u2014 Closed today';
   if(c.from && c.to) return name + ' \u2014 open ' + clock(hmToMin(c.from)) + '\u2013' + clock(hmToMin(c.to));
   return name;
 }
@@ -942,7 +942,7 @@ function cloUpcoming(v){
    separate facts. Nothing at all on an ordinary day, or once the last closure is past. */
 function cloRows(v){
   const bits = cloUpcoming(v).map(x =>
-    dateLabel(dateAfter(x.d), true) + ' \u00b7 ' + cloName(x.c) + (x.c.closed ? ' \u00b7 closed' : ''));
+    dateLabel(dateAfter(x.d), true) + ' \u00b7 ' + cloName(x.c) + (x.c.closed ? ' \u00b7 Closed' : ''));
   return bits.length ? defRow('Holiday', bits.join('; ')) : '';
 }
 function cloCardLine(v){
@@ -951,7 +951,7 @@ function cloCardLine(v){
   const up = cloUpcoming(v);
   if(!up.length) return '';
   return '<span class="cclo">' + esc(up.map(x =>
-    dateLabel(dateAfter(x.d), true) + ' \u00b7 ' + cloName(x.c) + (x.c.closed ? ' closed' : '')
+    dateLabel(dateAfter(x.d), true) + ' \u00b7 ' + cloName(x.c) + (x.c.closed ? ' Closed' : '')
   ).join(' \u00b7 ')) + '</span>';
 }
 /* one line that answers "is it open" or "when does it open" */
