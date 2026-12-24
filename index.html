@@ -956,9 +956,20 @@ function cloUpcoming(v){
 /* The sheet's single Holiday row: what is still ahead. Today's closure is already
    answered by the Today row above, and printing it twice in one sheet reads as two
    separate facts. Nothing at all on an ordinary day, or once the last closure is past. */
+/* The middle beat of a date line: what that day actually does -- "Closed", or the
+   one-off hours ("open 6pm-1am"). Without it a shortened day still ahead read like
+   an ordinary day with a note on it. */
+function cloWhat(c){
+  if(c.closed) return 'Closed';
+  if(c.from && c.to) return 'open ' + clock(hmToMin(c.from)) + '\u2013' + clock(hmToMin(c.to));
+  return '';
+}
+function cloAheadText(x){
+  const what = cloWhat(x.c);
+  return dateLabel(dateAfter(x.d), true) + (what ? ' - ' + what + ' - ' : ' - ') + cloName(x.c);
+}
 function cloRows(v){
-  const bits = cloUpcoming(v).map(x =>
-    dateLabel(dateAfter(x.d), true) + (x.c.closed ? ' - Closed - ' : ' - ') + cloName(x.c));
+  const bits = cloUpcoming(v).map(x => cloAheadText(x));
   return bits.length ? defRow('Holiday', bits.join('; ')) : '';
 }
 function cloCardLine(v){
@@ -967,7 +978,7 @@ function cloCardLine(v){
   const up = cloUpcoming(v);
   if(!up.length) return '';
   return '<span class="cclo">' + up.map(x =>
-    '<span class="cloe">' + esc(dateLabel(dateAfter(x.d), true) + (x.c.closed ? ' - Closed - ' : ' - ') + cloName(x.c)) + '</span>'
+    '<span class="cloe">' + esc(cloAheadText(x)) + '</span>'
   ).join('') + '</span>';
 }
 /* one line that answers "is it open" or "when does it open" */
