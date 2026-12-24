@@ -245,6 +245,9 @@ html.bn-off .bn1{display:none}
    the day it shuts the door, warm while it is still upcoming. Kept short so a card
    that has one grows by exactly one line. */
 .cclo{display:block; margin:6px 0 0; font-size:13.5px; font-weight:550; line-height:1.45; color:var(--warm)}
+/* One closure per line: at 390px a line of two dates wraps inside "Christmas Day",
+   and a fact split across lines reads as two facts. */
+.cclo .cloe{display:block}
 .cclo.today{color:var(--closed)}
 .cnote{margin:6px 0 0; font-size:14.5px; line-height:1.48; color:var(--ink-2);
        display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden}
@@ -926,8 +929,10 @@ function cloName(c){
 function cloText(c){
   if(!c) return '';
   const name = cloName(c);
-  if(c.closed) return name + ' \u2014 Closed today';
-  if(c.from && c.to) return name + ' \u2014 open ' + clock(hmToMin(c.from)) + '\u2013' + clock(hmToMin(c.to));
+  // The status earns a beat of its own: "Closed" is the thing the visitor came to
+  // find out, so it reads date - Closed - name, not a dash dropped at the end.
+  if(c.closed) return 'Closed today' + (c.note ? ' - ' + c.note : '');
+  if(c.from && c.to) return name + ' \u00b7 open ' + clock(hmToMin(c.from)) + '\u2013' + clock(hmToMin(c.to));
   return name;
 }
 /* Still ahead, soonest first. Zero (today) is excluded: it has its own line. */
@@ -942,7 +947,7 @@ function cloUpcoming(v){
    separate facts. Nothing at all on an ordinary day, or once the last closure is past. */
 function cloRows(v){
   const bits = cloUpcoming(v).map(x =>
-    dateLabel(dateAfter(x.d), true) + ' \u00b7 ' + cloName(x.c) + (x.c.closed ? ' \u00b7 Closed' : ''));
+    dateLabel(dateAfter(x.d), true) + (x.c.closed ? ' - Closed - ' : ' - ') + cloName(x.c));
   return bits.length ? defRow('Holiday', bits.join('; ')) : '';
 }
 function cloCardLine(v){
@@ -950,9 +955,9 @@ function cloCardLine(v){
   if(t) return '<span class="cclo today">' + esc(cloText(t)) + '</span>';
   const up = cloUpcoming(v);
   if(!up.length) return '';
-  return '<span class="cclo">' + esc(up.map(x =>
-    dateLabel(dateAfter(x.d), true) + ' \u00b7 ' + cloName(x.c) + (x.c.closed ? ' \u2014 Closed' : '')
-  ).join(' \u00b7 ')) + '</span>';
+  return '<span class="cclo">' + up.map(x =>
+    '<span class="cloe">' + esc(dateLabel(dateAfter(x.d), true) + (x.c.closed ? ' - Closed - ' : ' - ') + cloName(x.c)) + '</span>'
+  ).join('') + '</span>';
 }
 /* one line that answers "is it open" or "when does it open" */
 function statusLine(v){
