@@ -111,12 +111,11 @@ html.bn-off .bn1{display:none}
 /* ---------- header ---------- */
 .bar{position:sticky; top:0; z-index:20; background:var(--bg);
      padding-top:env(safe-area-inset-top)}
-/* The header closes on a dashed navy route line instead of a hairline rule -- a nod to
-   the trolley the neighbourhood is named for, and the only decoration in the bar. The bar
-   is sticky, so the line travels with it. 13px dash / 9px gap at 55% brand: a pattern, not
-   a border, and at 55% it never reads as text. */
+/* The header closes on a solid 2px navy rule instead of the 1px grey hairline every other
+   edge on the page uses. It is the one line on the page allowed to be this heavy, and the
+   bar is sticky, so it travels with the header. */
 .bar::after{content:''; position:absolute; left:0; right:0; bottom:0; height:2px;
-  background-image:repeating-linear-gradient(90deg, rgba(27,58,91,.55) 0 13px, transparent 13px 22px)}
+  background:var(--brand)}
 .brand{display:inline-flex; align-items:center; gap:9px; flex:none; color:var(--ink);
        text-decoration:none; border-radius:8px}
 .brand-badge{position:relative; display:inline-flex; align-items:center; justify-content:center;
