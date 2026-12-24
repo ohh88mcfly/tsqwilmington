@@ -152,21 +152,6 @@
   "untappd": "https://untappd.com/v/catherine-rooney-s/38490",
   "fixtures": [
    {
-    "date": "2026-12-16",
-    "time": "15:00",
-    "opponent": "AFC Bournemouth",
-    "home": true,
-    "league": "Carabao Cup",
-    "stage": "Quarter-final"
-   },
-   {
-    "date": "2026-12-19",
-    "time": "12:30",
-    "opponent": "Tottenham Hotspur",
-    "home": true,
-    "league": "Premier League"
-   },
-   {
     "date": "2026-12-26",
     "time": "12:30",
     "opponent": "Hull City",
@@ -201,10 +186,33 @@
     "home": false,
     "league": "FA Cup",
     "stage": "Third round"
+   },
+   {
+    "date": "2027-01-13",
+    "time": "15:00",
+    "opponent": "Crystal Palace",
+    "home": true,
+    "league": "Carabao Cup",
+    "stage": "Semi-final"
+   },
+   {
+    "date": "2027-01-16",
+    "time": "10:00",
+    "opponent": "Crystal Palace",
+    "home": true,
+    "league": "Premier League"
+   },
+   {
+    "date": "2027-01-19",
+    "time": "15:00",
+    "opponent": "Internazionale",
+    "home": false,
+    "league": "Champions League",
+    "stage": "League phase"
    }
   ],
   "fixturesSource": "ESPN (fixtures feed); times ET",
-  "fixturesChecked": "2026-12-13",
+  "fixturesChecked": "2026-12-24",
   "rating": {
    "score": 4.3,
    "count": 793,
