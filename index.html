@@ -1729,10 +1729,11 @@ function hhSlots(v){
   if(!h) return [];
   return (Array.isArray(h) ? h : [h]).filter(Boolean);
 }
-/* On the card: happy hour is printed only while it is running. The tag carries a time
-   range and no days, so any tag on a card that is not live right now reads as "available
-   today" -- the owner's call is that the card states the present, and the sheet is where
-   "they do it, just not now" belongs. */
+/* On the card: the tag answers "does this place do happy hour today" -- the day is what
+   the list is about. A window that has already passed still counts (the reader may go
+   tomorrow), a day with no window at all prints nothing, and a window still open from last
+   night reads as "now". The days themselves live in the sheet, which lists every window
+   with its days and hours. */
 /* One mark each, in front of the words, matching the fixture ball and the music note. */
 const HH_BEER  = '<span class="emjhh" aria-hidden="true">\uD83C\uDF7A</span> ';
 const BR_CLINK = '<span class="emjbr" aria-hidden="true">\uD83E\uDD42</span> ';
@@ -1758,8 +1759,17 @@ function hhCardTag(v){
   const running = today.find(slotRunning);
   // Say which one is running: a venue whose only live window right now is the late
   // "reverse" one should not have it read as the ordinary afternoon happy hour.
-  if(!running) return '';
-  return '<span class="tag now">' + HH_BEER + esc(running.label ? running.label + ' now' : 'Happy hour now') + '</span>';
+  if(running) return '<span class="tag now">' + HH_BEER + esc(running.label ? running.label + ' now' : 'Happy hour now') + '</span>';
+  const now = zoneNow().mins == null ? 0 : zoneNow().mins;
+  const later = today.filter(s => {
+    if(!slotOnDayOff(s, 0)) return false;          // yesterday's tail cannot lie ahead
+    const w = slotWindow(s, 0);
+    return w && w[0] > now;
+  }).sort((x, y) => slotWindow(x, 0)[0] - slotWindow(y, 0)[0])[0];
+  const slot = later || today.find(s => slotOnDayOff(s, 0)) || today[0];
+  const name = slot.label || 'Happy hour';
+  const range = slotLabel(slot);
+  return '<span class="tag">' + HH_BEER + esc(name) + (range ? ' ' + esc(range) : '') + '</span>';
 }
 function brunchLine(br){
   if(!br) return '';
