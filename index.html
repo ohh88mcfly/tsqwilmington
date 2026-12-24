@@ -301,7 +301,18 @@ html.bn-off .bn1{display:none}
 
 /* ---------- map ---------- */
 #mapwrap{display:none}
-body.mapview .wrap{height:100vh; display:flex; flex-direction:column; overflow:hidden}
+/* The map is the whole screen and the page behind it must not move: any scroll left over
+   from the Events view (or the few px iOS gains when the URL bar collapses, because 100vh
+   there is taller than the space you can see) slides the top of the header under the
+   browser chrome, and the tab's own pan gesture never gives it back. dvh measures the
+   height you can actually see. */
+html.mapview, body.mapview{overflow:hidden}
+/* The welcome strip sits above the header and is meant to scroll off. In the map view
+   nothing scrolls, so leaving it in place holds the header 60px down the screen with the
+   top cut off -- the exact crop this rule set exists to prevent. It is a greeting, not a
+   control: it waits on the list and Events views. */
+body.mapview #bn{display:none}
+body.mapview .wrap{height:100vh; height:100dvh; display:flex; flex-direction:column; overflow:hidden}
 body.mapview #list, body.mapview .foot{display:none}
 body.mapview #mapwrap{display:block; flex:1; min-height:0; position:relative; z-index:1}
 #map{position:absolute; inset:0; background:var(--line-2)}
@@ -2223,6 +2234,7 @@ function hashToView(){
 function setView(v, silent){
   view = v;
   document.body.classList.toggle('mapview', v === 'map');
+  document.documentElement.classList.toggle('mapview', v === 'map');
   document.body.classList.toggle('eventsview', v === 'events');
   document.querySelectorAll('#seg button').forEach(b =>
     b.setAttribute('aria-pressed', String(b.dataset.v === v)));
@@ -2231,6 +2243,10 @@ function setView(v, silent){
     if((location.hash || '') !== want) history.replaceState(null, '', want || location.pathname + location.search);
   }
   if(v === 'map'){
+    // Land at the top: the map fills the screen from the header down, so a scroll carried
+    // in from Events would crop the header and leave no way to scroll it back.
+    window.scrollTo(0, 0);
+    document.documentElement.scrollTop = 0;
     ensureMap().then(ok => {
       if(!ok) return;
       setTimeout(() => { lmap.invalidateSize(); rebuildMarkers(); }, 60);
