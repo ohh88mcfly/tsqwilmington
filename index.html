@@ -134,13 +134,12 @@ html.bn-off .bn1{display:none}
    The clock's own right edge measured 380 in a 390 viewport with an 18px gutter, so it sat
    8px closer to the screen edge than any card -- it was like that before this work too.
    4px off the gap puts it back on 372 with the row still ending where the cards do. */
-/* The clock is a badge: uppercase, tracked, on a 7% brand wash. It is the one piece of
-   chrome in the header that says "this page knows what time it is right now", and as a pill
-   it stops competing with the view switch for the same flat-grey weight. Brand on the wash
-   measures 9.35:1. */
-.barhead .when{font-size:12px; font-weight:600; letter-spacing:.04em; text-transform:uppercase;
-  color:var(--brand); background:rgba(27,58,91,.07); border:1px solid rgba(27,58,91,.30);
-  border-radius:999px; padding:4px 9px 3px}
+/* The clock is a caption, not a badge. It was a pill -- uppercase, tracked, on a 7% brand
+   wash with a 30% border -- which read as a fourth control in a row that already has three,
+   and put the only box in a header that has no other boxes. Secondary ink says the same
+   thing quietly: "this page knows what time it is right now". 6.36:1, and dropping the
+   padding hands the row back the 14px the pill was holding. */
+.barhead .when{font-size:12.5px; font-weight:600; letter-spacing:.01em; color:var(--ink-2)}
 /* At 320 the header had 386px of content in a 320px viewport long before this work --
    measured, not guessed. The clock is the only element with nothing behind it, so it is
    the one that goes, and the row fits exactly. */
@@ -169,7 +168,7 @@ html.bn-off .bn1{display:none}
    Below 361 there is no room at any padding, and the clock is hidden outright. */
 @media (max-width:430px){
   .barhead{gap:5px}
-  .barhead .when{font-size:11px; padding:3px 7px 2px; letter-spacing:.03em}
+  .barhead .when{font-size:11.5px}
   .seg button{padding:0 8px}
 }
 .when{margin-left:auto; white-space:nowrap; font-variant-numeric:tabular-nums}
