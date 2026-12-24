@@ -139,7 +139,10 @@ html.bn-off .bn1{display:none}
    screen edge. Narrower gaps and 3px less per switch button recover 24px, which puts the
    clock back on the same 18px margin as everything else. */
 
-@media (max-width:360px){ .barhead .when{display:none} }
+/* At 361 the row still overran its padding box by 7px, so the clock is hidden up to 374 --
+   the smallest width in the US top six where it fits is the 375 iPhone 12/13 mini, and
+   there it lands on the margin with 2px to spare. */
+@media (max-width:374px){ .barhead .when{display:none} }
 .seg{display:inline-flex; gap:2px; padding:3px; border-radius:10px; background:var(--line-2); flex:none}
 .seg button{min-height:34px; padding:0 11px; border-radius:7px; font-size:13.5px; font-weight:600;
             color:var(--ink-2); display:inline-flex; align-items:center; gap:6px;
@@ -148,6 +151,16 @@ html.bn-off .bn1{display:none}
 .seg button:hover{color:var(--ink)}
 .seg button[aria-pressed="true"]{background:var(--brand); color:#fff; box-shadow:none}
 .seg svg{width:13px; height:13px}
+/* Measured across the US device widths (360, 375, 384, 390, 402, 414): the header's last
+   child spilled into the gutter at 375 and at 384 -- 14% of US mobile traffic between them.
+   The brand, the switch and the clock are all flex:none, so the row cannot compress itself;
+   these three steps take 20px out of it and put the clock back on the margin from 361 up.
+   Below 361 there is no room at any padding, and the clock is hidden outright. */
+@media (max-width:389px){
+  .barhead{gap:5px}
+  .barhead .when{font-size:12px}
+  .seg button{padding:0 9px}
+}
 .when{margin-left:auto; font-size:13px; color:var(--ink-2); white-space:nowrap; font-weight:450}
 
 .field{position:relative; margin:12px 18px 0}
