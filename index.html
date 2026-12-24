@@ -54,7 +54,6 @@
   --open-soft:#EDF6F1;
   --warm:#7A4E1E;     /* 6.9:1 — the one warm note, used tiny */
   --brand:#1B3A5B;    /* navy — logo, active view, buttons, links */
-  --brand-2:#2A5480;  /* the gradient's light stop (7.8:1 for white) */
   --hair:#8293A5;     /* brand at 55% on white: 3.15:1, the unselected outline on chips
                          and the view switch. Full brand (11.65:1) is the same weight as
                          the selected fill and blurs the two states; 45% measures 2.48:1
@@ -111,13 +110,19 @@ html.bn-off .bn1{display:none}
 
 /* ---------- header ---------- */
 .bar{position:sticky; top:0; z-index:20; background:var(--bg);
-     border-bottom:1px solid var(--line); padding-top:env(safe-area-inset-top)}
+     padding-top:env(safe-area-inset-top)}
+/* The header closes on a dashed navy route line instead of a hairline rule -- a nod to
+   the trolley the neighbourhood is named for, and the only decoration in the bar. The bar
+   is sticky, so the line travels with it. 13px dash / 9px gap at 55% brand: a pattern, not
+   a border, and at 55% it never reads as text. */
+.bar::after{content:''; position:absolute; left:0; right:0; bottom:0; height:2px;
+  background-image:repeating-linear-gradient(90deg, rgba(27,58,91,.55) 0 13px, transparent 13px 22px)}
 .brand{display:inline-flex; align-items:center; gap:9px; flex:none; color:var(--ink);
        text-decoration:none; border-radius:8px}
 .brand-badge{position:relative; display:inline-flex; align-items:center; justify-content:center;
        width:34px; height:34px; border-radius:10px; color:#fff;
-       background:linear-gradient(150deg,var(--brand-2),#16304A);
-       box-shadow:0 2px 6px rgba(20,20,24,.28), inset 0 1px 0 rgba(255,255,255,.22);
+       background:var(--brand);
+       box-shadow:inset 0 0 0 1.2px rgba(255,255,255,.9);
        font-size:10.9px; font-weight:700; letter-spacing:-.03em; flex:none}
 .brand-badge::before{content:''; position:absolute; inset:2.8px; z-index:0; pointer-events:none;
        border:1.2px solid rgba(255,255,255,.88); border-radius:5px}
@@ -130,7 +135,13 @@ html.bn-off .bn1{display:none}
    The clock's own right edge measured 380 in a 390 viewport with an 18px gutter, so it sat
    8px closer to the screen edge than any card -- it was like that before this work too.
    4px off the gap puts it back on 372 with the row still ending where the cards do. */
-.barhead .when{font-size:13px; letter-spacing:-.01em}
+/* The clock is a badge: uppercase, tracked, on a 7% brand wash. It is the one piece of
+   chrome in the header that says "this page knows what time it is right now", and as a pill
+   it stops competing with the view switch for the same flat-grey weight. Brand on the wash
+   measures 9.35:1. */
+.barhead .when{font-size:12px; font-weight:600; letter-spacing:.04em; text-transform:uppercase;
+  color:var(--brand); background:rgba(27,58,91,.07); border:1px solid rgba(27,58,91,.30);
+  border-radius:999px; padding:4px 9px 3px}
 /* At 320 the header had 386px of content in a 320px viewport long before this work --
    measured, not guessed. The clock is the only element with nothing behind it, so it is
    the one that goes, and the row fits exactly. */
@@ -159,15 +170,15 @@ html.bn-off .bn1{display:none}
    Below 361 there is no room at any padding, and the clock is hidden outright. */
 @media (max-width:430px){
   .barhead{gap:5px}
-  .barhead .when{font-size:12px}
+  .barhead .when{font-size:11px; padding:3px 7px 2px; letter-spacing:.03em}
   .seg button{padding:0 8px}
 }
-.when{margin-left:auto; font-size:13px; color:var(--ink-2); white-space:nowrap; font-weight:450}
+.when{margin-left:auto; white-space:nowrap; font-variant-numeric:tabular-nums}
 
 .field{position:relative; margin:12px 18px 0}
 .field svg.ic{position:absolute; left:12px; top:50%; transform:translateY(-50%);
               width:16px; height:16px; color:var(--ink-3); pointer-events:none}
-.field input{width:100%; height:42px; padding:0 40px 0 36px; border:1px solid var(--line);
+.field input{width:100%; height:42px; padding:0 40px 0 36px; border:1px solid #D6D8D2;
              border-radius:var(--r); background:var(--surface); font-size:16px;
              appearance:none; -webkit-appearance:none; transition:border-color .15s, box-shadow .15s}
 .field input::placeholder{color:var(--ink-2)}
@@ -190,7 +201,7 @@ html.bn-off .bn1{display:none}
 .chipwrap::before{left:0; background:linear-gradient(90deg,var(--bg) 15%,rgba(243,244,240,0))}
 .chipwrap::after{right:0; background:linear-gradient(270deg,var(--bg) 15%,rgba(243,244,240,0))}
 .chipwrap.can-l::before,.chipwrap.can-r::after{opacity:1}
-.chips{display:flex; gap:7px; overflow-x:auto; padding:12px 18px 14px;
+.chips{display:flex; gap:7px; overflow-x:auto; padding:12px 18px 16px;
        scrollbar-width:none; -webkit-overflow-scrolling:touch}
 .chips::-webkit-scrollbar{display:none}
 .chip{flex:0 0 auto; height:34px; padding:0 12px; border-radius:8px; border:1px solid transparent;
