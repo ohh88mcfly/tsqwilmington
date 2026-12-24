@@ -104,7 +104,7 @@ html.bn-off .bn1{display:none}
 .bn1 .bn-in{max-width:640px; margin:0 auto; display:flex; align-items:center; gap:12px;
             padding:11px 12px 11px 18px; font-size:13.5px; line-height:1.4}
 .bn1 .bn-txt{flex:1; min-width:0; margin:0}
-.bn1 .bn-x{flex:none; width:30px; height:30px; border-radius:8px; display:inline-flex;
+.bn1 .bn-x{flex:none; width:44px; height:44px; border-radius:10px; display:inline-flex;
            align-items:center; justify-content:center; color:#fff}
 .bn1 .bn-x svg{width:14px; height:14px; display:block}
 .bn1 .bn-x:hover{background:rgba(255,255,255,.16)}
@@ -113,6 +113,7 @@ html.bn-off .bn1{display:none}
 .bar{position:sticky; top:0; z-index:20; background:var(--bg);
      border-bottom:1px solid var(--line); padding-top:env(safe-area-inset-top)}
 .brand{display:inline-flex; align-items:center; gap:9px; flex:none; color:var(--ink);
+       min-height:44px;
        text-decoration:none; border-radius:8px}
 .brand-badge{position:relative; display:inline-flex; align-items:center; justify-content:center;
        width:34px; height:34px; border-radius:10px; color:#fff;
@@ -124,9 +125,17 @@ html.bn-off .bn1{display:none}
 .brand-badge .bb-t{position:relative; z-index:1}
 .brand .word{font-size:14px; font-weight:600; letter-spacing:-.01em; white-space:nowrap}
 @media (max-width:430px){ .brand .word{display:none} }
-.barhead{display:flex; align-items:center; gap:12px; padding:14px 18px 0}
+.barhead{display:flex; align-items:center; gap:9px; padding:14px 18px 0}
+/* The switch grew to a 44px touch target and the clock lost the room it used to have:
+   measured 397px of content in 390, so "Wed 9:38pm" was clipped on its last character.
+   The extra millimetres come out of the gap and the clock's size, not out of the target. */
+.barhead .when{font-size:12.5px; letter-spacing:-.01em}
+/* At 320 the header had 386px of content in a 320px viewport long before this work --
+   measured, not guessed. The clock is the only element with nothing behind it, so it is
+   the one that goes, and the row fits exactly. */
+@media (max-width:360px){ .barhead .when{display:none} }
 .seg{display:inline-flex; gap:2px; padding:3px; border-radius:10px; background:var(--line-2); flex:none}
-.seg button{min-height:34px; padding:0 11px; border-radius:7px; font-size:13.5px; font-weight:600;
+.seg button{min-height:44px; padding:0 13px; border-radius:7px; font-size:14px; font-weight:600;
             color:var(--ink-2); display:inline-flex; align-items:center; gap:6px;
             box-shadow:inset 0 0 0 1px var(--hair);
             transition:background .15s, color .15s}
@@ -138,33 +147,41 @@ html.bn-off .bn1{display:none}
 .field{position:relative; margin:12px 18px 0}
 .field svg.ic{position:absolute; left:12px; top:50%; transform:translateY(-50%);
               width:16px; height:16px; color:var(--ink-3); pointer-events:none}
-.field input{width:100%; height:42px; padding:0 40px 0 36px; border:1px solid var(--line);
+.field input{width:100%; height:48px; padding:0 48px 0 36px; border:1px solid var(--line);
              border-radius:var(--r); background:var(--surface); font-size:16px;
              appearance:none; -webkit-appearance:none; transition:border-color .15s, box-shadow .15s}
 .field input::placeholder{color:var(--ink-2)}
 .field input:focus{outline:none; border-color:var(--brand); box-shadow:0 0 0 3px rgba(27,58,91,.12)}
-.field .clr{position:absolute; right:4px; top:3px; width:36px; height:36px; border-radius:8px;
+.field .clr{position:absolute; right:2px; top:2px; width:44px; height:44px; border-radius:8px;
             color:var(--ink-2); display:flex; align-items:center; justify-content:center;
             transition:color .15s}
 .field .clr svg{width:15px; height:15px}
 .field .clr:hover{color:var(--ink)}
 
 .chipwrap{position:relative}
-.chipwrap::after{content:''; position:absolute; top:0; right:0; bottom:1px; width:26px;
-                 pointer-events:none;
-                 background:linear-gradient(90deg,rgba(251,251,250,0),rgba(251,251,250,.95))}
+/* The chip row is 1015px wide inside a 390px viewport: six of the nine filters sit past
+   the right edge and the cut is what tells you so. The old gradient was painted
+   unconditionally, which meant it also masked the last chip once the row was scrolled to
+   its end -- a fade that lies about there being more. These two are state: each appears
+   only in a direction there is still something to reach, and .can-l/.can-r are set from
+   scrollLeft in chipFade(). Colour is --bg because the row sits on the page, not a card. */
+.chipwrap::before,.chipwrap::after{content:''; position:absolute; top:0; bottom:0; width:34px;
+                 pointer-events:none; opacity:0; transition:opacity .16s; z-index:2}
+.chipwrap::before{left:0; background:linear-gradient(90deg,var(--bg) 15%,rgba(243,244,240,0))}
+.chipwrap::after{right:0; background:linear-gradient(270deg,var(--bg) 15%,rgba(243,244,240,0))}
+.chipwrap.can-l::before,.chipwrap.can-r::after{opacity:1}
 .chips{display:flex; gap:7px; overflow-x:auto; padding:12px 18px 14px;
        scrollbar-width:none; -webkit-overflow-scrolling:touch}
 .chips::-webkit-scrollbar{display:none}
-.chip{flex:0 0 auto; height:34px; padding:0 12px; border-radius:8px; border:1px solid transparent;
-      background:var(--surface); color:var(--ink-2); border-color:var(--hair); font-size:13.5px; font-weight:500;
+.chip{flex:0 0 auto; height:44px; padding:0 13px; border-radius:9px; border:1px solid transparent;
+      background:var(--surface); color:var(--ink-2); border-color:var(--hair); font-size:14.5px; font-weight:500;
       display:inline-flex; align-items:center; gap:7px; white-space:nowrap;
       transition:background .15s, color .15s}
 .chip .led{width:6px; height:6px; border-radius:50%; background:var(--ink-3); flex:none}
 .chip[aria-pressed="true"]{background:var(--brand); color:#fff; border-color:var(--brand)}
 .chip .led.on{background:#15803D}
 .chip[aria-pressed="true"] .led.on{background:#7BD9A5}
-.chip .n{opacity:.55; font-size:12.5px; font-weight:450}
+.chip .n{opacity:.55; font-size:13.5px; font-weight:450}
 
 /* ---------- list: rows on hairlines, not a card grid ---------- */
 #list{padding:0}
@@ -182,17 +199,17 @@ html.bn-off .bn1{display:none}
 .card .rate{pointer-events:auto}
 .card.sel{background:var(--line-2)}
 .cardtop{display:flex; align-items:baseline; gap:10px}
-.cname{flex:1; min-width:0; font-size:16.5px; font-weight:600; letter-spacing:-.012em;
+.cname{flex:1; min-width:0; font-size:18.5px; font-weight:600; letter-spacing:-.014em;
        line-height:1.25; color:var(--ink)}
-.pill{flex:none; display:inline-flex; align-items:center; gap:6px; font-size:12.5px;
+.pill{flex:none; display:inline-flex; align-items:center; gap:6px; font-size:13px;
       font-weight:500; color:var(--ink-2); white-space:nowrap}
 .pill::before{content:''; width:6px; height:6px; border-radius:50%; background:var(--ink-3); flex:none}
 .pill.ok{color:var(--open)}
 .pill.ok::before{background:var(--open)}
-.cmeta{margin:4px 0 0; font-size:13.5px; color:var(--ink-2)}
+.cmeta{margin:5px 0 0; font-size:15px; color:var(--ink-2)}
 .cmeta .dot{color:var(--ink-3); margin:0 5px}
 .ctags{margin:7px 0 0; display:flex; flex-wrap:wrap; gap:6px}
-.tag{font-size:11.5px; font-weight:550; padding:3px 8px; border-radius:6px;
+.tag{font-size:12.5px; font-weight:550; padding:4px 9px; border-radius:7px;
      background:var(--line-2); color:var(--ink-2); white-space:nowrap}
 /* A fixture tag carries the longest text any tag can ("Wolverhampton Wanderers v
    Liverpool · Today"), and nowrap would push it past the card edge on a 320px screen
@@ -200,9 +217,9 @@ html.bn-off .bn1{display:none}
    a 320px card gives, so it fits today -- this is for the club name that is longer. */
 .tag.fx,.tag.mu{white-space:normal}
 .tag.now{background:var(--open-soft); color:var(--open)}
-.cnote{margin:6px 0 0; font-size:13.5px; line-height:1.5; color:var(--ink-2);
+.cnote{margin:7px 0 0; font-size:15px; line-height:1.45; color:var(--ink-2);
        display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden}
-.cev{display:block; margin:5px 0 0; font-size:12.5px; line-height:1.4; color:var(--ink);
+.cev{display:block; margin:5px 0 0; font-size:13.5px; line-height:1.4; color:var(--ink);
      white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
 .cev::before{content:"\25C6\A0"; color:var(--hair); margin-right:5px; font-size:9px; vertical-align:1px}
 /* Three lines, not two: Catherine Rooney's blurb is 140 chars and the second line used
@@ -496,7 +513,9 @@ a.rate:hover{text-decoration:underline; text-underline-offset:3px}
     </div>
     <div class="field">
       <svg class="ic" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="9" cy="9" r="6" stroke="currentColor" stroke-width="1.9"/><path d="M13.5 13.5 17 17" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
-      <input id="q" type="search" placeholder="Search for a place or event" autocomplete="off"
+      <!-- "Search for a place or event" clipped to "…or ever" at 320 once the clear button
+     took its 44px: the text area is 200px there and the old placeholder measured ~210. -->
+      <input id="q" type="search" placeholder="Search places or events" autocomplete="off"
              aria-label="Search for a place or event" />
       <button class="clr" id="qClear" type="button" aria-label="Clear search" hidden><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.2 4.2l7.6 7.6M11.8 4.2l-7.6 7.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
     </div>
@@ -505,13 +524,16 @@ a.rate:hover{text-decoration:underline; text-underline-offset:3px}
 
   <main id="list"></main>
 
-  <section id="events" aria-label="What's on"></section>
+  <!-- <main>, not <section>: the audit flagged "document does not have a main landmark"
+       on this view and on the map, because the only <main> in the DOM is the list. Three
+       mains whose sibling containers are display:none leave exactly one in the a11y tree. -->
+  <main id="events" aria-label="What's on"></main>
 
-  <section id="mapwrap" aria-label="Map of nearby places">
+  <main id="mapwrap" aria-label="Map of nearby places">
     <div id="map"></div>
     <p class="mapmsg" id="mapmsg" hidden>Map tiles aren’t loading — the list still works.</p>
     <button class="fitbtn" id="fitbtn" type="button" hidden><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 6V2h4M14 6V2h-4M2 10v4h4M14 10v4h-4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>Everything</button>
-  </section>
+  </main>
 
   <div class="foot" id="foot" hidden>
     <p class="promo"><a href="https://www.instagram.com/trolleysquarecommunity/" target="_blank" rel="noreferrer">Join the TSQ Community</a></p>
@@ -985,6 +1007,17 @@ function buildChips(){
     syncChips(); render();
   }));
   syncChips();
+  chipFade();
+}
+/* Which edge of the chip row still has something past it. Called after every rebuild and
+   on scroll/resize; the listeners are attached once, below, so a rebuilt row does not
+   stack them up. */
+function chipFade(){
+  const wrap = document.querySelector('.chipwrap'), c = document.getElementById('chips');
+  if(!wrap || !c) return;
+  const max = c.scrollWidth - c.clientWidth;
+  wrap.classList.toggle('can-l', c.scrollLeft > 2);
+  wrap.classList.toggle('can-r', max > 2 && c.scrollLeft < max - 2);
 }
 function syncChips(){
   document.querySelectorAll('#chips .chip').forEach(b => {
@@ -2088,6 +2121,8 @@ fetch('venues.json', {cache: 'no-cache'}).then(r => {
   // rather than shown as if it were open.
   ALL = data.filter(v => v.status !== 'closed');
   buildChips();
+  document.getElementById('chips').addEventListener('scroll', chipFade, {passive:true});
+  addEventListener('resize', chipFade);
   render();
   document.getElementById('footMail').href = mailto('Trolley Square guide');
   wireInstall();
