@@ -951,7 +951,7 @@ function cloCardLine(v){
   const up = cloUpcoming(v);
   if(!up.length) return '';
   return '<span class="cclo">' + esc(up.map(x =>
-    dateLabel(dateAfter(x.d), true) + ' \u00b7 ' + cloName(x.c) + (x.c.closed ? ' Closed' : '')
+    dateLabel(dateAfter(x.d), true) + ' \u00b7 ' + cloName(x.c) + (x.c.closed ? ' \u2014 Closed' : '')
   ).join(' \u00b7 ')) + '</span>';
 }
 /* one line that answers "is it open" or "when does it open" */
