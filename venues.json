@@ -502,6 +502,7 @@
  {
   "id": "tsq/grotto-pizza",
   "name": "Grotto Pizza",
+  "rank": 9,
   "type": "restaurant",
   "phone": "+1 302-777-3278",
   "lat": 39.755946,
@@ -1175,6 +1176,7 @@
  {
   "id": "tsq/skratch-bar-kitchen",
   "name": "Skratch Bar & Kitchen",
+  "rank": 10,
   "type": "restaurant",
   "cuisines": [
    "bar",
