@@ -932,7 +932,7 @@ function cloText(c){
   // The status earns a beat of its own: "Closed" is the thing the visitor came to
   // find out, so it reads date - Closed - name, not a dash dropped at the end.
   if(c.closed) return 'Closed today' + (c.note ? ' - ' + c.note : '');
-  if(c.from && c.to) return name + ' \u00b7 open ' + clock(hmToMin(c.from)) + '\u2013' + clock(hmToMin(c.to));
+  if(c.from && c.to) return name + ' - open ' + clock(hmToMin(c.from)) + '\u2013' + clock(hmToMin(c.to));
   return name;
 }
 /* Still ahead, soonest first. Zero (today) is excluded: it has its own line. */
