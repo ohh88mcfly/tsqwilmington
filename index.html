@@ -1729,14 +1729,17 @@ function hhSlots(v){
   if(!h) return [];
   return (Array.isArray(h) ? h : [h]).filter(Boolean);
 }
-/* On the card: the slot running now, else the next one that starts later today.
-   Ordering is by start time, so 4-7pm is offered before 10pm-1am. */
+/* On the card: the slot running now, else the next one that starts later today, and
+   nothing at all once every window today is behind us. Ordering is by start time, so
+   4-7pm is offered before 10pm-1am. The tag prints a time range and no days, so a
+   "Happy hour 4pm-7pm" at nine at night advertises something the reader has missed; the
+   sheet still lists the hours, which is where "they do it, just not now" belongs. */
 /* One mark each, in front of the words, matching the fixture ball and the music note. */
 const HH_BEER  = '<span class="emjhh" aria-hidden="true">\uD83C\uDF7A</span> ';
 const BR_CLINK = '<span class="emjbr" aria-hidden="true">\uD83E\uDD42</span> ';
 function hhCardTag(v){
   const n = zoneNow();
-  let today = hhSlots(v).filter(s => slotOnDay(s));
+  let today = hhSlots(v).filter(s => slotOnDayOff(s, 0) || slotRunning(s));
   // A shortened holiday ("open 6pm-1am") makes a 3-6pm happy hour hypothetical: the
   // door is shut for the whole of it, so it does not earn a chip. Only windows that
   // overlap the hours the venue actually keeps today survive.
@@ -1760,9 +1763,12 @@ function hhCardTag(v){
   if(running) return '<span class="tag now">' + HH_BEER + esc(running.label ? running.label + ' now' : 'Happy hour now') + '</span>';
   const now = n.mins == null ? 0 : n.mins;
   const later = today.filter(s => {
-    const a = hmToMin(s.start); return a != null && a > now;
-  }).sort((x, y) => hmToMin(x.start) - hmToMin(y.start))[0];
-  const slot = later || today[0];
+    if(!slotOnDayOff(s, 0)) return false;          // yesterday's tail cannot lie ahead
+    const w = slotWindow(s, 0);
+    return w && w[0] > now;
+  }).sort((x, y) => slotWindow(x, 0)[0] - slotWindow(y, 0)[0])[0];
+  if(!later) return '';
+  const slot = later;
   const name = slot.label || 'Happy hour';
   const range = slotLabel(slot);
   return '<span class="tag">' + HH_BEER + esc(name) + (range ? ' ' + esc(range) : '') + '</span>';
@@ -1991,22 +1997,34 @@ function fixtureToday(v){
 /* Day only, no clock: "does this place do this on today's date at all". The card tag
    needs this before it prints a time range -- a Mo-Fr happy hour printed on a Saturday
    as "Happy hour 4-7pm" carries no days, so it reads as available now when it is not. */
-function slotOnDay(o){
-  if(!o || !o.days) return false;
+function slotOnDayOff(o, dayOff){
+  if(!o || !Array.isArray(o.days) || !o.days.length) return false;
   const n = zoneNow();
   if(n.dow < 0) return false;
-  const code = DOWCODE[n.dow];
+  const code = DOWCODE[((n.dow + dayOff) % 7 + 7) % 7];
   return o.days.some(d => String(d).toLowerCase().slice(0,2) === code);
 }
-function slotRunning(o){
-  if(!o || !o.days || !o.start || !o.end) return false;
-  const n = zoneNow();
-  if(n.dow < 0) return false;
-  const code = DOWCODE[n.dow];
-  if(!o.days.some(d => String(d).toLowerCase().slice(0,2) === code)) return false;
+/* A slot filed under a day is the window that STARTS on it, so Tue 22:00-01:00 runs from
+   Tuesday 10pm to Wednesday 1am. Minutes are measured from today's midnight, which is why
+   yesterday's window comes back negative. The old check compared "now" against 22:00 and
+   01:00 on the same clock, so a Thursday 12:30am reading of a Wed-through-Thu late window
+   claimed Thursday's 10pm session was already underway, and the same window was invisible
+   at Friday 12:30am because Friday is not in its days. */
+function slotWindow(o, dayOff){
   const a = hmToMin(o.start), b = hmToMin(o.end);
-  if(a == null || b == null) return false;
-  return b >= a ? (n.mins >= a && n.mins < b) : (n.mins >= a || n.mins < b);  // past-midnight ok
+  if(a == null || b == null) return null;
+  const s = dayOff * 1440 + a;
+  return [s, s + (b > a ? b - a : 1440 + b - a)];
+}
+function slotRunning(o){
+  const n = zoneNow();
+  if(n.dow < 0 || n.mins == null) return false;
+  for(const off of [0, -1]){
+    if(!slotOnDayOff(o, off)) continue;
+    const w = slotWindow(o, off);
+    if(w && n.mins >= w[0] && n.mins < w[1]) return true;
+  }
+  return false;
 }
 function inHappyHour(v){ return hhSlots(v).some(slotRunning); }
 /* Brunch is a weekend meal, and "weekend" is the venue's weekend: zoneNow() reads
