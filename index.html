@@ -922,6 +922,12 @@ function todayOf(spec){
    card for six weeks. Nothing expires: a past entry simply stops meeting the date
    test, so the data can be left in place until the next holiday season replaces it.
 */
+/* Standing rule for every status word this page prints: title case -- Open, Closed,
+   Opens, Hours unknown -- on the card, in the sheet, in the week list and in the one-off
+   hours alike. The CSS class names and the JSON keys stay lowercase (`.cclo`,
+   `closed:true`), so the selectors and the data keep matching while the page reads the
+   same way everywhere. A dated one-off gets the same treatment as a weekly row:
+   "Christmas Eve - Open 11am-6pm", never a lowercase "open" mid-line. */
 const CLO_AHEAD = 7;                    // days ahead a closure starts showing on a card
 function cloList(v){
   return (v && Array.isArray(v.closures) ? v.closures : [])
@@ -948,7 +954,7 @@ function cloText(c){
   // The status earns a beat of its own: "Closed" is the thing the visitor came to
   // find out, so it reads date - Closed - name, not a dash dropped at the end.
   if(c.closed) return 'Closed today' + (c.note ? ' - ' + c.note : '');
-  if(c.from && c.to) return name + ' - open ' + clock(hmToMin(c.from)) + '\u2013' + clock(hmToMin(c.to));
+  if(c.from && c.to) return name + ' - Open ' + clock(hmToMin(c.from)) + '\u2013' + clock(hmToMin(c.to));
   return name;
 }
 /* Still ahead, soonest first. Zero (today) is excluded: it has its own line. */
@@ -962,11 +968,11 @@ function cloUpcoming(v){
    answered by the Today row above, and printing it twice in one sheet reads as two
    separate facts. Nothing at all on an ordinary day, or once the last closure is past. */
 /* The middle beat of a date line: what that day actually does -- "Closed", or the
-   one-off hours ("open 6pm-1am"). Without it a shortened day still ahead read like
+   one-off hours ("Open 6pm-1am"). Without it a shortened day still ahead read like
    an ordinary day with a note on it. */
 function cloWhat(c){
   if(c.closed) return 'Closed';
-  if(c.from && c.to) return 'open ' + clock(hmToMin(c.from)) + '\u2013' + clock(hmToMin(c.to));
+  if(c.from && c.to) return 'Open ' + clock(hmToMin(c.from)) + '\u2013' + clock(hmToMin(c.to));
   return '';
 }
 function cloAheadText(x){
