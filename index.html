@@ -165,10 +165,12 @@ html.bn-off .bn1{display:none}
    words: its padding and tracked uppercase were 11px wider. */
 @media (max-width:356px){ .barhead .when{display:none} }
 .seg{display:inline-flex; gap:2px; padding:3px; border-radius:10px;
-     background:rgba(255,255,255,.13); flex:none}
+     background:rgba(255,255,255,.17); flex:none}
+/* No hairline per segment: the track plus the white pressed pill are enough to read the
+   group, and a 1px ring inside a rounded track is a border within a border. The tint went
+   13% to 17% so the container still reads as one surface without the rings doing it. */
 .seg button{min-height:34px; padding:0 11px; border-radius:7px; font-size:13.5px; font-weight:600;
             color:rgba(255,255,255,.93); display:inline-flex; align-items:center; gap:6px;
-            box-shadow:inset 0 0 0 1px rgba(255,255,255,.2);
             transition:background .15s, color .15s}
 .seg button:hover{color:#fff}
 /* The pressed segment inverts: a white pill with the brand navy on it, 11.7:1. */
