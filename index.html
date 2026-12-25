@@ -123,10 +123,12 @@ html.bn-off .bn1{display:none}
        /* Transparent on the band: the badge was a navy tile on paper, and a navy tile on a
           navy band would vanish. The white keyline alone carries it, same weight as before. */
        background:transparent;
-       box-shadow:inset 0 0 0 1.2px rgba(255,255,255,.9);
+       box-shadow:inset 0 0 0 1.4px rgba(255,255,255,.92);
        font-size:10.9px; font-weight:700; letter-spacing:-.03em; flex:none}
-.brand-badge::before{content:''; position:absolute; inset:2.8px; z-index:0; pointer-events:none;
-       border:1.2px solid rgba(255,255,255,.88); border-radius:5px}
+/* The badge used to be a navy tile with a white ring and a smaller white square inside it,
+   which read as a framed plate on paper. With the fill gone on the band those two outlines
+   sat 2.8px apart as a double border, so the inner square went: one keyline on the tile
+   edge, letters centred, 1.4px to hold the shape on a dark ground. */
 .brand-badge .bb-t{position:relative; z-index:1}
 .brand .word{font-size:14px; font-weight:600; letter-spacing:-.01em; white-space:nowrap}
 @media (max-width:430px){ .brand .word{display:none} }
