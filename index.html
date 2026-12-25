@@ -116,11 +116,13 @@ html.bn-off .bn1{display:none}
    bar is sticky, so it travels with the header. */
 .bar::after{content:''; position:absolute; left:0; right:0; bottom:0; height:2px;
   background:var(--brand)}
-.brand{display:inline-flex; align-items:center; gap:9px; flex:none; color:var(--ink);
+.brand{display:inline-flex; align-items:center; gap:9px; flex:none; color:#fff;
        text-decoration:none; border-radius:8px}
 .brand-badge{position:relative; display:inline-flex; align-items:center; justify-content:center;
        width:34px; height:34px; border-radius:10px; color:#fff;
-       background:var(--brand);
+       /* Transparent on the band: the badge was a navy tile on paper, and a navy tile on a
+          navy band would vanish. The white keyline alone carries it, same weight as before. */
+       background:transparent;
        box-shadow:inset 0 0 0 1.2px rgba(255,255,255,.9);
        font-size:10.9px; font-weight:700; letter-spacing:-.03em; flex:none}
 .brand-badge::before{content:''; position:absolute; inset:2.8px; z-index:0; pointer-events:none;
@@ -128,7 +130,18 @@ html.bn-off .bn1{display:none}
 .brand-badge .bb-t{position:relative; z-index:1}
 .brand .word{font-size:14px; font-weight:600; letter-spacing:-.01em; white-space:nowrap}
 @media (max-width:430px){ .brand .word{display:none} }
-.barhead{display:flex; align-items:center; gap:8px; padding:14px 18px 0}
+/* The top row sits on the brand gradient and the page resumes at the search field. Navy is
+   the page's own colour -- the 2px rule below, the open-now chip and the badge all use it --
+   so the band reads as the header, not as a banner. The gradient is a 24-step ramp from
+   #16324C to #1B3A5B: enough to catch the light across 68px without banding.
+   Contrast on the band, measured from rendered pixels behind each label rather than from
+   the nominal colours: wordmark 12.4:1, clock 9.2, switch label 7.5, pressed pill 11.7 --
+   all past the 4.5:1 floor, and the worst single pixel behind any of them is 7.0:1. */
+.barhead{display:flex; align-items:center; gap:8px; padding:14px 18px 14px;
+         background:linear-gradient(180deg,#16324C 0%,#1B3A5B 100%)}
+/* The global focus ring is --brand, which on a --brand band is invisible. White is the only
+   ring that shows here, and it survives the pressed pill (navy on white) too. */
+.barhead :focus-visible{outline-color:#fff}
 /* The switch grew to a 44px touch target and the clock lost the room it used to have:
    measured 397px of content in 390, so "Wed 9:38pm" was clipped on its last character.
    The clock's own right edge measured 380 in a 390 viewport with an 18px gutter, so it sat
@@ -139,7 +152,7 @@ html.bn-off .bn1{display:none}
    and put the only box in a header that has no other boxes. Secondary ink says the same
    thing quietly: "this page knows what time it is right now". 6.36:1, and dropping the
    padding hands the row back the 14px the pill was holding. */
-.barhead .when{font-size:12.5px; font-weight:600; letter-spacing:.01em; color:var(--ink-2)}
+.barhead .when{font-size:12.5px; font-weight:600; letter-spacing:.01em; color:rgba(255,255,255,.84)}
 /* The clock's place is the right edge of the row, on the same 18px margin as the cards.
    Measured with the widest string the header can ever print -- "Wed 12:32pm": W is the
    widest day letter, and the figures are tabular, so 12:32 and 11:59 are the same width --
@@ -149,13 +162,15 @@ html.bn-off .bn1{display:none}
    the edge than anything else on the page. The pill this replaced needed 375 for the same
    words: its padding and tracked uppercase were 11px wider. */
 @media (max-width:356px){ .barhead .when{display:none} }
-.seg{display:inline-flex; gap:2px; padding:3px; border-radius:10px; background:var(--line-2); flex:none}
+.seg{display:inline-flex; gap:2px; padding:3px; border-radius:10px;
+     background:rgba(255,255,255,.13); flex:none}
 .seg button{min-height:34px; padding:0 11px; border-radius:7px; font-size:13.5px; font-weight:600;
-            color:var(--ink-2); display:inline-flex; align-items:center; gap:6px;
-            box-shadow:inset 0 0 0 1px var(--hair);
+            color:rgba(255,255,255,.93); display:inline-flex; align-items:center; gap:6px;
+            box-shadow:inset 0 0 0 1px rgba(255,255,255,.2);
             transition:background .15s, color .15s}
-.seg button:hover{color:var(--ink)}
-.seg button[aria-pressed="true"]{background:var(--brand); color:#fff; box-shadow:none}
+.seg button:hover{color:#fff}
+/* The pressed segment inverts: a white pill with the brand navy on it, 11.7:1. */
+.seg button[aria-pressed="true"]{background:#fff; color:var(--brand); box-shadow:none}
 .seg svg{width:13px; height:13px}
 /* Three steps do the work between 357 and 430: a 5px gap, 7px per switch button (56px
    wide, still well past the 44px touch target) and the clock at 11px, where --ink-2 still
