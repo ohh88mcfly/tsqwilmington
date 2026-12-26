@@ -1651,7 +1651,7 @@ function openSheet(id){
         const ev = o.ev;
         const today = eventOnDay(ev, n.dow);
         return '<div class="ev' + (today ? ' today' : '') + '">' +
-          '<span class="ev-t">' + esc(ev.title) + (today ? ' \u00b7 today' : '') + '</span>' +
+          '<span class="ev-t">' + evMark(ev) + esc(ev.title) + (today ? ' \u00b7 today' : '') + '</span>' +
           '<span class="ev-w">' + esc(evWhen(ev)) + '</span>' +
           (ev.note ? noteHtml(ev.note, 'ev-n') : '') + '</div>';
       }).join('');
@@ -1991,6 +1991,10 @@ function nextDist(days){
    the band. `_k` is what tells the two apart below; nothing else differs. */
 const MU_NOTE = '<span class="emjmu" aria-hidden="true">\uD83C\uDFB5</span> ';
 function isMusic(o){ return o && o._k === 'mu'; }
+/* A weekly event that IS music borrows the same note the dated gigs carry, by saying so
+   on the record (`"icon": "music"`). Data rather than a title match: renaming "Live Band
+   Karaoke" must not silently drop its mark, and a trivia night must not inherit one. */
+function evMark(ev){ return ev && ev.icon === 'music' ? MU_NOTE : ''; }
 function fixtureLabel(f){
   if(isMusic(f)) return f.act || 'Live Music';
   return f.home ? 'Liverpool v ' + f.opponent : f.opponent + ' v Liverpool';
@@ -2238,7 +2242,7 @@ function renderEvents(){
       '" aria-label="Details for ' + esc(o.v.name) + '"></button>' +
       '<span class="evtime">' +
       (mins == null ? 'All day' : esc(clock(mins))) + '</span>' +
-      '<span class="evbody"><span class="evtitle">' + (o.fx ? datedMark(o.fx) : '') + esc(evTitle(o)) + '</span>' +
+      '<span class="evbody"><span class="evtitle">' + (o.fx ? datedMark(o.fx) : evMark(o.ev)) + esc(evTitle(o)) + '</span>' +
       '<span class="evwhere">' + esc(o.v.name) + '</span>' +
       (evParts.length ? '<span class="evnote">' + evParts.join(' ') + '</span>' : '') +
       '</span></div>';
