@@ -1889,7 +1889,8 @@ function eventTag(v){
   const b = nextEvent(v);
   if(b){
     const when = b.dist === 0 ? 'Today' : DAYSHORT[b.dow];
-    out += '<span class="tag' + (b.dist === 0 ? ' now' : '') + '">' + esc(b.ev.title) + ' \u00b7 ' + when + '</span>';
+    out += '<span class="tag' + (b.dist === 0 ? ' now' : '') + '">' + evMark(b.ev) +
+           esc(b.ev.title) + ' \u00b7 ' + when + '</span>';
   }
   return out;
 }
