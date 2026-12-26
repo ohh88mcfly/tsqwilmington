@@ -164,12 +164,15 @@ html.bn-off .bn1{display:none}
    the edge than anything else on the page. The pill this replaced needed 375 for the same
    words: its padding and tracked uppercase were 11px wider. */
 @media (max-width:356px){ .barhead .when{display:none} }
+/* No track behind the keys. A tint here put a second edge 3px outside each key's keyline,
+   which is the doubling this row kept producing; the keys on the band are enough, and their
+   1px white ring measures 7:1 against it. The 3px padding stays so the row keeps its height
+   (184) and the keys keep the same inset they had inside the track. */
 .seg{display:inline-flex; gap:2px; padding:3px; border-radius:10px;
-     background:rgba(255,255,255,.17); flex:none}
-/* One keyline per segment, in full white. A 20% hairline inside a 17% track was two faint
-   edges fighting, which is what read as a double border; white at full strength is the
-   border, so the track behind it stops competing. The pressed segment gives its keyline up
-   for the white pill -- the fill says which one you are on, not the ring. */
+     background:transparent; flex:none}
+/* One keyline per segment, in full white: at full strength the ring IS the border, so
+   nothing behind it competes. The pressed segment gives its keyline up for the white pill --
+   the fill says which one you are on, not the ring. */
 .seg button{min-height:34px; padding:0 11px; border-radius:7px; font-size:13.5px; font-weight:600;
             color:rgba(255,255,255,.93); display:inline-flex; align-items:center; gap:6px;
             box-shadow:inset 0 0 0 1px #fff;
