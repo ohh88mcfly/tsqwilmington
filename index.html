@@ -90,23 +90,19 @@ a{color:var(--brand); text-underline-offset:3px; text-decoration-thickness:1px}
   .wrap{border-left:1px solid var(--line); border-right:1px solid var(--line)}
 }
 
-/* ---------- one-time banner ----------
-   One key, one version string. The strip shows unless the visitor dismissed THIS
-   version, so changing the wording and bumping VERSION is the whole change -- no code
-   edit and no second flag to keep in sync with the text.
-   It sits ABOVE the sticky header, so it scrolls away instead of permanently costing
-   viewport on a phone, and `html.bn-off` hides it from the first paint (the check runs
-   in <head>), so a returning visitor never sees it flash and vanish.
-   White on --brand measures 11.65:1. */
-html.bn-off .bn1{display:none}
-.bn1{background:var(--brand); color:#fff}
-.bn1 .bn-in{max-width:640px; margin:0 auto; display:flex; align-items:center; gap:12px;
-            padding:11px 12px 11px 18px; font-size:13.5px; line-height:1.4}
-.bn1 .bn-txt{flex:1; min-width:0; margin:0}
-.bn1 .bn-x{flex:none; width:30px; height:30px; border-radius:8px; display:inline-flex;
-           align-items:center; justify-content:center; color:#fff}
-.bn1 .bn-x svg{width:14px; height:14px; display:block}
-.bn1 .bn-x:hover{background:rgba(255,255,255,.16)}
+/* ---------- lead line ----------
+   What the site is, said once and left alone. It replaces the dismissible strip that
+   used to sit above the header: that slot is for news, and this sentence is the one
+   thing a first-time visitor needs to know, so it belongs in the reading flow where it
+   cannot be dismissed away. It scrolls off with the page, and because the sentence is
+   static markup it still says what the site is when venues.json fails to load. */
+.lead{max-width:640px; margin:14px auto 0; padding:0 18px;
+      /* The tagline holds one line down to the narrowest phone this site targets. At
+         13px it measures 330px, which needs a 375px screen once the 18px gutters are
+         taken out, so the size scales with the viewport instead of wrapping: 12.4px at
+         360, 11px at 320. balance is only the fallback for a screen narrower than that. */
+      font-size:clamp(10.5px, 3.4vw, 13px); line-height:1.5; color:var(--ink-2);
+      text-wrap:balance}
 
 /* ---------- header ---------- */
 .bar{position:sticky; top:0; z-index:20; background:var(--bg);
@@ -342,7 +338,7 @@ html.mapview, body.mapview{overflow:hidden}
    control: it waits on the list and Events views. */
 body.mapview #bn{display:none}
 body.mapview .wrap{height:100vh; height:100dvh; display:flex; flex-direction:column; overflow:hidden}
-body.mapview #list, body.mapview .foot{display:none}
+body.mapview #list, body.mapview .foot, body.mapview .lead{display:none}
 body.mapview #mapwrap{display:block; flex:1; min-height:0; position:relative; z-index:1}
 #map{position:absolute; inset:0; background:var(--line-2)}
 .leaflet-container{font-family:var(--sans)}
@@ -445,7 +441,7 @@ body.mapview #mapwrap{display:block; flex:1; min-height:0; position:relative; z-
 /* ---------- events view ---------- */
 #events{display:none}
 body.eventsview #events{display:block}
-body.eventsview #list{display:none}
+body.eventsview #list, body.eventsview .lead{display:none}
 body.mapview #events{display:none}
 body.eventsview .field, body.eventsview .chipwrap{display:none}
 /* A day is a card, because a venue is a card: same 14px gutter, 12px radius, hairline and
@@ -558,27 +554,10 @@ a.rate:hover{text-decoration:underline; text-underline-offset:3px}
      best-practices to 79% against a 95% budget. -->
 <script data-goatcounter="https://ohh88mcfly.goatcounter.com/count"
         async src="https://gc.zgo.at/count.js"></script>
-<!-- One-time banner, decided before first paint. Doing this after the data loads would
-     mean a returning visitor sees the strip flash and disappear on every visit. The
-     version lives in the script at the bottom; this reads the same key and nothing else,
-     so the two cannot drift -- if the version changes, the stored old one stops matching
-     and the strip shows again. -->
-<script>(function(){try{if(localStorage.getItem('tsqWelcome')==='v1')document.documentElement.classList.add('bn-off');}catch(e){}})();</script>
 </head>
 <body>
 
 <h1 class="sr">Trolley Square, Wilmington — where to eat and drink</h1>
-
-<!-- One-time banner. Above .wrap and above the sticky header on purpose: it scrolls off
-     with the page, so it is a greeting rather than a permanent tax on a phone's viewport.
-     Change the copy of .bn-txt AND bump BN.version in the script at the bottom together --
-     same key, new value, everyone sees it once more. -->
-<div class="bn1" id="bn" role="region" aria-label="About this guide">
-  <div class="bn-in">
-    <p class="bn-txt">New here? What&rsquo;s happening in Trolley - right now and weekly events.</p>
-    <button class="bn-x" id="bnDismiss" type="button" aria-label="Dismiss"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4.2 4.2l7.6 7.6M11.8 4.2l-7.6 7.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
-  </div>
-</div>
 
 <div class="wrap">
 
@@ -610,6 +589,8 @@ a.rate:hover{text-decoration:underline; text-underline-offset:3px}
     </div>
     <div class="chipwrap"><div class="chips" id="chips" role="group" aria-label="Filters"></div></div>
   </header>
+
+  <p class="lead">Your local source for Trolley dining, specials, and events.</p>
 
   <main id="list"></main>
 
@@ -2340,23 +2321,6 @@ qEl.addEventListener('input', () => {
 document.getElementById('qClear').addEventListener('click', () => {
   qEl.value = ''; document.getElementById('qClear').hidden = true; qEl.focus(); render();
 });
-
-/* ---------- one-time banner: one key, one version string ----------
-   The strip is shown by default; <head> hides it before paint when the stored version
-   already matches, so this block only has to handle the dismissal. Bump BN.version with
-   any copy change -- that is what makes an announcement re-runnable without touching
-   logic. Stored in localStorage, so it is per browser and survives a reload but not a
-   cleared cache; nothing is sent anywhere. */
-var BN = {key: 'tsqWelcome', version: 'v1'};
-(function(){
-  var bn = document.getElementById('bn'), x = document.getElementById('bnDismiss');
-  if(!bn || !x) return;
-  x.addEventListener('click', function(){
-    bn.hidden = true;
-    document.documentElement.classList.remove('bn-off');
-    try{ localStorage.setItem(BN.key, BN.version); }catch(e){}
-  });
-})();
 
 if(hashToView() === 'map') loadLeaflet();     // start the CDN trip in parallel
 /* Revalidate rather than trust the cache. The browser asks "is your etag still
