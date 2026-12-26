@@ -230,6 +230,14 @@
     "end": "20:00",
     "note": "Family Feud-inspired team trivia"
    }
+  ],
+  "music": [
+   {
+    "date": "2026-12-31",
+    "time": "22:00",
+    "end": "01:00",
+    "act": "Cat 5 Band"
+   }
   ]
  },
  {
@@ -657,7 +665,16 @@
    "checked": "2026-12-18"
   },
   "price": "$20–50",
-  "rank": 6
+  "rank": 6,
+  "music": [
+   {
+    "date": "2026-12-31",
+    "time": "20:00",
+    "end": "01:00",
+    "act": "Miss K & The Hot Notes",
+    "note": "NYE party — formal attire, tickets required"
+   }
+  ]
  },
  {
   "id": "tsq/karmas-korner",
@@ -1567,6 +1584,14 @@
     ],
     "start": "19:00",
     "end": "21:00"
+   }
+  ],
+  "music": [
+   {
+    "date": "2026-12-31",
+    "time": "22:00",
+    "end": "01:00",
+    "act": "DJ Willoughby"
    }
   ]
  }
