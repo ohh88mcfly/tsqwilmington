@@ -776,19 +776,18 @@ const clock = m => {
   const ap = h < 12 ? 'am' : 'pm', h12 = (h%12) || 12;
   return mi ? h12 + ':' + String(mi).padStart(2,'0') + ap : h12 + ap;
 };
-/* The header clock is the one place that always shows minutes, so its colon can be
-   wrapped and blinked. Everywhere else keeps the compact "9pm" form. */
+/* The header clock is the one place that always shows minutes, so its colon gets its
+   own span. Everywhere else keeps the compact "9pm" form. */
 const clockHtml = m => {
   const h = Math.floor(m/60)%24, mi = m%60;
   const ap = h < 12 ? 'am' : 'pm', h12 = (h%12) || 12;
   return h12 + '<span class="cln">:</span>' + String(mi).padStart(2,'0') + ap;
 };
-const stillMotion = matchMedia('(prefers-reduced-motion: reduce)');
-let colonOn = true;
-/* Ticks once a second: rolls the minute over, and blinks the colon. The blink is
-   skipped entirely under prefers-reduced-motion — WCAG 2.2.2 wants anything that
-   blinks for more than five seconds to be stoppable, and a pulsing clock is the
-   textbook case that setting is meant to silence. */
+/* Ticks once a second so the minute rolls over on its own. The colon is static: it
+   used to blink at 1 Hz, which for half of every second read "Fri 10 49pm" -- a
+   rendering fault, not a pulse -- and a live-looking clock is carried by the minute
+   changing in front of you, not by a flicker. The row is rebuilt from clockHtml() on
+   every tick, so the colon is simply always there. */
 let weekendShown = null;   // the weekend-ness the chip row was built for; null = not built yet
 let curQ = '';             // the live query, so a card can say *why* it matched
 function tickClock(){
@@ -804,9 +803,6 @@ function tickClock(){
   if(weekendShown !== null && weekendShown !== wknd){
     buildChips(); render();
   }
-  if(stillMotion.matches){ el.querySelector('.cln').style.opacity = '1'; return; }
-  colonOn = !colonOn;
-  el.querySelector('.cln').style.opacity = colonOn ? '1' : '0';
 }
 setInterval(tickClock, 1000);
 const DAYNAME  = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
