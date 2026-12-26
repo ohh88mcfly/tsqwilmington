@@ -1563,13 +1563,14 @@
   "rank": 3,
   "events": [
    {
-    "title": "Live band karaoke",
+    "title": "Live Band Karaoke",
     "days": [
      "su"
     ],
     "start": "21:00",
     "end": "01:00",
-    "note": "With It’s All Good & DJ Andrew Hugh"
+    "note": "With It’s All Good & DJ Andrew Hugh",
+    "icon": "music"
    },
    {
     "title": "Music Video Bingo",
