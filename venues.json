@@ -38,7 +38,8 @@
    "count": 162,
    "checked": "2026-12-18"
   },
-  "price": "$20–30"
+  "price": "$20–30",
+  "_canary": "tsq-canary-7b41e9d3a6c2"
  },
  {
   "id": "tsq/angelo-s-luncheonette",
@@ -674,7 +675,8 @@
     "act": "Miss K & The Hot Notes",
     "note": "NYE party — formal attire, tickets required"
    }
-  ]
+  ],
+  "_canary": "tsq-canary-7b41e9d3a6c2"
  },
  {
   "id": "tsq/karmas-korner",
@@ -1593,6 +1595,7 @@
     "end": "01:00",
     "act": "DJ Willoughby"
    }
-  ]
+  ],
+  "_canary": "tsq-canary-7b41e9d3a6c2"
  }
 ]
