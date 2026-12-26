@@ -321,7 +321,10 @@ html.bn-off .bn1{display:none}
                 text-decoration:underline; text-underline-offset:2px}
 .foot{max-width:640px; margin:0 auto;   /* the footer sits outside .wrap, so on
        desktop it was flush-left while the content was centred. Match the column. */
-      padding:24px 18px calc(32px + env(safe-area-inset-bottom)); border-top:1px solid var(--line);
+      padding:24px 18px calc(32px + env(safe-area-inset-bottom));
+      /* Same 2px brand rule that closes the header (.bar::after), so the page opens
+         and closes on the same line. A 1px --line hairline read as another divider. */
+      border-top:2px solid var(--brand);
       font-size:12.5px; line-height:1.65; color:var(--ink-2)}
 .foot a{color:var(--ink-2)}
 
