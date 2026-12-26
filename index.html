@@ -21,7 +21,7 @@
 <meta name="twitter:title" content="Trolley Square, Wilmington DE - Eat &amp; Drink" />
 <meta name="twitter:description" content="What's open right now in Trolley Square, Wilmington, Delaware — browse restaurants, bars and cafés on a list or a map, with hours and what to order." />
 <meta name="twitter:image" content="https://ohh88mcfly.github.io/tsqwilmington/og-image.png" />
-<meta name="theme-color" content="#FBFBFA" />
+<meta name="theme-color" content="#1B3A5B" />
 <title>Trolley Square, Wilmington DE - Eat &amp; Drink</title>
 <link rel="preconnect" href="https://server.arcgisonline.com">
 <link rel="dns-prefetch" href="https://server.arcgisonline.com">
@@ -205,6 +205,10 @@ html.bn-off .bn1{display:none}
             color:var(--ink-2); display:flex; align-items:center; justify-content:center;
             transition:color .15s}
 .field .clr svg{width:15px; height:15px}
+/* Chromium paints its own clear x inside type="search" on top of .clr, so the field
+   showed two of them side by side. The custom one stays; the native one goes. */
+.field input::-webkit-search-cancel-button,
+.field input::-webkit-search-decoration{-webkit-appearance:none; display:none}
 .field .clr:hover{color:var(--ink)}
 
 .chipwrap{position:relative}
@@ -230,7 +234,10 @@ html.bn-off .bn1{display:none}
 .chip[aria-pressed="true"]{background:var(--brand); color:#fff; border-color:var(--brand)}
 .chip .led.on{background:#15803D}
 .chip[aria-pressed="true"] .led.on{background:#7BD9A5}
-.chip .n{opacity:.55; font-size:12.5px; font-weight:450}
+/* The count sat at 2.51:1 (ink-2 at 55%) -- below 4.5 for 12.5px text, so the numbers
+   were unreadable for anyone with reduced contrast sensitivity. #6A6A74 measures 4.86:1
+   and keeps them visibly quieter than the label. */
+.chip .n{opacity:1; color:#6A6A74; font-size:12.5px; font-weight:450}
 
 /* ---------- list: rows on hairlines, not a card grid ---------- */
 #list{padding:0}
@@ -530,7 +537,10 @@ a.rate:hover{text-decoration:underline; text-underline-offset:3px}
   *{transition-duration:.001ms!important; animation-duration:.001ms!important}
 }
 /* events disclaimer — muted, sits above the day groups */
-.disc{margin:0 0 12px;font-size:12.5px;line-height:1.45;color:var(--ink-2);max-width:60ch}
+/* The notice sits in the happy-hour/row band, which runs to the screen edge, so its
+   text was flush at 0px while every heading and row inside the band is inset 18px.
+   Give it the same gutter rather than moving the rows. */
+.disc{margin:0 0 12px;padding:0 18px;font-size:12.5px;line-height:1.45;color:var(--ink-2);max-width:60ch}
 </style>
 <!-- Analytics: GoatCounter — cookieless, no personal data, so no consent banner.
      Code: ohh88mcfly.goatcounter.com. Outbound taps are counted in the script
@@ -2163,7 +2173,7 @@ function eventOccurrences(){
                     evTitle(a).localeCompare(evTitle(b)));
   return out;
 }
-const EV_NOTICE = '<p class="disc">Weekly events may shift or change based on holidays etc.<br>Check with the venue for the most up to date schedule.</p>';
+const EV_NOTICE = '<p class="disc">Events can change, especially around holidays \u2014 check with the venue.</p>';
 // A note can carry a URL. When there is text in front of it ("Trolley Run Club
 // Instagram https://...") that text IS the link label; a bare URL falls back to the
 // domain, so instagram.com reads as "Instagram" rather than a typed-out address.
@@ -2288,7 +2298,7 @@ function setView(v, silent){
 function alignEventsTop(){
   const host = document.getElementById('events');
   if(!host || view !== 'events') return;
-  const head = host.querySelector('.dayblk');
+  const head = host.querySelector('.disc') || host.querySelector('.dayblk');
   if(!head) return;
   const bar = document.querySelector('header.bar');
   const pad = (bar ? bar.getBoundingClientRect().height : 0) + 6;

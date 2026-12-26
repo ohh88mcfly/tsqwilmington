@@ -42,7 +42,7 @@
  },
  {
   "id": "tsq/angelo-s-luncheonette",
-  "name": "Angelo's Luncheonette",
+  "name": "Angelo’s Luncheonette",
   "type": "cafe",
   "cuisines": [
    "diner"
@@ -57,7 +57,7 @@
   "statusNote": "open — checked 2026-12-03",
   "statusSource": "https://www.zillow.com/homedetails/1722-N-Scott-St-Wilmington-DE-19806/464379304_zpid/",
   "sample": false,
-  "note": "Get it before it's gone =/ Fantastic old school breakfast spot. Pay in cash if you can.",
+  "note": "Get it before it’s gone — fantastic old-school breakfast spot. Pay in cash if you can.",
   "m": 88,
   "hours": "Mo-Fr 07:00-14:00",
   "rating": {
@@ -71,7 +71,7 @@
   "id": "tsq/brew-ha-ha",
   "name": "Brew Ha ha",
   "type": "restaurant",
-  "phone": "+1 302-384-6344",
+  "phone": "(302) 384-6344",
   "lat": 39.756511,
   "lon": -75.563131,
   "source": "compiled from Foursquare OS Places + Overture Maps",
@@ -96,7 +96,7 @@
  },
  {
   "id": "tsq/catherine-rooney-s",
-  "name": "Catherine Rooney's",
+  "name": "Catherine Rooney’s",
   "type": "restaurant",
   "cuisines": [
    "bar",
@@ -104,7 +104,7 @@
   ],
   "addr": "1616 Delaware Avenue (Trolley Square), Wilmington, DE 19806",
   "website": "https://catherinerooneys.com/",
-  "phone": "302-654-9700",
+  "phone": "(302) 654-9700",
   "lat": 39.757628,
   "lon": -75.562361,
   "source": "Source (own official site): https://catherinerooneys.com/ . Address, phone and hours all taken from the footer/homepage of the official site. Same ownership runs Trolley Tap House and C.R. Hummingbird",
@@ -296,7 +296,7 @@
     ],
     "start": "16:30",
     "end": "21:00",
-    "note": "1/2 priced bottles of wine under $80"
+    "note": "Half-priced bottles of wine under $80"
    }
   ]
  },
@@ -304,7 +304,7 @@
   "id": "tsq/crow-bar",
   "name": "Crow Bar",
   "type": "restaurant",
-  "phone": "+1 302-482-1241",
+  "phone": "(302) 482-1241",
   "lat": 39.758552,
   "lon": -75.562808,
   "source": "compiled from Foursquare OS Places + Overture Maps",
@@ -340,9 +340,9 @@
  },
  {
   "id": "tsq/dunkin-donuts",
-  "name": "Dunkin' Donuts",
+  "name": "Dunkin’ Donuts",
   "type": "fast_food",
-  "phone": "+1 302-778-2168",
+  "phone": "(302) 778-2168",
   "lat": 39.75602,
   "lon": -75.567123,
   "source": "compiled from Foursquare OS Places + Overture Maps",
@@ -368,7 +368,7 @@
   "id": "tsq/el-diablo-burritos-trolley-square",
   "name": "El Diablo Burritos Trolley Square",
   "type": "fast_food",
-  "phone": "+1-302-220-7911",
+  "phone": "(302) 220-7911",
   "lat": 39.757531,
   "lon": -75.561393,
   "source": "compiled from Foursquare OS Places + Overture Maps",
@@ -394,7 +394,7 @@
  },
  {
   "id": "tsq/gaudiello-s-italian-hoagies",
-  "name": "Gaudiello's Italian Hoagies",
+  "name": "Gaudiello’s Italian Hoagies",
   "type": "fast_food",
   "cuisines": [
    "italian",
@@ -410,7 +410,7 @@
   "statusNote": "open — checked 2026-12-03",
   "statusSource": "https://www.instagram.com/p/DaTwbezDRJc/",
   "sample": false,
-  "note": "Best. Sandwchies. In. Trolley. Avoid the lunch rush and order early / after.",
+  "note": "Best. Sandwiches. In. Trolley. Avoid the lunch rush — order early or after.",
   "m": 88,
   "instagram": "gaudiellostrolleysquare",
   "hours": "Mo-Sa 11:00-19:00",
@@ -422,9 +422,9 @@
  },
  {
   "id": "tsq/gianni-s-pizza",
-  "name": "Gianni's Pizza",
+  "name": "Gianni’s Pizza",
   "type": "restaurant",
-  "phone": "+1 302-654-5331",
+  "phone": "(302) 654-5331",
   "lat": 39.757188,
   "lon": -75.561815,
   "source": "compiled from Foursquare OS Places + Overture Maps",
@@ -496,7 +496,7 @@
   "cuisines": [
    "smoothies"
   ],
-  "note": "Smoothie & Juice Bar",
+  "note": "Smoothie and juice bar.",
   "addr": "25a Trolley Square, Wilmington, DE 19806",
   "website": "https://lindawalto.herbalife.com/en-us/u",
   "instagram": "goodvibesnutrition24",
@@ -512,7 +512,7 @@
   "name": "Grotto Pizza",
   "rank": 9,
   "type": "restaurant",
-  "phone": "+1 302-777-3278",
+  "phone": "(302) 777-3278",
   "lat": 39.755946,
   "lon": -75.566491,
   "source": "compiled from Foursquare OS Places + Overture Maps",
@@ -608,7 +608,7 @@
   "statusSource": "https://www.doordash.com/store/hong-kong-wilmington-27724607/",
   "sample": false,
   "m": 88,
-  "hours": "Mo 11:00-21:30;We-Th 11:00-21:30; Fr-Sa 11:00-22:00; Su 12:00-21:30",
+  "hours": "Mo 11:00-21:30; We-Th 11:00-21:30; Fr-Sa 11:00-22:00; Su 12:00-21:30",
   "rating": {
    "score": 4.0,
    "count": 252,
@@ -661,7 +661,7 @@
  },
  {
   "id": "tsq/karmas-korner",
-  "name": "KARMA's korner",
+  "name": "KARMA’s korner",
   "type": "cafe",
   "cuisines": [
    "coffee",
@@ -669,7 +669,7 @@
    "sandwiches"
   ],
   "addr": "1836 Lovering Ave, Wilmington, DE 19806",
-  "phone": 13022742161,
+  "phone": "(302) 274-2161",
   "lat": 39.761564,
   "lon": -75.561436,
   "instagram": "karmas.korner",
@@ -688,9 +688,9 @@
  },
  {
   "id": "tsq/kelly-s-logan-house",
-  "name": "Kelly's Logan House",
+  "name": "Kelly’s Logan House",
   "type": "restaurant",
-  "phone": "+1 302-652-9493",
+  "phone": "(302) 652-9493",
   "lat": 39.758287,
   "lon": -75.562388,
   "source": "compiled from Foursquare OS Places + Overture Maps",
@@ -834,7 +834,7 @@
  },
  {
   "id": "tsq/kid-shelleen-s-charcoal-house-saloon",
-  "name": "Kid Shelleen's Charcoal House & Saloon",
+  "name": "Kid Shelleen’s Charcoal House & Saloon",
   "type": "restaurant",
   "cuisines": [
    "bar",
@@ -850,7 +850,7 @@
   "statusNote": "open — checked 2026-12-03",
   "statusSource": "https://www.harryshospitalitygroup.com/kid-shelleens/",
   "sample": false,
-  "note": "Consistent burgers & brunch Best of Delaware winners. Full menu available until close.",
+  "note": "Consistent burgers & brunch. Best of Delaware winners. Full menu available until close.",
   "m": 62,
   "instagram": "kidshelleenstrolleysquare",
   "hours": "Mo-Fr 11:00-00:00; Sa-Su 10:00-00:00",
@@ -884,13 +884,13 @@
   "rank": 2,
   "events": [
    {
-    "title": "Jungle John kids' night",
+    "title": "Jungle John kids’ night",
     "days": [
      "mo"
     ],
     "start": "17:30",
     "end": "19:30",
-    "note": "Balloon animals and discounted kids' entrees"
+    "note": "Balloon animals and discounted kids’ entrees"
    },
    {
     "title": "25% off burgers",
@@ -910,7 +910,7 @@
     "note": "Discounted mugs of select beer"
    },
    {
-    "title": "1/2 price bottles of wine",
+    "title": "Half-price bottles of wine",
     "days": [
      "th"
     ],
@@ -934,10 +934,10 @@
   "status": "open",
   "sample": false,
   "m": 88,
-  "phone": 13024768126,
+  "phone": "(302) 476-8126",
   "website": "https://morobistro.com/",
   "instagram": "morobistro",
-  "hours": "We-Th 16:00-21:00; Fr 12:00-21:30; Sa 13:00-21:30, Su 10:00-20:00",
+  "hours": "We-Th 16:00-21:00; Fr 12:00-21:30; Sa 13:00-21:30; Su 10:00-20:00",
   "brunch": {
    "days": [
     "Su"
@@ -971,7 +971,7 @@
   ],
   "addr": "7a Trolley Square, Wilmington, DE 19806",
   "website": "https://opaopagyros.com/",
-  "phone": "302-654-4500",
+  "phone": "(302) 654-4500",
   "lat": 39.757758,
   "lon": -75.56161,
   "source": "Source: https://opaopagyros.com/ . Trolley Square location (7a Trolley Square); the site also lists a separate Limestone Rd location.",
@@ -979,7 +979,7 @@
   "statusNote": "open — checked 2026-12-03",
   "statusSource": "https://outandaboutnow.com/the-other-mediterranean/",
   "sample": false,
-  "note": "And Dinos cheesesteaks! Great spot, some would say best fries in Trolley.",
+  "note": "And Dino’s cheesesteaks! Great spot, some would say best fries in Trolley.",
   "m": 88,
   "instagram": "opaopagyros",
   "hours": "Mo-Th 10:30-21:00; Fr-Sa 10:30-21:30; Su 11:00-21:00",
@@ -1000,7 +1000,7 @@
   ],
   "addr": "1412 N Dupont St, Wilmington, DE 19806",
   "website": "https://piccolinatoscana.com/",
-  "phone": "302.654.8001",
+  "phone": "(302) 654-8001",
   "lat": 39.756624,
   "lon": -75.562752,
   "source": "Source: https://piccolinatoscana.com/ and https://piccolinatoscana.com/restaurant . Hours stated as \"Open for dinner Monday through Saturday beginning at 5pm until 9pm on weekdays and 10 on the weeken",
@@ -1051,7 +1051,7 @@
  },
  {
   "id": "tsq/pinji-s-cafe-smoothies-sandwiches",
-  "name": "Pinji's Cafe",
+  "name": "Pinji’s Cafe",
   "type": "cafe",
   "cuisines": [
    "sandwiches",
@@ -1067,7 +1067,7 @@
   "statusNote": "open — checked 2026-12-03",
   "statusSource": "https://www.instagram.com/p/DdPev82tF9n/",
   "sample": false,
-  "note": "Order ahead if you can. At busiest times expect online orders to take 30-45min",
+  "note": "Order ahead if you can. At the busiest times, expect online orders to take 30–45 minutes.",
   "m": 88,
   "instagram": "pinjis_cafe",
   "hours": "Mo-Su 07:00-16:00",
@@ -1115,7 +1115,7 @@
   ],
   "addr": "2000 Pennsylvania Ave, Wilmington, Delaware 19806",
   "website": "https://www.santafemexicangrill.com/wilmington",
-  "phone": "302-482-1954",
+  "phone": "(302) 482-1954",
   "lat": 39.756587,
   "lon": -75.56905,
   "source": "Extracted from official site Wilmington page https://www.santafemexicangrill.com/wilmington. Wilmington location address and phone confirmed there. Note: the page's two hours blocks conflict slightly ",
@@ -1156,7 +1156,7 @@
  },
  {
   "id": "tsq/scalessa-s-my-way-old-school-italian-kitchen",
-  "name": "Scalessa's \"My Way\" Old School Italian Kitchen",
+  "name": "Scalessa’s “My Way” Old School Italian Kitchen",
   "type": "restaurant",
   "cuisines": [
    "italian"
@@ -1262,7 +1262,7 @@
     ],
     "start": "19:00",
     "end": "23:00",
-    "note": "Ladies' night drink & food specials"
+    "note": "Ladies’ night drink & food specials"
    }
   ]
  },
@@ -1270,7 +1270,7 @@
   "id": "tsq/southeast-kitchen",
   "name": "SouthEast Kitchen",
   "type": "restaurant",
-  "phone": "+1 302-691-7728",
+  "phone": "(302) 691-7728",
   "lat": 39.760021,
   "lon": -75.56423,
   "source": "compiled from Foursquare OS Places + Overture Maps",
@@ -1282,7 +1282,7 @@
   "cuisines": [
    "thai"
   ],
-  "note": "Takeout only. Order online. The spice levels are no joke - you've been warned.",
+  "note": "Takeout only. Order online. The spice levels are no joke — you’ve been warned.",
   "addr": "1901 Delaware Ave, Wilmington, DE 19806",
   "website": "https://www.southeastkitchen.net/",
   "instagram": "southeast_kitchen",
@@ -1313,7 +1313,7 @@
    "bar"
   ],
   "addr": "1715 Delaware Ave, Wilmington, DE 19806",
-  "phone": "+13026551880",
+  "phone": "(302) 655-1880",
   "website": "https://www.post1715.com/",
   "instagram": "thepost40acres",
   "hours": "Tu-Th 16:00-22:00; Fr 16:00-00:00; Sa 11:00-00:00; Su 11:00-16:00",
@@ -1365,7 +1365,7 @@
     ],
     "start": "16:00",
     "end": "20:00",
-    "note": "$10 wine pours, 1/2 off bottles of wine"
+    "note": "$10 wine pours, half off bottles of wine"
    },
    {
     "title": "$10 House cocktails",
@@ -1389,7 +1389,7 @@
   ],
   "addr": "1707 Delaware Ave, Wilmington, DE 19806",
   "website": "https://trolleysquareoysterhouse.com/",
-  "phone": "302.384.7310",
+  "phone": "(302) 384-7310",
   "lat": 39.7584336,
   "lon": -75.5628322,
   "source": "Source: https://trolleysquareoysterhouse.com/contact-us-for-more-information/ (own site). Happy Hour Mon-Fri 4pm-6pm.",
@@ -1459,7 +1459,7 @@
     "end": "00:00"
    },
    {
-    "title": "Oyster night - $2",
+    "title": "Oyster night — $2",
     "days": [
      "we"
     ],
@@ -1486,7 +1486,7 @@
   ],
   "addr": "1616 Delaware Ave, Wilmington, DE 19806",
   "website": "https://trolleytaphouse.com/",
-  "phone": "302-652-2255",
+  "phone": "(302) 652-2255",
   "lat": 39.75756,
   "lon": -75.562294,
   "source": "Source: https://trolleytaphouse.com/ (address/phone confirmed on site footer).",
@@ -1550,7 +1550,7 @@
     ],
     "start": "21:00",
     "end": "01:00",
-    "note": "With It's All Good & DJ Andrew Hugh"
+    "note": "With It’s All Good & DJ Andrew Hugh"
    },
    {
     "title": "Music Video Bingo",
