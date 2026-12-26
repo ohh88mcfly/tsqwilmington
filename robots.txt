@@ -16,3 +16,6 @@ Disallow: /venues.json
 
 # Build-time tooling, not part of the site.
 Disallow: /tools/
+
+# The indexable page, spelled out so a crawler does not have to guess.
+Sitemap: https://ohh88mcfly.github.io/tsqwilmington/sitemap.xml

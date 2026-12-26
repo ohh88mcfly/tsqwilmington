@@ -454,8 +454,12 @@ body.eventsview .field, body.eventsview .chipwrap{display:none}
 .dayblk{margin:16px 0 0}
 .dayhead{display:flex; align-items:center; gap:8px; padding:0 18px 8px}
 .dayhead h2{margin:0; font-size:14.5px; font-weight:600; letter-spacing:-.01em; color:var(--ink)}
-.dayhead .rel{font-size:10.5px; font-weight:600; letter-spacing:.06em; text-transform:uppercase;
-              color:#fff; background:var(--brand); padding:2px 6px; border-radius:4px; flex:none}
+/* Title case, like every other label on the page: the shipped string is already
+   "Today"/"Tomorrow", an uppercase transform was the only thing shouting it. The
+   tracking comes back in with the lowercase shapes, and 11px carries the pill
+   without the caps doing the work. */
+.dayhead .rel{font-size:11px; font-weight:600; letter-spacing:.01em;
+              color:#fff; background:var(--brand); padding:2px 7px; border-radius:4px; flex:none}
 .dayhead .dayrule{flex:1; height:1px; background:rgba(130,147,165,.55)}
 .daycard{background:var(--surface); border:1px solid var(--line); border-radius:12px;
          margin:0 14px; box-shadow:0 1px 2px rgba(16,24,40,.05); overflow:hidden}
@@ -1028,8 +1032,11 @@ function cloCardLine(v){
 }
 /* one line that answers "is it open" or "when does it open" */
 function statusLine(v){
-  if(v._open === true)
-    return {txt:'Open' + (v._close != null ? ' till ' + clock(v._close) : ''), cls:'ok'};
+  if(v._open === true){
+    // "Open till 12am" reads as a time nobody says out loud. Midnight gets its name.
+    const shut = v._close == null ? null : (v._close % 1440 === 0 ? 'midnight' : clock(v._close));
+    return {txt:'Open' + (shut ? ' till ' + shut : ''), cls:'ok'};
+  }
   if(v._open === false){
     // "Opens 4pm" would be a lie on a day the venue has said it is shut.
     if(v._clo && v._clo.closed) return {txt:'Closed today', cls:'shut'};
