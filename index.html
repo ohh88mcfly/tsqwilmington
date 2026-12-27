@@ -344,11 +344,17 @@ body.mapview .wrap{height:100vh; height:100dvh; display:flex; flex-direction:col
 body.mapview #list, body.mapview .foot, body.mapview .lead{display:none}
 body.mapview #mapwrap{display:block; flex:1; min-height:0; position:relative; z-index:1}
 #map{position:absolute; inset:0; background:var(--line-2)}
-.leaflet-container{font-family:var(--sans)}
-.leaflet-control-attribution{background:rgba(255,255,255,.85); font-size:10px; color:var(--ink-2)}
-.leaflet-bar{border:0; box-shadow:0 1px 3px rgba(20,20,24,.14); border-radius:8px; overflow:hidden}
-.leaflet-bar a{background:#fff; color:var(--ink); border-bottom:1px solid var(--line);
-               width:32px; height:32px; line-height:32px; font-size:17px}
+/* MapLibre brings its own control chrome; the site only quiets it to match the rest.
+   The attribution is chosen by ID on purpose: MapLibre styles its compact attribution
+   two classes deep and its stylesheet is injected after this one, so a class selector
+   here would lose the tie and the credit line would render as a slab of opaque white
+   across a fifth of the map. */
+.maplibregl-map{font-family:var(--sans)}
+#map .maplibregl-ctrl-attrib{font-size:10px; background:rgba(255,255,255,.85)}
+#map .maplibregl-ctrl-attrib, #map .maplibregl-ctrl-attrib a{color:var(--ink-2)}
+#mini .maplibregl-ctrl-attrib{font-size:9px; background:rgba(255,255,255,.72)}
+#mini .maplibregl-ctrl-attrib, #mini .maplibregl-ctrl-attrib a{color:var(--ink-2)}
+.maplibregl-ctrl-group{box-shadow:0 1px 3px rgba(20,20,24,.14); border-radius:8px; overflow:hidden}
 
 /* quiet dots, not teardrop pins */
 .mk{background:none; border:0}
@@ -357,14 +363,17 @@ body.mapview #mapwrap{display:block; flex:1; min-height:0; position:relative; z-
       transition:transform .15s, background .15s}
 .mk.shut i{background:var(--ink-3)}
 .mk.on i{background:var(--open); transform:scale(1.3)}
+/* Pins under cluster badges, the selected pin above both. MapLibre does not rank its
+   markers, so the stacking has to be said here. */
+.mk{z-index:900}
 .mk.on{z-index:1200!important}
-#map .leaflet-tile, #mini .leaflet-tile{filter:saturate(.12) contrast(1.06) brightness(1.0)}
-#map .leaflet-tooltip{background:#fff; border:1px solid var(--line); border-radius:8px;
+#map .maplibregl-popup{pointer-events:none}
+#map .maplibregl-popup-content{background:#fff; border:1px solid var(--line); border-radius:8px;
       box-shadow:0 1px 3px rgba(20,20,24,.14); color:var(--ink); font-size:12.5px; font-weight:550;
       padding:5px 9px; white-space:nowrap}
-#map .leaflet-tooltip::before{display:none}
+#map .maplibregl-popup-tip{display:none}
 
-.cl{background:none!important; border:0!important}
+.cl{background:none!important; border:0!important; z-index:1500}
 .cl b{display:flex; align-items:center; justify-content:center; width:38px; height:38px;
       border-radius:50%; background:var(--brand); color:#fff; font-size:14px; font-weight:600;
       border:3px solid #fff; box-shadow:0 1px 4px rgba(20,20,24,.34); font-variant-numeric:tabular-nums}
@@ -528,8 +537,6 @@ a.rate:hover{text-decoration:underline; text-underline-offset:3px}
 .report a{color:var(--ink-2); text-underline-offset:2px}
 .minimap{height:180px; border-radius:var(--r); overflow:hidden; border:1px solid var(--line);
          background:var(--line-2)}
-.minimap .leaflet-control-attribution{font-size:9px; line-height:1.4; padding:0 4px;
-         background:rgba(255,255,255,.72)}
 .mapfallback{display:flex; align-items:center; justify-content:center; height:180px;
              border-radius:var(--r); background:var(--line-2); color:var(--ink-2);
              font-size:14px; text-align:center; padding:0 22px}
@@ -652,7 +659,7 @@ const TZ  = 'America/New_York';                 // Delaware places, Delaware clo
 const TYPE = {restaurant:'Restaurant', bar:'Bar', cafe:'Cafe', fast_food:'Quick bite'};
 
 let ALL = [], Closed = [], shown = [], openId = null, miniMap = null, lmap = null;
-let markers = {}, fitKey = '', fitZoom = null, leafletP = null, view = 'list';
+let markers = {}, fitKey = '', fitZoom = null, maplibreP = null, view = 'list';
 // Catherine Rooney's, 1616 Delaware Ave — the centre of the Trolley Square cluster.
 // ---------------------------------------------------------------------------
 // Corrections & contact. CHANGE THIS ADDRESS — it must exist and be monitored,
@@ -699,8 +706,8 @@ const CONTACT_EMAIL = 'contact@tsqwilmington.com';
 const mailto = (subject, body) => 'mailto:' + CONTACT_EMAIL +
   '?subject=' + encodeURIComponent(subject) + (body ? '&body=' + encodeURIComponent(body) : '');
 
-// Zoom opens one step below the basemap's ceiling (World_Street_Map serves to z19),
-// so the square is legible on arrival without a zoom-in to be useful.
+// Zoom opens one step below the map's own ceiling, so the square is legible on arrival
+// without a zoom-in to be useful. Both numbers are in Leaflet's units; see toMapZoom().
 const MAP_HOME = [39.75725, -75.56179], MAP_HOME_ZOOM = 17;
 // The map auto-fits whenever the shown set changes, which would immediately throw
 // away the default view. This lets the FIRST paint keep it, while later filter
@@ -1373,78 +1380,171 @@ function cardHtml(v){
 }
 
 /* ================================ the map ================================ */
-function loadLeaflet(){
-  if(window.L) return Promise.resolve(true);
-  if(leafletP) return leafletP;
-  leafletP = new Promise(res => {
+/* MapLibre GL, vendored. The old basemap was a raster street map, and a raster map's
+   labels are baked into its pixels: every business name it drew came from Esri, not
+   from us, and it went on drawing them for places that had closed. Only a vector style
+   lets us choose which text is drawn, so the map moved to MapLibre on OpenFreeMap's
+   positron style (vendor/positron.json). Loaded on demand, once.
+   Resolves true, or a reason string: 'webgl' (nothing here can draw it) or 'load' (our
+   own files are missing), so the caller can say the right sentence. */
+function loadMapLibre(){
+  if(window.maplibregl) return Promise.resolve(true);
+  if(maplibreP) return maplibreP;
+  maplibreP = new Promise(res => {
+    // Probe before loading. MapLibre draws with WebGL and throws where it is missing
+    // (very old browsers, some managed or kiosk builds), and a thrown constructor
+    // leaves an empty grey pane that reads as a broken site rather than a map this
+    // device cannot draw.
+    if(!hasWebGL()){ maplibreP = null; return res('webgl'); }
     const css = document.createElement('link');
-    css.rel = 'stylesheet'; css.href = 'vendor/leaflet.css';
+    css.rel = 'stylesheet'; css.href = 'vendor/maplibre-gl.css';
     document.head.appendChild(css);
     const js = document.createElement('script');
-    js.src = 'vendor/leaflet.js';
-    js.async = true; js.onload = () => res(!!window.L); js.onerror = () => res(false);
+    js.src = 'vendor/maplibre-gl.js';
+    js.async = true;
+    js.onload = () => res(window.maplibregl ? true : 'load');
+    js.onerror = () => res('load');
     document.head.appendChild(js);
   });
-  return leafletP;
+  return maplibreP;
 }
-/* Esri's light gray canvas is the quieter basemap, but it STOPS DEAD AT z16 — past that
-   it returns 200 with a ~2.5 KB blank placeholder, so 16 was a hard ceiling. Trolley
-   Square packs a dozen venues into a few hundred metres and z16 cannot separate them,
-   so we trade the canvas for World_Street_Map, which serves real tiles to z19 from the
-   same service and the same attribution. It carries its own labels, so the separate
-   reference layer is gone. Desaturated in CSS (see #map .leaflet-tile) so it still
-   reads quiet. Note Esri's tile order is {z}/{y}/{x}. */
-const TILES = {
-  esri: {url: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}',
-         attribution: 'Tiles &copy; <a href="https://www.esri.com/">Esri</a> &mdash; Esri, HERE, Garmin, &copy; OpenStreetMap contributors'},
-  osm:  {url: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
-         attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}
+function hasWebGL(){
+  try{
+    const c = document.createElement('canvas');
+    return !!(c.getContext('webgl2') || c.getContext('webgl'));
+  }catch(e){ return false; }
+}
+function mapUnavailable(why){
+  const m = document.getElementById('mapmsg'); if(!m) return;
+  m.textContent = why === 'webgl'
+    ? 'This browser can\u2019t draw the map \u2014 the list still works.'
+    : 'Map tiles aren\u2019t loading \u2014 the list still works.';
+  m.hidden = false;
+  const f = document.getElementById('fitbtn'); if(f) f.hidden = true;
+}
+/* Positron, served from our own copy at vendor/positron.json rather than fetched from
+   tiles.openfreemap.org/styles: a style that can change under us is a map that can
+   change under us, and the file is 25 KB. It was read layer by layer before it was
+   chosen -- its 19 text layers are street names, road shields, water names, one
+   airport and place names (city, town, village, neighbourhood, state, country). There
+   is no POI layer and no business layer anywhere in it, which is the whole point:
+   Walgreens, WSFS Bank and Subway cannot come back at any zoom, in any open or closed
+   state, ever. Tiles, glyphs and the sprite still come from openfreemap.org -- free,
+   no account, no key. */
+const STYLE_POSITRON = 'vendor/positron.json';
+/* Zoom means something different here than it did in Leaflet. Leaflet counted zoom on
+   256px tiles, MapLibre counts it on 512px ones, so the same number is one step closer
+   in: at Leaflet's 17 this map opened half a block wide, with a cluster badge that used
+   to be one badge split into three. Every zoom in this file is still written in the old
+   units (MAP_HOME_ZOOM, CLUSTER_MAX_ZOOM, the 16 and 17 further down) and converted only
+   where it meets MapLibre, so the opening view, the cluster break and the zoom ceiling
+   all behave the way they did before the swap. */
+const Z_CONV = 1;
+const toMapZoom = z => z - Z_CONV;      // our units -> MapLibre's
+const fromMapZoom = z => z + Z_CONV;    // MapLibre's -> our units
+/* One provider is still a single point of failure, and a dead provider leaves a pane
+   that reads as "the map is broken" while the pins sit on top of it. If the vector
+   style cannot be had, swap ONCE to the raster street map this site used before: it
+   brings the old business labels back, which is worse, but a labelled map beats an
+   empty pane. One swap, not a hunt for a third provider. */
+const FALLBACK_TILES = {
+  url: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}',
+  attribution: 'Tiles &copy; <a href="https://www.esri.com/">Esri</a> &mdash; Esri, HERE, Garmin, &copy; OpenStreetMap contributors'
 };
-/* One tile provider is a single point of failure, and a dead provider leaves a grey pane
-   that reads as "the map is broken" while the pins still sit on top of it — Leaflet is
-   self-hosted, so only the pictures are missing. On the 4th consecutive error, swap to
-   OpenStreetMap once. Four, not one, because a couple of slow tiles is normal weather;
-   the counter resets on any tile that arrives. onFail fires only when the second
-   provider fails too — that is the point where telling the visitor is honest. */
-function addBasemap(map, cb){
-  const onFail = (cb && cb.onFail) || function(){};
-  const onOk = (cb && cb.onOk) || function(){};
-  let errs = 0, dead = false, provider = 'esri';
-  function layerFor(name){
-    const p = TILES[name];
-    const l = L.tileLayer(p.url, {maxZoom: 19, keepBuffer: 0, attribution: p.attribution}).addTo(map);
-    l.on('tileload', () => { errs = 0; onOk(); });
-    l.on('tileerror', () => {
-      if(dead || ++errs < 4) return;
-      if(provider === 'esri'){
-        provider = 'osm'; errs = 0;
-        map.removeLayer(l);
-        layerFor('osm');
-      } else {
-        dead = true; onFail();
-      }
-    });
-    return l;
-  }
-  return layerFor('esri');
+function fallbackStyle(){
+  return {version:8,
+    sources:{raster:{type:'raster', tiles:[FALLBACK_TILES.url], tileSize:256, maxZoom:19,
+                     attribution:FALLBACK_TILES.attribution}},
+    layers:[{id:'raster', type:'raster', source:'raster'}]};
+}
+/* Four errors, not one: a couple of slow or missing tiles is normal weather, and
+   swapping providers over them would trade a good map for a labelled one. The timer is
+   the other half -- a style that never arrives emits no error at all. */
+const STYLE_FAIL_MS = 12000;
+function wireStyleFallback(map, onDead){
+  let provider = 'positron', errs = 0;
+  const toRaster = () => {
+    if(provider !== 'positron') return;
+    provider = 'esri'; errs = 0;
+    map.setStyle(fallbackStyle());
+  };
+  const timer = setTimeout(() => { if(!map.isStyleLoaded()) toRaster(); }, STYLE_FAIL_MS);
+  map.on('styledata', () => { if(map.isStyleLoaded()){ errs = 0; clearTimeout(timer); } });
+  map.on('idle', () => { errs = 0; });
+  map.on('error', () => {
+    if(++errs < 4) return;
+    errs = 0;
+    if(!map.isStyleLoaded()) toRaster();
+    else if(provider === 'esri'){ provider = 'dead'; onDead(); }
+  });
 }
 function ensureMap(){
   if(lmap) return Promise.resolve(true);
-  return loadLeaflet().then(ok => {
-    if(!ok) return false;
-    // Default view: Catherine Rooney's, 1616 Delaware Ave — the middle of the
-    // Trolley Square cluster (Gianni's is 7 m away, Kelly's Logan House 126 m), so
-    // the square opens framed rather than fitted to the whole dataset.
-    lmap = L.map('map', {zoomControl:true, attributionControl:true, zoomSnap:1})
-            .setView(MAP_HOME, MAP_HOME_ZOOM);
+  return loadMapLibre().then(ok => {
+    if(ok !== true){ mapUnavailable(ok === 'webgl' ? 'webgl' : 'tiles'); return false; }
+    try{
+      lmap = new maplibregl.Map({
+        container: 'map',
+        style: STYLE_POSITRON,
+        // MAP_HOME is [lat, lng] because it was written for Leaflet. MapLibre takes
+        // [lng, lat] and accepts the swap without complaint — it just centres on the
+        // other side of the planet, which is a blank map with no error to explain it.
+        // Default view: Catherine Rooney's, 1616 Delaware Ave — the middle of the
+        // Trolley Square cluster (Gianni's is 7 m away, Kelly's Logan House 126 m), so
+        // the square opens framed rather than fitted to the whole dataset.
+        center: [MAP_HOME[1], MAP_HOME[0]],
+        zoom: toMapZoom(MAP_HOME_ZOOM),
+        maxZoom: toMapZoom(19),
+        attributionControl: true,
+        // A flat neighbourhood map: there is nothing to tilt or rotate toward, and the
+        // two-finger gesture for it is the one people use to scroll a page.
+        dragRotate: false, pitchWithRotate: false, touchPitch: false
+      });
+    }catch(e){
+      console.error('map init failed:', e);
+      mapUnavailable('webgl');
+      return false;
+    }
+    lmap.addControl(new maplibregl.NavigationControl({showCompass:false}), 'top-left');
     const mapmsg = document.getElementById('mapmsg');
-    addBasemap(lmap, {
-      onFail: () => { if(mapmsg) mapmsg.hidden = false; },
-      onOk:   () => { if(mapmsg && !mapmsg.hidden) mapmsg.hidden = true; }
-    });
+    wireStyleFallback(lmap, () => { if(mapmsg) mapmsg.hidden = false; });
+    lmap.on('idle', () => { if(mapmsg && !mapmsg.hidden) mapmsg.hidden = true; });
     lmap.on('zoomend', () => { applyClusters(); syncFitBtn(); });
     return true;
   });
+}
+/* Leaflet sized and positioned a marker from `iconSize` and `iconAnchor`; MapLibre
+   centres the element's own box on the coordinate, so the box has to be real. 26px is
+   the old 26px icon, and the dot inside it is where it always was. */
+function dotEl(v, shut){
+  const el = document.createElement('div');
+  el.className = 'mk' + (shut ? ' shut' : '');
+  el.innerHTML = '<i></i>';
+  el.style.width = '26px'; el.style.height = '26px';
+  el.title = v.name;
+  el.tabIndex = 0;                       // Leaflet's keyboard:true made pins focusable
+  return el;
+}
+let tipPop = null;
+function addMarker(v){
+  const el = dotEl(v, v._open !== true);
+  const m = new maplibregl.Marker({element: el, anchor: 'center'}).setLngLat([v.lon, v.lat]);
+  m.__v = v;
+  m.__on = true;
+  el.addEventListener('click', () => openSheet(v.id));
+  el.addEventListener('keydown', e => {
+    if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); openSheet(v.id); }
+  });
+  // The hover label the tooltip used to be. Pointer devices only — on a touch screen a
+  // tap is already the gesture that opens the place.
+  el.addEventListener('mouseenter', () => {
+    if(tipPop) tipPop.remove();
+    tipPop = new maplibregl.Popup({closeButton:false, offset:16, anchor:'bottom'})
+      .setLngLat([v.lon, v.lat]).setText(v.name).addTo(lmap);
+  });
+  el.addEventListener('mouseleave', () => { if(tipPop){ tipPop.remove(); tipPop = null; } });
+  m.addTo(lmap);
+  return m;
 }
 function renderMap(){
   if(!lmap) return;
@@ -1452,19 +1552,10 @@ function renderMap(){
   shown.forEach(v => {
     keep.add(v.id);
     if(markers[v.id]){ markers[v.id].__v = v; updateMarker(v); return; }
-    const shut = v._open !== true;
-    const icon = L.divIcon({className:'mk' + (shut ? ' shut' : ''), html:'<i></i>',
-                            iconSize:[26,26], iconAnchor:[13,13]});
-    const m = L.marker([v.lat, v.lon], {icon, title:v.name, keyboard:true,
-                                        riseOnHover:true, zIndexOffset:900});
-    m.bindTooltip(esc(v.name), {direction:'top', offset:[0,-12]});
-    m.on('click', () => openSheet(v.id));
-    m.__v = v;
-    m.addTo(lmap);
-    markers[v.id] = m;
+    markers[v.id] = addMarker(v);
   });
   Object.keys(markers).forEach(id => {
-    if(!keep.has(id)){ lmap.removeLayer(markers[id]); delete markers[id]; }
+    if(!keep.has(id)){ markers[id].remove(); delete markers[id]; }
   });
   const key = shown.map(v => v.id).sort().join('|');
   if(key !== fitKey){
@@ -1473,9 +1564,10 @@ function renderMap(){
       fitKey = key;
       // Record the fit level WITHOUT moving, so the "Everything" button knows its
       // state and appears when the user is zoomed in past it.
-      const z = lmap.getBoundsZoom(L.latLngBounds(shown.map(v => [v.lat, v.lon])),
-                                   false, L.point(26, 26));
-      fitZoom = isFinite(z) ? z : null;
+      // cameraForBounds measures the fit without moving the map, which is what this
+      // needs: the opening view stays on the Square, only the button's state is set.
+      const cam = lmap.cameraForBounds(boundsOf(shown), {padding: 26, maxZoom: toMapZoom(19)});
+      fitZoom = cam && isFinite(cam.zoom) ? Math.floor(fromMapZoom(cam.zoom)) : null;
     } else fitAll(false);
   }
   applyClusters();
@@ -1494,18 +1586,22 @@ let clusterLayer = [];
 const CLUSTER_R = 46, CLUSTER_MAX_ZOOM = 18;
 function applyClusters(){
   if(!lmap) return;
-  clusterLayer.forEach(m => { if(lmap.hasLayer(m)) lmap.removeLayer(m); });
+  clusterLayer.forEach(m => m.remove());
   clusterLayer = [];
-  const z = lmap.getZoom();
+  const z = fromMapZoom(lmap.getZoom());
+  // project() is where a coordinate lands in the container at the current zoom — the
+  // same measurement Leaflet's latLngToLayerPoint gave, in the map's own pixels.
   const pts = shown.map(v => ({id:v.id, m:markers[v.id]}))
                    .filter(o => o.m)
-                   .map(o => ({id:o.id, m:o.m, p:lmap.latLngToLayerPoint(o.m.getLatLng())}));
+                   .map(o => ({id:o.id, m:o.m, p:lmap.project(o.m.getLngLat())}));
   const used = new Set(), groups = [];
   for(const a of pts){
     if(used.has(a.id)) continue;
     const g = [a]; used.add(a.id);
     for(const b of pts){
-      if(!used.has(b.id) && a.p.distanceTo(b.p) <= CLUSTER_R){ g.push(b); used.add(b.id); }
+      if(!used.has(b.id) && Math.hypot(a.p.x - b.p.x, a.p.y - b.p.y) <= CLUSTER_R){
+        g.push(b); used.add(b.id);
+      }
     }
     groups.push(g);
   }
@@ -1514,23 +1610,32 @@ function applyClusters(){
     groups.forEach(g => {
       if(g.length < 2) return;
       g.forEach(x => grouped.add(x.id));
-      const lat = g.reduce((s,x) => s + x.m.getLatLng().lat, 0) / g.length;
-      const lon = g.reduce((s,x) => s + x.m.getLatLng().lng, 0) / g.length;
+      const lat = g.reduce((s,x) => s + x.m.getLngLat().lat, 0) / g.length;
+      const lon = g.reduce((s,x) => s + x.m.getLngLat().lng, 0) / g.length;
       const openN = g.filter(x => (x.m.__v || {})._open === true).length;
-      const cm = L.marker([lat, lon], {
-        icon: L.divIcon({className:'cl' + (openN ? '' : ' shut'),
-                         html:'<b>' + g.length + '</b>', iconSize:[38,38], iconAnchor:[19,19]}),
-        title: g.length + ' places here — tap to open', keyboard:true,
-        riseOnHover:true, zIndexOffset:1500});
-      cm.on('click', () => lmap.setView([lat, lon], Math.min(z + 2, 17), {animate:true}));
+      const el = document.createElement('div');
+      el.className = 'cl' + (openN ? '' : ' shut');
+      el.innerHTML = '<b>' + g.length + '</b>';
+      el.style.width = '38px'; el.style.height = '38px';   // the old 38px iconSize
+      el.title = g.length + ' places here — tap to open';
+      el.tabIndex = 0;
+      const cm = new maplibregl.Marker({element: el, anchor: 'center'}).setLngLat([lon, lat]);
+      const open = () => lmap.easeTo({center: [lon, lat], zoom: toMapZoom(Math.min(z + 2, 17)), duration: 400});
+      el.addEventListener('click', open);
+      el.addEventListener('keydown', e => {
+        if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); open(); }
+      });
       cm.addTo(lmap);
+      cm.__on = true;
       clusterLayer.push(cm);
     });
   }
+  // A badge stands in for its pins, so those pins come off the map — tracked on the
+  // marker itself, because MapLibre's own "is it on a map" state is internal.
   Object.keys(markers).forEach(id => {
-    const m = markers[id], hide = grouped.has(id), on = lmap.hasLayer(m);
-    if(hide && on) lmap.removeLayer(m);
-    else if(!hide && !on && shown.some(v => v.id === id)) m.addTo(lmap);
+    const m = markers[id], hide = grouped.has(id);
+    if(hide && m.__on){ m.remove(); m.__on = false; }
+    else if(!hide && !m.__on && shown.some(v => v.id === id)){ m.addTo(lmap); m.__on = true; }
   });
   paintSelection();
 }
@@ -1540,12 +1645,32 @@ function updateMarker(v){
   const el = m.getElement(); if(!el) return;
   el.classList.toggle('shut', v._open !== true);
 }
+/* MapLibre wants lngLat corners; every record is {lat, lon}. */
+function boundsCenter(list){
+  const b = boundsOf(list);
+  return [(b[0][0] + b[1][0]) / 2, (b[0][1] + b[1][1]) / 2];
+}
+function boundsOf(list){
+  let w = Infinity, e = -Infinity, s = Infinity, n = -Infinity;
+  list.forEach(v => {
+    w = Math.min(w, v.lon); e = Math.max(e, v.lon);
+    s = Math.min(s, v.lat); n = Math.max(n, v.lat);
+  });
+  return [[w, s], [e, n]];
+}
 function fitAll(animate){
   if(!lmap || !shown.length) return;
-  lmap.fitBounds(L.latLngBounds(shown.map(v => [v.lat, v.lon])),
-                 {padding:[26,26], maxZoom:19, animate:animate !== false});
+  // Leaflet fitted to a whole zoom step (zoomSnap:1); MapLibre fits to whatever
+  // fraction it needs, and a fraction is enough to break a six-pin badge into three
+  // and two. Rounding down to the old step keeps the opened-out view, the cluster
+  // break and the button's state exactly as they were.
+  const cam = lmap.cameraForBounds(boundsOf(shown), {padding: 26, maxZoom: toMapZoom(19)});
+  const z = cam && isFinite(cam.zoom) ? Math.floor(fromMapZoom(cam.zoom)) : MAP_HOME_ZOOM;
+  const to = {center: boundsCenter(shown), zoom: toMapZoom(z)};
+  if(animate === false) lmap.jumpTo(to);
+  else lmap.easeTo(Object.assign({duration: 500}, to));
   fitKey = shown.map(v => v.id).sort().join('|');
-  fitZoom = lmap.getZoom();
+  fitZoom = z;
   document.getElementById('fitbtn').hidden = true;
 }
 /* the way back to everything should appear whenever you have zoomed past it,
@@ -1553,7 +1678,7 @@ function fitAll(animate){
 function syncFitBtn(){
   if(!lmap) return;
   document.getElementById('fitbtn').hidden =
-    fitZoom === null || !shown.length || lmap.getZoom() <= fitZoom;
+    fitZoom === null || !shown.length || fromMapZoom(lmap.getZoom()) <= fitZoom;
 }
 function paintSelection(){
   Object.keys(markers).forEach(id => {
@@ -1562,10 +1687,11 @@ function paintSelection(){
   });
 }
 function rebuildMarkers(){
-  // Leaflet bakes positions and z-indices from the box it was built in; if that
-  // box was hidden, they are wrong for good. Lay them down again once it is real.
+  // Pins are positioned from the container's box at the moment they are laid down. The
+  // pane starts hidden, and a pin measured there keeps the wrong offset until it is
+  // built again against a real box.
   if(!lmap) return;
-  Object.keys(markers).forEach(id => { lmap.removeLayer(markers[id]); delete markers[id]; });
+  Object.keys(markers).forEach(id => { markers[id].remove(); delete markers[id]; });
   fitKey = '';
   mapSettled = false;
   renderMap();
@@ -2112,8 +2238,8 @@ document.addEventListener('keydown', e => {
 
 function drawMini(v){
   const host = document.getElementById('mini');
-  loadLeaflet().then(ok => {
-    if(!ok){
+  loadMapLibre().then(ok => {
+    if(ok !== true){
       host.className = 'mapfallback';
       host.textContent = 'Map unavailable \u2014 use Google Maps above.';
       return;
@@ -2121,23 +2247,31 @@ function drawMini(v){
     host.className = 'minimap';
     host.innerHTML = '';
     if(miniMap){ miniMap.remove(); miniMap = null; }
-    // built fresh each open so Leaflet always measures a container with real size
-    miniMap = L.map(host, {zoomControl:false, attributionControl:true, dragging:false,
-                           scrollWheelZoom:false, doubleClickZoom:false, boxZoom:false,
-                           keyboard:false, tap:false}).setView([v.lat, v.lon], 16);
-    // Same one-step fallback as the big map. Attributed on the mini map too: it used to
-    // carry none, which is not just untidy — a tile service that allows free use asks
-    // for the credit, and OpenStreetMap asks in its terms.
-    addBasemap(miniMap, {
-      onFail: () => { host.className = 'mapfallback'; host.textContent = 'Map unavailable \u2014 use Google Maps above.'; }
+    // Built fresh each open so the engine always measures a container with a real size.
+    try{
+      miniMap = new maplibregl.Map({
+        container: host, style: STYLE_POSITRON,
+        center: [v.lon, v.lat],            // [lng, lat]: MapLibre, not Leaflet
+        zoom: toMapZoom(16),
+        interactive: false,                // a picture of where the place is, not a second map
+        attributionControl: true
+      });
+    }catch(e){
+      console.error('mini map init failed:', e);
+      host.className = 'mapfallback';
+      host.textContent = 'Map unavailable \u2014 use Google Maps above.';
+      return;
+    }
+    // Same one-step fallback as the big map, and attributed for the same reason: a tile
+    // service that allows free use asks for the credit.
+    wireStyleFallback(miniMap, () => {
+      host.className = 'mapfallback';
+      host.textContent = 'Map unavailable \u2014 use Google Maps above.';
     });
     const shut = statusOf(v.hours, v).open !== true;
-    L.marker([v.lat, v.lon], {
-      zIndexOffset: 1000,
-      icon: L.divIcon({className:'mk' + (shut ? ' shut' : ''), html:'<i></i>',
-                       iconSize:[26,26], iconAnchor:[13,13]})
-    }).addTo(miniMap);
-    setTimeout(() => { if(miniMap) miniMap.invalidateSize(); }, 130);
+    new maplibregl.Marker({element: dotEl(v, shut), anchor: 'center'})
+      .setLngLat([v.lon, v.lat]).addTo(miniMap);
+    setTimeout(() => { if(miniMap) miniMap.resize(); }, 130);
   });
 }
 
@@ -2279,7 +2413,7 @@ function setView(v, silent){
     document.documentElement.scrollTop = 0;
     ensureMap().then(ok => {
       if(!ok) return;
-      setTimeout(() => { lmap.invalidateSize(); rebuildMarkers(); }, 60);
+      setTimeout(() => { lmap.resize(); rebuildMarkers(); }, 60);
     });
   }
   if(v === 'events'){ renderEvents(); alignEventsTop(); }
@@ -2326,7 +2460,7 @@ document.getElementById('qClear').addEventListener('click', () => {
   qEl.value = ''; document.getElementById('qClear').hidden = true; qEl.focus(); render();
 });
 
-if(hashToView() === 'map') loadLeaflet();     // start the CDN trip in parallel
+if(hashToView() === 'map') loadMapLibre();    // start the vendor trip in parallel
 /* Revalidate rather than trust the cache. The browser asks "is your etag still
    <etag>?", and Pages answers 304 with no body when venues.json has not changed --
    so a normal visit costs a round trip, not 37 KB, and a changed file can never be
@@ -2351,8 +2485,8 @@ fetch('venues.json', {cache: 'no-cache'}).then(r => {
   wireInstall();
   document.getElementById('foot').hidden = false;
   if(view === 'events'){ renderEvents(); alignEventsTop(); }
-  // NB: do NOT call setView('map') here — the initial setView already initialised
-  // Leaflet, and calling ensureMap twice throws "Map container is already initialized".
+  // NB: do NOT call setView('map') here — the initial setView already built the map,
+  // and ensureMap would only rebuild it.
 }).catch(e => {
   // Log the real error. This catch also covers render(), so a bug in the UI used to
   // surface as "venues.json could not load" - a network message for a code fault,
