@@ -531,7 +531,10 @@ a.rate:hover{text-decoration:underline; text-underline-offset:3px}
 .act a.tap{background:#B45309; color:#fff}   /* amber: 5.02:1 vs the sheet, and for white text */
 .act a.tap .emj{font-size:16px; line-height:1}
 .act a svg{width:15px; height:15px; flex:none}
+/* .foot zeroes the margins on those paragraphs, so the disclaimer needs its own gap
+   above the contact line; 12.5px/1.65 with 6px between reads as a separate thought. */
 .foot .meta p, .foot .meta{margin:0}
+.foot .holiday{margin:0 0 6px}
 .report{margin:16px 0 0; font-size:13.5px}
 .report a{color:var(--ink-2); text-underline-offset:2px}
 .minimap{height:180px; border-radius:var(--r); overflow:hidden; border:1px solid var(--line);
@@ -615,6 +618,7 @@ a.rate:hover{text-decoration:underline; text-underline-offset:3px}
   </main>
 
   <div class="foot" id="foot" hidden>
+    <p class="meta holiday">Hours may vary on holidays.</p>
     <p class="meta install" id="install" hidden></p>
     <p class="meta">Have a suggestion? See something wrong? <a id="footMail" href="#">Contact us</a></p>
   </div>
