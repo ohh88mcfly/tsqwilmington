@@ -1758,8 +1758,8 @@ function openSheet(id){
     // range and has to print exactly as Google wrote it. Omitted when absent.
     (v.price ? defRow('Price', v.price) : '') +
     ratingRow(v) +
-    defRow('Address', v.addr || 'not recorded') +
-    defRow('Phone', v.phone || 'not recorded') +
+    defRow('Address', v.addr || 'Not recorded') +
+    defRow('Phone', v.phone || 'Not recorded') +
     (v.website ? '<div><dt>Web</dt><dd><a href="' + esc(v.website) + '" target="_blank" rel="noreferrer">' +
       esc(domainOf(v.website)) + '</a></dd></div>' : '') +
     (v.instagram ? '<div><dt>Instagram</dt><dd><a href="' + esc(igUrl(v)) + '" target="_blank" rel="noreferrer">' +
@@ -1787,7 +1787,7 @@ function openSheet(id){
         const ev = o.ev;
         const today = eventOnDay(ev, n.dow);
         return '<div class="ev' + (today ? ' today' : '') + '">' +
-          '<span class="ev-t">' + evMark(ev) + esc(ev.title) + (today ? ' \u00b7 today' : '') + '</span>' +
+          '<span class="ev-t">' + evMark(ev) + esc(ev.title) + (today ? ' \u00b7 Today' : '') + '</span>' +
           '<span class="ev-w">' + esc(evWhen(ev)) + '</span>' +
           (ev.note ? noteHtml(ev.note, 'ev-n') : '') + '</div>';
       }).join('');
@@ -1796,7 +1796,7 @@ function openSheet(id){
       const rowsFor = (list, head, cls) => !list.length ? '' : '<h3' + (cls ? ' class="' + cls + '"' : '') + '>' + head + '</h3>' + list.map(f => {
         const today = String(f.date) === n.iso;
         return '<div class="ev' + (today ? ' today' : '') + '">' +
-          '<span class="ev-t">' + esc(fixtureLabel(f)) + (today ? ' \u00b7 today' : '') + '</span>' +
+          '<span class="ev-t">' + esc(fixtureLabel(f)) + (today ? ' \u00b7 Today' : '') + '</span>' +
           '<span class="ev-w">' + esc(fixtureWhenLabel(f)) + '</span>' +
           (fixtureMeta(f) ? '<span class="ev-n">' + esc(fixtureMeta(f)) + '</span>' : '') + '</div>';
       }).join('');
