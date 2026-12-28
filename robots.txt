@@ -18,4 +18,4 @@ Disallow: /venues.json
 Disallow: /tools/
 
 # The indexable page, spelled out so a crawler does not have to guess.
-Sitemap: https://ohh88mcfly.github.io/tsqwilmington/sitemap.xml
+Sitemap: https://tsqwilmington.com/sitemap.xml
