@@ -101,11 +101,11 @@ a{color:var(--brand); text-underline-offset:3px; text-decoration-thickness:1px}
    static markup it still says what the site is when venues.json fails to load. */
 .lead{max-width:640px; margin:14px auto 0; padding:0 18px;
       /* One line is the rule, so the type is sized to the sentence rather than the other
-         way round. Measured in Instrument Sans this sentence runs 389.5px at 13px; with
-         the 18px gutters that fills a 426px screen, so 13px only holds from there up.
-         2.9vw keeps one line right down to 360 (10.5px there, 320px of text in 324) and
-         reaches 13px at 448; narrower than 360 it sets on two balanced lines. */
-      font-size:clamp(10.5px, 2.9vw, 13px); line-height:1.5; color:var(--ink-2);
+         way round. Measured in Instrument Sans this sentence runs 348px at 13px, so with
+         the 18px gutters it holds one line at 14px on a 424px screen. 3.3vw scales it
+         from 10.5px at 320 to 14px at 424 and holds there — one line at every width the
+         site targets. */
+      font-size:clamp(10.5px, 3.3vw, 14px); line-height:1.5; color:var(--ink-2);
       text-wrap:balance}
 
 /* ---------- header ---------- */
@@ -599,7 +599,7 @@ a.rate:hover{text-decoration:underline; text-underline-offset:3px}
     <div class="chipwrap"><div class="chips" id="chips" role="group" aria-label="Filters"></div></div>
   </header>
 
-  <p class="lead">Your local source for Trolley Square&nbsp;— Dining, Specials, and Events.</p>
+  <p class="lead">Your local source for Trolley&nbsp;— Dining, Specials, and Events.</p>
 
   <main id="list"></main>
 
