@@ -545,12 +545,6 @@ a.rate:hover{text-decoration:underline; text-underline-offset:3px}
 .mapfallback{display:flex; align-items:center; justify-content:center; height:180px;
              border-radius:var(--r); background:var(--line-2); color:var(--ink-2);
              font-size:14px; text-align:center; padding:0 22px}
-/* No hairline of its own: the 2px brand rule above the correction link now closes the card, and at
-   night almost every venue shows "Not yet", which put a 1px line 18px above a 2px one. */
-.soon{margin:16px 0 0}
-.soon b{display:block; font-size:10.5px; font-weight:600; letter-spacing:.08em;
-        text-transform:uppercase; color:var(--ink-2); margin-bottom:6px}
-.soon p{margin:0; font-size:13.5px; color:var(--ink-2); line-height:1.5}
 
 @media (prefers-reduced-motion: reduce){
   *{transition-duration:.001ms!important; animation-duration:.001ms!important}
@@ -657,7 +651,6 @@ a.rate:hover{text-decoration:underline; text-underline-offset:3px}
     </div>
     <div class="minimap" id="mini"></div>
     <div class="events" id="sEvents" hidden></div>
-    <div class="soon" id="sSoon" hidden><b>Not yet</b><p id="sSoonText"></p></div>
     <p class="report"><a id="sReport" href="#">Something wrong? Tell us</a></p>
   </div>
 </section>
@@ -1031,7 +1024,7 @@ function cloCardLine(v){
   ).join('') + '</span>';
 }
 /* one line that answers "is it open" or "when does it open" */
-function statusLine(v){
+function statusLine(v, long){
   if(v._open === true){
     // "Open till 12am" reads as a time nobody says out loud. Midnight gets its name.
     const shut = v._close == null ? null : (v._close % 1440 === 0 ? 'midnight' : clock(v._close));
@@ -1043,14 +1036,18 @@ function statusLine(v){
     // A shortened day ("6pm-1am on Christmas Day") opens later than the weekly rule
     // says, so the closure's own start is the next honest opening time -- the weekly
     // scan would answer "Opens tomorrow" at noon on a day they open at six.
+    // The card has room for the bare hour; the sheet says the day too, because a pill
+    // reading "Opens 3pm" left you guessing whether that was today.
     if(v._clo && v._clo.from){
       const fm = hmToMin(v._clo.from);
-      if(fm != null && fm > zoneNow().mins) return {txt:'Opens ' + clock(fm), cls:'shut'};
+      if(fm != null && fm > zoneNow().mins)
+        return {txt:'Opens ' + (long ? 'today at ' : '') + clock(fm), cls:'shut'};
     }
     const n = nextOpen(v.hours);
-    const t = n ? (n.day === 0 ? 'Opens ' + clock(n.mins)
-              : n.day === 1 ? 'Opens tomorrow'
-              : 'Opens ' + DAYSHORT[(zoneNow().dow + n.day) % 7]) : 'Closed';
+    const t = n ? (n.day === 0 ? 'Opens ' + (long ? 'today at ' + clock(n.mins) : clock(n.mins))
+              : n.day === 1 ? 'Opens tomorrow' + (long ? ' at ' + clock(n.mins) : '')
+              : 'Opens ' + DAYSHORT[(zoneNow().dow + n.day) % 7]
+                + (long ? ' at ' + clock(n.mins) : '')) : 'Closed';
     return {txt:t, cls:'shut'};
   }
   return {txt:'Hours unknown', cls:'shut'};
@@ -1736,7 +1733,7 @@ function openSheet(id){
   // The sheet used to say "Closed right now" and stop there, even when the venue had
   // told us it opens at two -- the card said "Opens 2pm" and the sheet did not. One
   // status line, built once, so the two can never disagree again.
-  const sl = statusLine(v);
+  const sl = statusLine(v, true);
   document.getElementById('sStatusText').textContent =
     sl.txt + (st.clo ? ' \u00b7 ' + cloName(st.clo) : '');
 
@@ -1815,18 +1812,6 @@ function openSheet(id){
   const tap = document.getElementById('sTap');
   if(v.untappd){ tap.hidden = false; tap.href = v.untappd; }
   else { tap.hidden = true; tap.removeAttribute('href'); }
-
-  const soon = document.getElementById('sSoon');
-  if(st.open === false){
-    const n = nextOpen(v.hours);
-    if(n){
-      soon.hidden = false;
-      document.getElementById('sSoonText').textContent =
-        n.day === 0 ? 'Opens today at ' + clock(n.mins) + '.'
-        : n.day === 1 ? 'Opens tomorrow at ' + clock(n.mins) + '.'
-        : 'Opens ' + DAYNAME[(zoneNow().dow + n.day) % 7] + ' at ' + clock(n.mins) + '.';
-    } else soon.hidden = true;
-  } else soon.hidden = true;
 
   const sh = document.getElementById('sheet');
   sh.hidden = false;
