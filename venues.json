@@ -153,13 +153,6 @@
   "untappd": "https://untappd.com/v/catherine-rooney-s/38490",
   "fixtures": [
    {
-    "date": "2026-12-26",
-    "time": "12:30",
-    "opponent": "Hull City",
-    "home": false,
-    "league": "Premier League"
-   },
-   {
     "date": "2026-12-30",
     "time": "15:15",
     "opponent": "Aston Villa",
@@ -210,10 +203,25 @@
     "home": false,
     "league": "Champions League",
     "stage": "League phase"
+   },
+   {
+    "date": "2027-01-24",
+    "time": "11:30",
+    "opponent": "Manchester United",
+    "home": false,
+    "league": "Premier League"
+   },
+   {
+    "date": "2027-01-27",
+    "time": "15:00",
+    "opponent": "Lens",
+    "home": true,
+    "league": "Champions League",
+    "stage": "League phase"
    }
   ],
   "fixturesSource": "ESPN (fixtures feed); times ET",
-  "fixturesChecked": "2026-12-24",
+  "fixturesChecked": "2026-12-28",
   "rating": {
    "score": 4.3,
    "count": 793,
