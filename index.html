@@ -427,7 +427,9 @@ body.mapview #mapwrap{display:block; flex:1; min-height:0; position:relative; z-
 .status.ok .led{background:var(--open)}
 .status.shut{color:var(--ink-2)}
 .note{margin:0 0 14px; font-size:15px; line-height:1.55}
-.defs{margin:0 0 16px; border-top:1px solid var(--line)}
+/* The card opens on the same 2px brand rule that closes the header and the footer: a hairline
+   between the status/note block and the details read as one more list divider, not a break. */
+.defs{margin:14px 0 16px; padding-top:13px; border-top:2px solid var(--brand)}
 .defs > div{display:flex; gap:14px; padding:11px 0; border-bottom:1px solid var(--line-2); font-size:14.5px}
 .defs dt{flex:none; width:74px; color:var(--ink-2); font-size:13.5px}
 .events{margin:18px 0 0}
@@ -534,14 +536,18 @@ a.rate:hover{text-decoration:underline; text-underline-offset:3px}
    above the contact line; 12.5px/1.65 with 6px between reads as a separate thought. */
 .foot .meta p, .foot .meta{margin:0}
 .foot .holiday{margin:0 0 6px}
-.report{margin:16px 0 0; font-size:13.5px}
+/* Same rule above the correction link -- it separates whatever the card ends on (actions, the
+   minimap, tonight's events, or the "not yet" note) from the one line about the card itself. */
+.report{margin:18px 0 0; padding-top:14px; border-top:2px solid var(--brand); font-size:13.5px}
 .report a{color:var(--ink-2); text-underline-offset:2px}
 .minimap{height:180px; border-radius:var(--r); overflow:hidden; border:1px solid var(--line);
          background:var(--line-2)}
 .mapfallback{display:flex; align-items:center; justify-content:center; height:180px;
              border-radius:var(--r); background:var(--line-2); color:var(--ink-2);
              font-size:14px; text-align:center; padding:0 22px}
-.soon{margin:16px 0 0; padding-top:14px; border-top:1px solid var(--line)}
+/* No hairline of its own: the 2px brand rule above the correction link now closes the card, and at
+   night almost every venue shows "Not yet", which put a 1px line 18px above a 2px one. */
+.soon{margin:16px 0 0}
 .soon b{display:block; font-size:10.5px; font-weight:600; letter-spacing:.08em;
         text-transform:uppercase; color:var(--ink-2); margin-bottom:6px}
 .soon p{margin:0; font-size:13.5px; color:var(--ink-2); line-height:1.5}
