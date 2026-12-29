@@ -434,7 +434,7 @@ body.mapview #mapwrap{display:block; flex:1; min-height:0; position:relative; z-
 .defs dt{flex:none; width:74px; color:var(--ink-2); font-size:13.5px}
 .events{margin:18px 0 0}
 .events h3{margin:0 0 2px; font-size:14.5px; font-weight:600; letter-spacing:-.01em}
-/* Section headers inside a venue sheet -- Events, Liverpool games, Live music.
+/* Section headers inside a venue sheet -- Events, Liverpool games, Live music, Specials.
    Bigger than the Events view's day headings: in a sheet these are the only
    structure the list has, and the underline separates the section from its rows
    without drawing a rule across the whole sheet. */
@@ -479,7 +479,7 @@ body.eventsview .field, body.eventsview .chipwrap{display:none}
 .evrow{display:flex; gap:14px; width:100%; padding:12px 18px; border-top:1px solid var(--line);
        background:transparent; text-align:left; transition:background .12s; position:relative}
 .daycard .evrow:first-child{border-top:0}
-/* An event row may carry a link (the Trolley Run Club Instagram), and a link cannot
+/* An event row may carry a link, and a link cannot
    legally live inside a <button>. So the row is a div with an inner absolutely-placed
    .evhit button, exactly the pattern .card already uses: content is pointer-events:none
    and the one real link re-enables its own pointer events. */
@@ -1797,8 +1797,10 @@ function openSheet(id){
           '<span class="ev-w">' + esc(fixtureWhenLabel(f)) + '</span>' +
           (fixtureMeta(f) ? '<span class="ev-n">' + esc(fixtureMeta(f)) + '</span>' : '') + '</div>';
       }).join('');
+      const mus = fx.filter(isMusic);
       html += rowsFor(fx.filter(f => !isMusic(f)), 'Liverpool games', 'fx-red');
-      html += rowsFor(fx.filter(isMusic), 'Live music');
+      html += rowsFor(mus.filter(f => !isSpecial(f)), 'Live music');
+      html += rowsFor(mus.filter(isSpecial), 'Specials');
     }
     evWrap.hidden = false;
     evWrap.innerHTML = html;
@@ -2108,9 +2110,12 @@ function nextDist(days){
    same layer rather than duplicating it: {date:'YYYY-MM-DD', time?:'HH:MM', act?,
    venue?, note?}. An entry with no `act` reads "Live Music", which is the honest
    answer for a venue we know has music on a schedule but whose page does not name
-   the band. `_k` is what tells the two apart below; nothing else differs. */
+   the band. A dated non-gig (the NYE wine dinner) rides here too, saying so with
+   `"special": true`, and is kept out of the Live music section. `_k` is what tells
+   dated from dated-different below; nothing else differs. */
 const MU_NOTE = '<span class="emjmu" aria-hidden="true">\uD83C\uDFB5</span> ';
 function isMusic(o){ return o && o._k === 'mu'; }
+function isSpecial(o){ return !!o && o.special === true; }
 /* A weekly event that IS music borrows the same note the dated gigs carry, by saying so
    on the record (`"icon": "music"`). Data rather than a title match: renaming "Live Band
    Karaoke" must not silently drop its mark, and a trivia night must not inherit one. */
@@ -2135,7 +2140,7 @@ function fixtureMeta(f){
   if(isMusic(f)) return [f.venue, f.note].filter(Boolean).join(' \u00b7 ');
   return [f.league, f.stage].filter(Boolean).join(' \u00b7 ');
 }
-function datedMark(f){ return isMusic(f) ? MU_NOTE : FX_BALL; }
+function datedMark(f){ return isSpecial(f) ? '' : isMusic(f) ? MU_NOTE : FX_BALL; }
 /* Today onwards, soonest first. A dated entry with no time still counts -- it is on. */
 function upFixtures(v){
   const n = zoneNow(); if(!n.iso) return [];
@@ -2296,9 +2301,9 @@ function eventOccurrences(){
   return out;
 }
 const EV_NOTICE = '<p class="disc">Weekly events can change due to holidays.</p>';
-// A note can carry a URL. When there is text in front of it ("Trolley Run Club
-// Instagram https://...") that text IS the link label; a bare URL falls back to the
-// domain, so instagram.com reads as "Instagram" rather than a typed-out address.
+// A note can carry a URL. When there is text in front of it, that text IS the link
+// label; a bare URL falls back to the domain, so instagram.com reads as "Instagram"
+// rather than a typed-out address.
 const URL_RE = /https?:\/\/[^\s)"'<>]+/i;
 function domainLabel(url){
   try{
@@ -2313,20 +2318,7 @@ function noteLink(note){
   const url = m[0].replace(/[.,;:!?]+$/, '');
   const label = s.replace(m[0], ' ').replace(/\s{2,}/g, ' ')
                 .replace(/[\s\u00b7\u2013\u2014,;:-]+$/, '').trim();
-  // Held back entirely: no words render, no anchor. The value stays in venues.json,
-  // so removing the entry below restores the whole note.
-  if(HELD_NOTE_URLS.has(normUrl(url)))
-    return {text: '', url: null, label: ''};
   return {text: '', url, label: label || domainLabel(url)};
-}
-// TEMP — notes we are holding back entirely. Keyed by their URL, so a note with no
-// URL cannot be named here. Remove an entry to bring its note back.
-const HELD_NOTE_URLS = new Set([
-  'instagram.com/trolleyrunclub'          // Trolley Run Club (Kelly's Logan House)
-]);
-function normUrl(u){
-  return String(u == null ? '' : u).toLowerCase()
-    .replace(/^https?:\/\//, '').replace(/^www\./, '').replace(/\/+$/, '');
 }
 function noteHtml(note, cls){
   const nl = noteLink(note);
