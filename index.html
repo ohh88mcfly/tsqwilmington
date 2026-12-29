@@ -1798,8 +1798,10 @@ function openSheet(id){
           (fixtureMeta(f) ? '<span class="ev-n">' + esc(fixtureMeta(f)) + '</span>' : '') + '</div>';
       }).join('');
       const mus = fx.filter(isMusic);
-      html += rowsFor(fx.filter(f => !isMusic(f)), 'Liverpool games', 'fx-red');
+      // Live music leads, the games follow: only Catherine Rooney's carries fixtures, and
+      // in her sheet the music is what a visitor is looking for first on a match night.
       html += rowsFor(mus.filter(f => !isSpecial(f)), 'Live music');
+      html += rowsFor(fx.filter(f => !isMusic(f)), 'Liverpool games', 'fx-red');
       html += rowsFor(mus.filter(isSpecial), 'Specials');
     }
     evWrap.hidden = false;
