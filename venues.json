@@ -243,6 +243,13 @@
   "music": [
    {
     "date": "2026-12-31",
+    "time": "18:00",
+    "end": "21:00",
+    "act": "Seven Rings Band",
+    "note": "Early NYE set — 7pm toast as midnight strikes in Ireland"
+   },
+   {
+    "date": "2026-12-31",
     "time": "22:00",
     "end": "01:00",
     "act": "Cat 5 Band"
@@ -1547,6 +1554,11 @@
    {
     "date": "2026-12-25",
     "note": "Christmas Day",
+    "closed": true
+   },
+   {
+    "date": "2027-01-01",
+    "note": "New Year's Day",
     "closed": true
    }
   ],
