@@ -593,6 +593,13 @@
   "website": "https://lindawalto.herbalife.com/en-us/u",
   "instagram": "goodvibesnutrition24",
   "hours": "Mo-Fr 07:00-15:00; Sa 09:00-14:00",
+  "closures": [
+   {
+    "date": "2027-01-01",
+    "note": "New Year's Day",
+    "closed": true
+   }
+  ],
   "rating": {
    "score": 4.9,
    "count": 81,
@@ -860,6 +867,20 @@
   "lon": -75.561436,
   "instagram": "karmas.korner",
   "hours": "Mo-Th 06:00-20:00; Fr 06:00-21:00; Sa 08:00-21:00; Su 08:00-20:00",
+  "closures": [
+   {
+    "date": "2026-12-31",
+    "note": "New Year's Eve — closes at 3pm",
+    "from": "07:00",
+    "to": "15:00"
+   },
+   {
+    "date": "2027-01-01",
+    "note": "New Year's Day — closes at 4pm",
+    "from": "08:00",
+    "to": "16:00"
+   }
+  ],
   "source": "Address, phone and hours as entered in tsq-venues-2026-12-03.xlsx. The 1836 Lovering Ave address is also what local press coverage and the shop's own Instagram bio give (retrieved 2026-12-09); the hours themselves were not re-checked against the shop, and one opening-period news piece listed Thursday-Sunday only, so the wide range is worth confirming. No website: karmas-korner.com resolves to a Wix \"ConnectYourDomain\" error page, i.e. the domain is registered but not attached to a site.",
   "status": "open",
   "sample": false,
@@ -1374,6 +1395,19 @@
   "m": 88,
   "instagram": "scalessas_wilmington",
   "hours": "Mo-Th 11:00-20:00; Fr-Sa 11:00-20:30",
+  "closures": [
+   {
+    "date": "2026-12-31",
+    "note": "New Year's Eve — closes at 6pm",
+    "from": "11:00",
+    "to": "18:00"
+   },
+   {
+    "date": "2027-01-01",
+    "note": "New Year's Day",
+    "closed": true
+   }
+  ],
   "rating": {
    "score": 4.8,
    "count": 868,
