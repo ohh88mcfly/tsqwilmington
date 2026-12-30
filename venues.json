@@ -258,6 +258,54 @@
     "time": "22:00",
     "end": "01:00",
     "act": "It’s All Good"
+   },
+   {
+    "date": "2027-01-08",
+    "time": "22:00",
+    "end": "01:00",
+    "act": "Kono Naiton"
+   },
+   {
+    "date": "2027-01-09",
+    "time": "22:00",
+    "end": "01:00",
+    "act": "Sky City Social"
+   },
+   {
+    "date": "2027-01-15",
+    "time": "22:00",
+    "end": "01:00",
+    "act": "Tommi Boi"
+   },
+   {
+    "date": "2027-01-16",
+    "time": "22:00",
+    "end": "01:00",
+    "act": "Stone Zero"
+   },
+   {
+    "date": "2027-01-22",
+    "time": "22:00",
+    "end": "01:00",
+    "act": "Porch the Band"
+   },
+   {
+    "date": "2027-01-23",
+    "time": "22:00",
+    "end": "01:00",
+    "act": "Dear Zoe"
+   },
+   {
+    "date": "2027-01-29",
+    "time": "22:00",
+    "end": "01:00",
+    "act": "Embers"
+   },
+   {
+    "date": "2027-01-30",
+    "time": "22:00",
+    "end": "01:00",
+    "act": "Cherry Crush"
    }
   ]
  },
