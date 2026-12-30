@@ -1108,6 +1108,40 @@
     "start": "11:00",
     "end": "00:00"
    }
+  ],
+  "music": [
+   {
+    "date": "2027-01-05",
+    "time": "11:00",
+    "end": "00:00",
+    "act": "Burger Day",
+    "special": true,
+    "note": "50% off burgers · dine-in only"
+   },
+   {
+    "date": "2027-01-12",
+    "time": "11:00",
+    "end": "00:00",
+    "act": "Burger Day",
+    "special": true,
+    "note": "50% off burgers · dine-in only"
+   },
+   {
+    "date": "2027-01-19",
+    "time": "11:00",
+    "end": "00:00",
+    "act": "Burger Day",
+    "special": true,
+    "note": "50% off burgers · dine-in only"
+   },
+   {
+    "date": "2027-01-26",
+    "time": "11:00",
+    "end": "00:00",
+    "act": "Burger Day",
+    "special": true,
+    "note": "50% off burgers · dine-in only"
+   }
   ]
  },
  {
