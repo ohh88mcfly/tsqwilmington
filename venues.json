@@ -702,6 +702,90 @@
     "end": "01:00",
     "act": "Miss K & The Hot Notes",
     "note": "NYE party — formal attire, tickets required"
+   },
+   {
+    "date": "2027-01-01",
+    "time": "21:00",
+    "end": "00:00",
+    "act": "John Hoey"
+   },
+   {
+    "date": "2027-01-02",
+    "time": "21:00",
+    "end": "00:00",
+    "act": "El & The Degenerates"
+   },
+   {
+    "date": "2027-01-07",
+    "time": "19:00",
+    "end": "22:00",
+    "act": "Johnny Never"
+   },
+   {
+    "date": "2027-01-08",
+    "time": "21:00",
+    "end": "00:00",
+    "act": "Red Hot Ramblers"
+   },
+   {
+    "date": "2027-01-09",
+    "time": "21:00",
+    "end": "00:00",
+    "act": "Skip Barthold"
+   },
+   {
+    "date": "2027-01-14",
+    "time": "19:00",
+    "end": "22:00",
+    "act": "Cait & Roc"
+   },
+   {
+    "date": "2027-01-15",
+    "time": "21:00",
+    "end": "00:00",
+    "act": "Collin Bunch Band"
+   },
+   {
+    "date": "2027-01-16",
+    "time": "21:00",
+    "end": "00:00",
+    "act": "Miss K & The Hot Notes"
+   },
+   {
+    "date": "2027-01-21",
+    "time": "19:00",
+    "end": "22:00",
+    "act": "Sharon & Shawn"
+   },
+   {
+    "date": "2027-01-22",
+    "time": "21:00",
+    "end": "00:00",
+    "act": "Parlour Noir"
+   },
+   {
+    "date": "2027-01-23",
+    "time": "21:00",
+    "end": "00:00",
+    "act": "Kenya Diggit"
+   },
+   {
+    "date": "2027-01-28",
+    "time": "19:00",
+    "end": "22:00",
+    "act": "Q Factor Quartet"
+   },
+   {
+    "date": "2027-01-29",
+    "time": "21:00",
+    "end": "00:00",
+    "act": "Diamond Swing Jazz"
+   },
+   {
+    "date": "2027-01-30",
+    "time": "21:00",
+    "end": "00:00",
+    "act": "Jason O'Mara"
    }
   ],
   "_canary": "tsq-canary-7b41e9d3a6c2"
