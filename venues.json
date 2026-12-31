@@ -313,8 +313,16 @@
     "time": "22:00",
     "end": "01:00",
     "act": "Cherry Crush"
+   },
+   {
+    "date": "2027-02-07",
+    "time": "16:00",
+    "end": "19:00",
+    "act": "John Byrne"
    }
-  ]
+  ],
+  "musicSource": "https://catherinerooneys.com/irish-music-series-at-catherine-rooneys/",
+  "musicChecked": "2026-12-31"
  },
  {
   "id": "tsq/columbus-inn",
@@ -1151,6 +1159,20 @@
   "website": "https://morobistro.com/",
   "instagram": "morobistro",
   "hours": "We-Th 16:00-21:00; Fr 12:00-21:30; Sa 13:00-21:30; Su 10:00-20:00",
+  "closures": [
+   {
+    "date": "2027-02-14",
+    "note": "Valentine's Day",
+    "from": "11:00",
+    "to": "21:00"
+   },
+   {
+    "date": "2027-03-28",
+    "note": "Easter Sunday",
+    "from": "11:00",
+    "to": "21:00"
+   }
+  ],
   "brunch": {
    "days": [
     "Su"
