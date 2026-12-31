@@ -942,13 +942,13 @@
   "closures": [
    {
     "date": "2026-12-31",
-    "note": "New Year's Eve — closes at 3pm",
+    "note": "New Year's Eve — Closes at 3pm",
     "from": "07:00",
     "to": "15:00"
    },
    {
     "date": "2027-01-01",
-    "note": "New Year's Day — closes at 4pm",
+    "note": "New Year's Day — Closes at 4pm",
     "from": "08:00",
     "to": "16:00"
    }
@@ -1484,7 +1484,7 @@
   "closures": [
    {
     "date": "2026-12-31",
-    "note": "New Year's Eve — closes at 6pm",
+    "note": "New Year's Eve — Closes at 6pm",
     "from": "11:00",
     "to": "18:00"
    },
