@@ -1231,6 +1231,22 @@
   "hours": "We-Th 16:00-21:00; Fr 12:00-21:30; Sa 13:00-21:30; Su 10:00-20:00",
   "closures": [
    {
+    "date": "2027-01-01",
+    "note": "New Year's Day",
+    "from": "12:00",
+    "to": "21:00"
+   },
+   {
+    "date": "2027-01-02",
+    "note": "Staff rest",
+    "closed": true
+   },
+   {
+    "date": "2027-01-03",
+    "note": "Staff rest",
+    "closed": true
+   },
+   {
     "date": "2027-02-14",
     "note": "Valentine's Day",
     "from": "11:00",
