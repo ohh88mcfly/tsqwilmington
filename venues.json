@@ -1309,7 +1309,23 @@
    "count": 638,
    "checked": "2026-12-18"
   },
-  "price": "$20–30"
+  "price": "$20–30",
+  "events": [
+   {
+    "title": "Gyro Platter $14.95",
+    "days": [
+     "mo"
+    ],
+    "note": "Super Monday"
+   },
+   {
+    "title": "Gyro & fries $10.95",
+    "days": [
+     "tu"
+    ],
+    "note": "Super Tuesday"
+   }
+  ]
  },
  {
   "id": "tsq/piccolina-toscana",
