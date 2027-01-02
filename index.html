@@ -268,6 +268,15 @@ a{color:var(--brand); text-underline-offset:3px; text-decoration-thickness:1px}
 .cmeta{margin:4px 0 0; font-size:14.5px; color:var(--ink-2)}
 .cmeta .dot{color:var(--ink-3); margin:0 5px}
 .ctags{margin:7px 0 0; display:flex; flex-wrap:wrap; gap:6px}
+/* Featured venue. The card keeps its own border and shadow — the marker adds no
+   second edge, just the 2px brand rule inside the left border. */
+.card.feat{border-color:var(--brand); box-shadow:inset 2px 0 0 var(--brand), 0 1px 2px rgba(16,24,40,.05)}
+.ftag{display:inline-flex; align-items:center; gap:6px; font-size:13px; line-height:1.35;
+      color:var(--ink-2)}
+.ftag .fstar{display:block; flex:none; width:12px; height:12px; color:var(--brand)}
+.ftag b{font-weight:650; font-size:11.5px; letter-spacing:.045em; text-transform:uppercase;
+        color:var(--brand)}
+.ftag .sep{color:#9AA3AD; font-weight:400}
 .tag{font-size:12px; font-weight:550; padding:3px 8px; border-radius:6px;
      background:var(--line-2); color:var(--ink-2); white-space:nowrap}
 /* A fixture tag carries the longest text any tag can ("Wolverhampton Wanderers v
@@ -783,6 +792,24 @@ const zoneNow = (() => {
             iso: gp('year') + '-' + gp('month') + '-' + gp('day')};
   };
 })();
+/* A venue may carry "featured": {"tagline": "...", "until": "YYYY-MM-DD"}. It is
+   lifted above the list and marked with a star and that tagline — but only while
+   it is open today, still survives the user's filters, and `until` has not
+   passed (inclusive, on Trolley Square's clock, never the visitor's). No venue in
+   venues.json carries the block today, so the list renders exactly as it did. */
+const featureOn = v => {
+  const f = v && v.featured;
+  if(!f || typeof f !== 'object' || !f.tagline) return false;
+  // Open today, and known to be open: a venue whose hours are unknown is not
+  // featured either, because "unknown" would let a closed place lead the list.
+  if(v._open !== true) return false;
+  return !f.until || zoneNow().iso <= String(f.until);
+};
+const FSTAR = '<svg class="fstar" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" ' +
+  'd="M12 2.6l2.9 6.2 6.6.85-4.85 4.6 1.25 6.6L12 17.7l-5.9 3.15 1.25-6.6L2.5 9.65l6.6-.85z"/></svg>';
+const featTag = v => (v._feat && v.featured && v.featured.tagline)
+  ? '<span class="ftag">' + FSTAR + '<b>Featured</b><span class="sep">\u2014</span>' +
+    '<span>' + esc(v.featured.tagline) + '</span></span>' : '';
 const clock = m => {
   if(m == null) return '';
   const h = Math.floor(m/60)%24, mi = m%60;
@@ -1290,6 +1317,16 @@ function render(){
     return ra - rb || pick(a) - pick(b) || a.name.localeCompare(b.name);
   });
 
+  // Featured first, above even the open/closed ranking. `shown` has already applied
+  // every filter and knows whether each venue is open today, so a venue that is shut
+  // or filtered out simply is not in this list to lift. Several featured venues all
+  // lead, in their own rank order.
+  const feat = shown.filter(featureOn);
+  if(feat.length){
+    feat.forEach(v => { v._feat = true; });
+    shown = feat.concat(shown.filter(v => !v._feat));
+  }
+
   document.getElementById('when').innerHTML =
     DAYSHORT[zoneNow().dow] + ' ' + clockHtml(zoneNow().mins);
 
@@ -1319,9 +1356,12 @@ function render(){
   }
 
   let html = '', i = 0;
+  // Featured cards sit above every group, so the lift holds even when the venue is
+  // outside Trolley Square; the area loop skips them so nobody sees the card twice.
+  if(feat.length) html += feat.map(cardHtml).join('');
   for(const a of AREAS){
     const lo = i ? AREAS[i-1].max : -1; i++;
-    const inArea = shown.filter(v => v.m > lo && v.m <= a.max);
+    const inArea = shown.filter(v => !v._feat && v.m > lo && v.m <= a.max);
     if(!inArea.length) continue;
     // The first group IS Trolley Square - the page title already says so, so it gets
     // no heading. The later groups earn theirs: they mark places OUTSIDE the square.
@@ -1356,7 +1396,7 @@ function cardHtml(v){
   // same lie as an open-status pill on a shut day.
   const shutToday = !!(v._clo && v._clo.closed);
   const hhTag = shutToday ? '' : hhCardTag(v);
-  const tags = hhTag +
+  const tags = featTag(v) + hhTag +
     (!shutToday && v.brunch ? '<span class="tag">' + BR_CLINK + 'Brunch' +
         (dayRangeLabel(v.brunch.days) ? ' ' + esc(dayRangeLabel(v.brunch.days)) : '') +
         (slotLabel(v.brunch) ? ' ' + esc(slotLabel(v.brunch)) : '') + '</span>' : '') +
@@ -1370,7 +1410,7 @@ function cardHtml(v){
                    (v.signature ? v.signature.dish : '')).toLowerCase();
   const evWhy = (curQ && !selfHay.includes(curQ))
     ? eventHay(v).find(b => b.toLowerCase().includes(curQ)) : null;
-  return '<div class="card" data-id="' + esc(v.id) + '">' +
+  return '<div class="card' + (v._feat ? ' feat' : '') + '" data-id="' + esc(v.id) + '">' +
     '<button class="cardhit" type="button" aria-label="Details for ' + esc(v.name) + '"></button>' +
     '<span class="cardtop">' +
       '<span class="cname">' + esc(v.name) + '</span>' +
